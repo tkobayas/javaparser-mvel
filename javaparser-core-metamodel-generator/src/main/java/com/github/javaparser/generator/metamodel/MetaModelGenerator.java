@@ -196,7 +196,11 @@ public class MetaModelGenerator extends AbstractGenerator {
             add(com.github.javaparser.ast.modules.ModuleRequiresDirective.class);
             add(com.github.javaparser.ast.modules.ModuleUsesDirective.class);
 
-            // MVEL3 nodes
+        }
+    };
+
+    static final List<Class<? extends Node>> MVEL_NODE_CLASSES = new ArrayList<Class<? extends Node>>() {
+        {
             add(org.mvel3.parser.ast.expr.InlineCastExpr.class);
             add(org.mvel3.parser.ast.expr.FullyQualifiedInlineCastExpr.class);
             add(org.mvel3.parser.ast.expr.BigDecimalLiteralExpr.class);
@@ -221,6 +225,11 @@ public class MetaModelGenerator extends AbstractGenerator {
             add(org.mvel3.parser.ast.expr.WithStatement.class);
             add(org.mvel3.parser.ast.expr.OOPathChunk.class);
             add(org.mvel3.parser.ast.expr.OOPathExpr.class);
+        }
+    };
+
+    static final List<Class<? extends Node>> DRL_NODE_CLASSES = new ArrayList<Class<? extends Node>>() {
+        {
             add(org.mvel3.parser.ast.expr.RuleItem.class);
             add(org.mvel3.parser.ast.expr.RulePattern.class);
             add(org.mvel3.parser.ast.expr.RuleJoinedPatterns.class);
