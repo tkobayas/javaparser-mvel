@@ -132,8 +132,8 @@ public class NodeMetaModelGenerator extends AbstractGenerator {
                         typeAnalysis.isSelfType)));
         annotateGenerated(classMMConstructor);
 
-        // ?Abstract protected constructor?
-        if (typeAnalysis.isAbstract) {
+        // Protected constructor for subclass extension (needed by MVEL/DRL metamodels)
+        {
             classMetaModelJavaFile.addImport(Node.class);
             BodyDeclaration<?> bodyDeclaration = parseBodyDeclaration(f(
                     "protected %s(Optional<%s> superNodeMetaModel, Class<? extends Node> type, String name, String packageName, boolean isAbstract, boolean hasWildcard) {"

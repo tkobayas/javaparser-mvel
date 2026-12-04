@@ -139,6 +139,7 @@ public abstract class AbstractContextStatement<T extends AbstractContextStatemen
         return Optional.of(this);
     }
 
+    @Override
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public void ifAbstractContextStatement(Consumer<AbstractContextStatement> action) {
         action.accept(this);
