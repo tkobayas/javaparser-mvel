@@ -20,16 +20,18 @@
  */
 package com.github.javaparser.metamodel;
 
-import static com.github.javaparser.utils.Utils.decapitalize;
 import com.github.javaparser.ast.AllFieldsConstructor;
 import com.github.javaparser.ast.Node;
 import com.github.javaparser.ast.NodeList;
+
 import java.lang.reflect.Constructor;
 import java.lang.reflect.InvocationTargetException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+
+import static com.github.javaparser.utils.Utils.decapitalize;
 
 /**
  * Meta-data about all classes in the AST. These are all Nodes, except NodeList.
@@ -151,7 +153,7 @@ public abstract class BaseNodeMetaModel {
     }
 
     /**
-     * @return whether this AST node has a &lt;?&gt; at the end of its type.
+     * @return whether this AST node has a <?> at the end of its type.
      */
     public boolean hasWildcard() {
         return hasWildcard;
@@ -191,7 +193,17 @@ public abstract class BaseNodeMetaModel {
      */
     public String getTypeNameGenerified() {
         if (hasWildcard) {
-            return getTypeName() + "<?>";
+            int count = type.getTypeParameters().length;
+            if (count <= 1) {
+                return getTypeName() + "<?>";
+            }
+            StringBuilder sb = new StringBuilder(getTypeName()).append("<");
+            for (int i = 0; i < count; i++) {
+                if (i > 0) {sb.append(", ");}
+                sb.append("?");
+            }
+            sb.append(">");
+            return sb.toString();
         }
         return getTypeName();
     }
@@ -213,7 +225,7 @@ public abstract class BaseNodeMetaModel {
     /**
      * Creates a new node of this type.
      *
-     * @param parameters a map of propertyName -&gt; value.
+     * @param parameters a map of propertyName -> value.
      * This should at least contain a pair for every required property for this node.
      */
     public Node construct(Map<String, Object> parameters) {
