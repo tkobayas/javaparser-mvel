@@ -108,7 +108,6 @@ public class TemporalLiteralExpr extends LiteralExpr {
         return super.replace(node, replacementNode);
     }
 
-
     @Override
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public TemporalLiteralExpr clone() {

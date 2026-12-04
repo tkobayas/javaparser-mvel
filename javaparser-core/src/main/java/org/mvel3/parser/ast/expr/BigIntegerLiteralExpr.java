@@ -100,7 +100,6 @@ public class BigIntegerLiteralExpr extends LiteralStringValueExpr {
         return new ObjectCreationExpr(null, new ClassOrInterfaceType(null, BigInteger.class.getCanonicalName()), NodeList.nodeList(new StringLiteralExpr(getValue())));
     }
 
-
     @Override
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public BigIntegerLiteralExpr clone() {

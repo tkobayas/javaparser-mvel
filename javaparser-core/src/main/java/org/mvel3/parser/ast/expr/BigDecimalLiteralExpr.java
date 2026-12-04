@@ -99,7 +99,6 @@ public class BigDecimalLiteralExpr extends LiteralStringValueExpr {
         return new ObjectCreationExpr(null, new ClassOrInterfaceType(null, BigDecimal.class.getCanonicalName()), NodeList.nodeList(new StringLiteralExpr(getValue())));
     }
 
-
     @Override
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public BigDecimalLiteralExpr clone() {

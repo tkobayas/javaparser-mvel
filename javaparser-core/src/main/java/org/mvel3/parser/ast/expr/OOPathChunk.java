@@ -219,7 +219,6 @@ public class OOPathChunk extends Expression {
         return setInlineCast((SimpleName) null);
     }
 
-
     @Override
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public OOPathChunk clone() {

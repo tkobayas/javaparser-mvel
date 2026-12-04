@@ -100,7 +100,6 @@ public class DrlNameExpr extends NameExpr implements NodeWithSimpleName<NameExpr
         return this;
     }
 
-
     @Override
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public DrlNameExpr clone() {

@@ -109,7 +109,6 @@ public abstract class AbstractContextStatement<T extends AbstractContextStatemen
         return super.replace(node, replacementNode);
     }
 
-
     @Override
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public AbstractContextStatement<?, ?> clone() {

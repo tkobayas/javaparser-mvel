@@ -91,7 +91,6 @@ public class MapCreationLiteralExpression extends Expression {
         return super.replace(node, replacementNode);
     }
 
-
     @Override
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public MapCreationLiteralExpression clone() {

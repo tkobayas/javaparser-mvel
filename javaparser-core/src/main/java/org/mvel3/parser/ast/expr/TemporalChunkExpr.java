@@ -40,7 +40,6 @@ public abstract class TemporalChunkExpr extends LiteralExpr {
         customInitialization();
     }
 
-
     @Override
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public TemporalChunkExpr clone() {

@@ -120,7 +120,6 @@ public class RuleDeclaration extends TypeDeclaration<RuleDeclaration> {
         return super.replace(node, replacementNode);
     }
 
-
     @Override
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public RuleDeclaration clone() {

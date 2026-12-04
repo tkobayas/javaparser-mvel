@@ -103,7 +103,6 @@ public class TemporalLiteralChunkExpr extends TemporalChunkExpr {
         customInitialization();
     }
 
-
     @Override
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public TemporalLiteralChunkExpr clone() {

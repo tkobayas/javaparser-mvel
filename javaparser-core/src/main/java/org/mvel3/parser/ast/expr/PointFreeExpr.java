@@ -288,7 +288,6 @@ public class PointFreeExpr extends Expression {
         customInitialization();
     }
 
-
     @Override
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public PointFreeExpr clone() {

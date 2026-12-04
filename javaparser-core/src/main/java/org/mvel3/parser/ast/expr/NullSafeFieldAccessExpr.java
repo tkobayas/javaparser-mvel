@@ -257,7 +257,6 @@ public class NullSafeFieldAccessExpr extends Expression implements NodeWithSimpl
         return !isInternal();
     }
 
-
     @Override
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public NullSafeFieldAccessExpr clone() {

@@ -96,7 +96,6 @@ public class TemporalLiteralInfiniteChunkExpr extends TemporalChunkExpr {
         return this;
     }
 
-
     @Override
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public TemporalLiteralInfiniteChunkExpr clone() {
