@@ -73,7 +73,7 @@ public abstract class LiteralStringValueExpr extends LiteralExpr {
     @Override
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public LiteralStringValueExpr clone() {
-        return (LiteralStringValueExpr) accept(new CloneVisitor(), null);
+        return (LiteralStringValueExpr) accept(CloneVisitor.create(), null);
     }
 
     @Override

@@ -272,7 +272,7 @@ public class Parameter extends Node implements NodeWithType<Parameter, Type>, No
     @Override
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public Parameter clone() {
-        return (Parameter) accept(new CloneVisitor(), null);
+        return (Parameter) accept(CloneVisitor.create(), null);
     }
 
     @Override

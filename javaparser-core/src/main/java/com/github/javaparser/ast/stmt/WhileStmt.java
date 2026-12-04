@@ -123,7 +123,7 @@ public class WhileStmt extends Statement implements NodeWithBody<WhileStmt>, Nod
     @Override
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public WhileStmt clone() {
-        return (WhileStmt) accept(new CloneVisitor(), null);
+        return (WhileStmt) accept(CloneVisitor.create(), null);
     }
 
     @Override

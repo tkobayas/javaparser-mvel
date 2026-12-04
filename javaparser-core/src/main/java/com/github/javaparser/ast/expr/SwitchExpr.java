@@ -155,7 +155,7 @@ public class SwitchExpr extends Expression implements SwitchNode {
     @Override
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public SwitchExpr clone() {
-        return (SwitchExpr) accept(new CloneVisitor(), null);
+        return (SwitchExpr) accept(CloneVisitor.create(), null);
     }
 
     @Override

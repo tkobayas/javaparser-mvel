@@ -117,7 +117,7 @@ public class InitializerDeclaration extends BodyDeclaration<InitializerDeclarati
     @Override
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public InitializerDeclaration clone() {
-        return (InitializerDeclaration) accept(new CloneVisitor(), null);
+        return (InitializerDeclaration) accept(CloneVisitor.create(), null);
     }
 
     @Override

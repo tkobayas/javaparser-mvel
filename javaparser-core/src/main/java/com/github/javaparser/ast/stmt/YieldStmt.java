@@ -146,7 +146,7 @@ public class YieldStmt extends Statement implements NodeWithExpression {
     @Override
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public YieldStmt clone() {
-        return (YieldStmt) accept(new CloneVisitor(), null);
+        return (YieldStmt) accept(CloneVisitor.create(), null);
     }
 
     @Override

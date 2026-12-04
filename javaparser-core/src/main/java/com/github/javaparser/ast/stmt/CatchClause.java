@@ -129,7 +129,7 @@ public class CatchClause extends Node implements NodeWithBlockStmt<CatchClause> 
     @Override
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public CatchClause clone() {
-        return (CatchClause) accept(new CloneVisitor(), null);
+        return (CatchClause) accept(CloneVisitor.create(), null);
     }
 
     @Override

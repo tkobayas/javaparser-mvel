@@ -153,7 +153,7 @@ public class ModuleRequiresDirective extends ModuleDirective implements NodeWith
     @Override
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public ModuleRequiresDirective clone() {
-        return (ModuleRequiresDirective) accept(new CloneVisitor(), null);
+        return (ModuleRequiresDirective) accept(CloneVisitor.create(), null);
     }
 
     @Override

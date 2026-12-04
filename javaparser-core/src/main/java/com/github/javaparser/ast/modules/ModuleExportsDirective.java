@@ -135,7 +135,7 @@ public class ModuleExportsDirective extends ModuleDirective implements NodeWithN
     @Override
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public ModuleExportsDirective clone() {
-        return (ModuleExportsDirective) accept(new CloneVisitor(), null);
+        return (ModuleExportsDirective) accept(CloneVisitor.create(), null);
     }
 
     @Override

@@ -157,7 +157,7 @@ public class PackageDeclaration extends Node implements NodeWithAnnotations<Pack
     @Override
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public PackageDeclaration clone() {
-        return (PackageDeclaration) accept(new CloneVisitor(), null);
+        return (PackageDeclaration) accept(CloneVisitor.create(), null);
     }
 
     @Override

@@ -187,7 +187,7 @@ public class WildcardType extends Type implements NodeWithAnnotations<WildcardTy
     @Override
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public WildcardType clone() {
-        return (WildcardType) accept(new CloneVisitor(), null);
+        return (WildcardType) accept(CloneVisitor.create(), null);
     }
 
     @Override

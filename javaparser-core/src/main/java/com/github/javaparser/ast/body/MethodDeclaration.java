@@ -322,7 +322,7 @@ public class MethodDeclaration extends CallableDeclaration<MethodDeclaration> im
     @Override
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public MethodDeclaration clone() {
-        return (MethodDeclaration) accept(new CloneVisitor(), null);
+        return (MethodDeclaration) accept(CloneVisitor.create(), null);
     }
 
     @Override

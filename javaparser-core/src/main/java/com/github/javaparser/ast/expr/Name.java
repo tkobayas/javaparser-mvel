@@ -163,7 +163,7 @@ public class Name extends Node implements NodeWithIdentifier<Name> {
     @Override
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public Name clone() {
-        return (Name) accept(new CloneVisitor(), null);
+        return (Name) accept(CloneVisitor.create(), null);
     }
 
     @Override

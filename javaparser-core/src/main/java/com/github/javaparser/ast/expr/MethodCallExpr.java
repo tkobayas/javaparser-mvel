@@ -239,7 +239,7 @@ public class MethodCallExpr extends Expression implements NodeWithTypeArguments<
     @Override
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public MethodCallExpr clone() {
-        return (MethodCallExpr) accept(new CloneVisitor(), null);
+        return (MethodCallExpr) accept(CloneVisitor.create(), null);
     }
 
     @Override

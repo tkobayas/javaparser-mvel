@@ -747,7 +747,7 @@ public abstract class Node implements Cloneable, HasParentNode<Node>, Visitable,
     @Override
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public Node clone() {
-        return (Node) accept(new CloneVisitor(), null);
+        return (Node) accept(CloneVisitor.create(), null);
     }
 
     /**

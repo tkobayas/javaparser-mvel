@@ -60,7 +60,7 @@ public abstract class ReferenceType extends Type {
     @Override
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public ReferenceType clone() {
-        return (ReferenceType) accept(new CloneVisitor(), null);
+        return (ReferenceType) accept(CloneVisitor.create(), null);
     }
 
     @Override

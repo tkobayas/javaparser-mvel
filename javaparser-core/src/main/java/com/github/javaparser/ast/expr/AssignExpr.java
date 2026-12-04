@@ -198,7 +198,7 @@ public class AssignExpr extends Expression {
     @Override
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public AssignExpr clone() {
-        return (AssignExpr) accept(new CloneVisitor(), null);
+        return (AssignExpr) accept(CloneVisitor.create(), null);
     }
 
     @Override

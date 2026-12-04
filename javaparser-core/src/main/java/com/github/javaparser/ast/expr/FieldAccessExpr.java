@@ -167,7 +167,7 @@ public class FieldAccessExpr extends Expression implements NodeWithSimpleName<Fi
     @Override
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public FieldAccessExpr clone() {
-        return (FieldAccessExpr) accept(new CloneVisitor(), null);
+        return (FieldAccessExpr) accept(CloneVisitor.create(), null);
     }
 
     @Override

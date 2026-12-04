@@ -124,7 +124,7 @@ public class ThisExpr extends Expression implements Resolvable<ResolvedTypeDecla
     @Override
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public ThisExpr clone() {
-        return (ThisExpr) accept(new CloneVisitor(), null);
+        return (ThisExpr) accept(CloneVisitor.create(), null);
     }
 
     @Override

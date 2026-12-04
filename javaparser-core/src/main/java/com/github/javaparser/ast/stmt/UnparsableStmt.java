@@ -68,7 +68,7 @@ public class UnparsableStmt extends Statement {
     @Override
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public UnparsableStmt clone() {
-        return (UnparsableStmt) accept(new CloneVisitor(), null);
+        return (UnparsableStmt) accept(CloneVisitor.create(), null);
     }
 
     @Override

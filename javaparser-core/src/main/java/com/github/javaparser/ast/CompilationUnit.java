@@ -819,7 +819,7 @@ public class CompilationUnit extends Node {
     @Override
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public CompilationUnit clone() {
-        return (CompilationUnit) accept(new CloneVisitor(), null);
+        return (CompilationUnit) accept(CloneVisitor.create(), null);
     }
 
     @Override

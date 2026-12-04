@@ -101,7 +101,7 @@ public class BooleanLiteralExpr extends LiteralExpr {
     @Override
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public BooleanLiteralExpr clone() {
-        return (BooleanLiteralExpr) accept(new CloneVisitor(), null);
+        return (BooleanLiteralExpr) accept(CloneVisitor.create(), null);
     }
 
     @Override

@@ -167,7 +167,7 @@ public class InstanceOfExpr extends Expression implements NodeWithType<InstanceO
     @Override
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public InstanceOfExpr clone() {
-        return (InstanceOfExpr) accept(new CloneVisitor(), null);
+        return (InstanceOfExpr) accept(CloneVisitor.create(), null);
     }
 
     @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")

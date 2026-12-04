@@ -122,7 +122,7 @@ public class MemberValuePair extends Node implements NodeWithSimpleName<MemberVa
     @Override
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public MemberValuePair clone() {
-        return (MemberValuePair) accept(new CloneVisitor(), null);
+        return (MemberValuePair) accept(CloneVisitor.create(), null);
     }
 
     @Override

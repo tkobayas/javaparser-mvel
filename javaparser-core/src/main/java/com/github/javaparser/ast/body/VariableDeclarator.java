@@ -244,7 +244,7 @@ public class VariableDeclarator extends Node implements NodeWithType<VariableDec
     @Override
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public VariableDeclarator clone() {
-        return (VariableDeclarator) accept(new CloneVisitor(), null);
+        return (VariableDeclarator) accept(CloneVisitor.create(), null);
     }
 
     @Override

@@ -106,7 +106,7 @@ public abstract class BodyDeclaration<T extends BodyDeclaration<?>> extends Node
     @Override
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public BodyDeclaration<?> clone() {
-        return (BodyDeclaration<?>) accept(new CloneVisitor(), null);
+        return (BodyDeclaration<?>) accept(CloneVisitor.create(), null);
     }
 
     @Override

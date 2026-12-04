@@ -174,7 +174,7 @@ public class EnumConstantDeclaration extends BodyDeclaration<EnumConstantDeclara
     @Override
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public EnumConstantDeclaration clone() {
-        return (EnumConstantDeclaration) accept(new CloneVisitor(), null);
+        return (EnumConstantDeclaration) accept(CloneVisitor.create(), null);
     }
 
     @Override

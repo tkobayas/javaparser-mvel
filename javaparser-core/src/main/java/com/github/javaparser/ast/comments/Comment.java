@@ -165,7 +165,7 @@ public abstract class Comment extends Node {
     @Override
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public Comment clone() {
-        return (Comment) accept(new CloneVisitor(), null);
+        return (Comment) accept(CloneVisitor.create(), null);
     }
 
     @Override

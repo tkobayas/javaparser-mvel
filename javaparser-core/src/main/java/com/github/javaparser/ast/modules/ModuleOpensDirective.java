@@ -134,7 +134,7 @@ public class ModuleOpensDirective extends ModuleDirective implements NodeWithNam
     @Override
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public ModuleOpensDirective clone() {
-        return (ModuleOpensDirective) accept(new CloneVisitor(), null);
+        return (ModuleOpensDirective) accept(CloneVisitor.create(), null);
     }
 
     @Override

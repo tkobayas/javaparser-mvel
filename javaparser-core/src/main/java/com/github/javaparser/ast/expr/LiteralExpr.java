@@ -54,7 +54,7 @@ public abstract class LiteralExpr extends Expression {
     @Override
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public LiteralExpr clone() {
-        return (LiteralExpr) accept(new CloneVisitor(), null);
+        return (LiteralExpr) accept(CloneVisitor.create(), null);
     }
 
     @Override

@@ -194,7 +194,7 @@ public class ConstructorDeclaration extends CallableDeclaration<ConstructorDecla
     @Override
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public ConstructorDeclaration clone() {
-        return (ConstructorDeclaration) accept(new CloneVisitor(), null);
+        return (ConstructorDeclaration) accept(CloneVisitor.create(), null);
     }
 
     @Override

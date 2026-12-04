@@ -151,7 +151,7 @@ public class ReceiverParameter extends Node implements NodeWithType<ReceiverPara
     @Override
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public ReceiverParameter clone() {
-        return (ReceiverParameter) accept(new CloneVisitor(), null);
+        return (ReceiverParameter) accept(CloneVisitor.create(), null);
     }
 
     @Override

@@ -329,7 +329,7 @@ public abstract class CallableDeclaration<T extends CallableDeclaration<?>> exte
     @Override
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public CallableDeclaration<?> clone() {
-        return (CallableDeclaration<?>) accept(new CloneVisitor(), null);
+        return (CallableDeclaration<?>) accept(CloneVisitor.create(), null);
     }
 
     @Override

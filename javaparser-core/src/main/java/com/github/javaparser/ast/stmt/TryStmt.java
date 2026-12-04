@@ -251,7 +251,7 @@ public class TryStmt extends Statement {
     @Override
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public TryStmt clone() {
-        return (TryStmt) accept(new CloneVisitor(), null);
+        return (TryStmt) accept(CloneVisitor.create(), null);
     }
 
     @Override

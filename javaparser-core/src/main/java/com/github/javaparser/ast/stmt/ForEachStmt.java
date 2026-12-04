@@ -181,7 +181,7 @@ public class ForEachStmt extends Statement implements NodeWithBody<ForEachStmt> 
     @Override
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public ForEachStmt clone() {
-        return (ForEachStmt) accept(new CloneVisitor(), null);
+        return (ForEachStmt) accept(CloneVisitor.create(), null);
     }
 
     @Override

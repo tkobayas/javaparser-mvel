@@ -123,7 +123,7 @@ public class SynchronizedStmt extends Statement implements NodeWithBlockStmt<Syn
     @Override
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public SynchronizedStmt clone() {
-        return (SynchronizedStmt) accept(new CloneVisitor(), null);
+        return (SynchronizedStmt) accept(CloneVisitor.create(), null);
     }
 
     @Override

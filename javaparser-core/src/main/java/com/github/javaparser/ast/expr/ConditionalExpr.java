@@ -142,7 +142,7 @@ public class ConditionalExpr extends Expression implements NodeWithCondition<Con
     @Override
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public ConditionalExpr clone() {
-        return (ConditionalExpr) accept(new CloneVisitor(), null);
+        return (ConditionalExpr) accept(CloneVisitor.create(), null);
     }
 
     @Override

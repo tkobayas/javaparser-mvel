@@ -330,7 +330,7 @@ public class ClassOrInterfaceDeclaration extends TypeDeclaration<ClassOrInterfac
     @Override
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public ClassOrInterfaceDeclaration clone() {
-        return (ClassOrInterfaceDeclaration) accept(new CloneVisitor(), null);
+        return (ClassOrInterfaceDeclaration) accept(CloneVisitor.create(), null);
     }
 
     @Override

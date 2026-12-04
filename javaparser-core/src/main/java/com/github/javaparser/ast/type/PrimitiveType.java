@@ -225,7 +225,7 @@ public class PrimitiveType extends Type implements NodeWithAnnotations<Primitive
     @Override
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public PrimitiveType clone() {
-        return (PrimitiveType) accept(new CloneVisitor(), null);
+        return (PrimitiveType) accept(CloneVisitor.create(), null);
     }
 
     @Override

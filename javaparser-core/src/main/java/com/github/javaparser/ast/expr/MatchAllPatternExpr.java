@@ -157,7 +157,7 @@ public class MatchAllPatternExpr extends ComponentPatternExpr implements NodeWit
     @Override
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public MatchAllPatternExpr clone() {
-        return (MatchAllPatternExpr) accept(new CloneVisitor(), null);
+        return (MatchAllPatternExpr) accept(CloneVisitor.create(), null);
     }
 
     @Override

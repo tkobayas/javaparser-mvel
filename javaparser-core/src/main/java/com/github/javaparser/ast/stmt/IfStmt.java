@@ -205,7 +205,7 @@ public class IfStmt extends Statement implements NodeWithCondition<IfStmt> {
     @Override
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public IfStmt clone() {
-        return (IfStmt) accept(new CloneVisitor(), null);
+        return (IfStmt) accept(CloneVisitor.create(), null);
     }
 
     @Override

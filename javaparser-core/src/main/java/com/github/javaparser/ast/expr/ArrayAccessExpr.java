@@ -119,7 +119,7 @@ public class ArrayAccessExpr extends Expression {
     @Override
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public ArrayAccessExpr clone() {
-        return (ArrayAccessExpr) accept(new CloneVisitor(), null);
+        return (ArrayAccessExpr) accept(CloneVisitor.create(), null);
     }
 
     @Override

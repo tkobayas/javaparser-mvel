@@ -203,7 +203,7 @@ public class BinaryExpr extends Expression {
     @Override
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public BinaryExpr clone() {
-        return (BinaryExpr) accept(new CloneVisitor(), null);
+        return (BinaryExpr) accept(CloneVisitor.create(), null);
     }
 
     @Override

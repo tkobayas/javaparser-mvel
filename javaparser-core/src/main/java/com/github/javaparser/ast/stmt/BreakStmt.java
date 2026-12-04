@@ -142,7 +142,7 @@ public class BreakStmt extends Statement {
     @Override
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public BreakStmt clone() {
-        return (BreakStmt) accept(new CloneVisitor(), null);
+        return (BreakStmt) accept(CloneVisitor.create(), null);
     }
 
     @Override

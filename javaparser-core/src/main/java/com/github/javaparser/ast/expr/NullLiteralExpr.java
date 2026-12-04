@@ -69,7 +69,7 @@ public class NullLiteralExpr extends LiteralExpr {
     @Override
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public NullLiteralExpr clone() {
-        return (NullLiteralExpr) accept(new CloneVisitor(), null);
+        return (NullLiteralExpr) accept(CloneVisitor.create(), null);
     }
 
     @Override

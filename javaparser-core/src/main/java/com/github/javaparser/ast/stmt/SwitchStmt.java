@@ -173,7 +173,7 @@ public class SwitchStmt extends Statement implements SwitchNode {
     @Override
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public SwitchStmt clone() {
-        return (SwitchStmt) accept(new CloneVisitor(), null);
+        return (SwitchStmt) accept(CloneVisitor.create(), null);
     }
 
     @Override

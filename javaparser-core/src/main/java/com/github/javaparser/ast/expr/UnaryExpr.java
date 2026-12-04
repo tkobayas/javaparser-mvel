@@ -166,7 +166,7 @@ public class UnaryExpr extends Expression implements NodeWithExpression<UnaryExp
     @Override
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public UnaryExpr clone() {
-        return (UnaryExpr) accept(new CloneVisitor(), null);
+        return (UnaryExpr) accept(CloneVisitor.create(), null);
     }
 
     @Override

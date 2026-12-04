@@ -149,7 +149,7 @@ public class TypePatternExpr extends PatternExpr implements NodeWithSimpleName<T
     @Override
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public TypePatternExpr clone() {
-        return (TypePatternExpr) accept(new CloneVisitor(), null);
+        return (TypePatternExpr) accept(CloneVisitor.create(), null);
     }
 
     @Override

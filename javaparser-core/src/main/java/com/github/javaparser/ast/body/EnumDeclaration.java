@@ -169,7 +169,7 @@ public class EnumDeclaration extends TypeDeclaration<EnumDeclaration> implements
     @Override
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public EnumDeclaration clone() {
-        return (EnumDeclaration) accept(new CloneVisitor(), null);
+        return (EnumDeclaration) accept(CloneVisitor.create(), null);
     }
 
     @Override

@@ -211,7 +211,7 @@ public class VariableDeclarationExpr extends Expression implements NodeWithFinal
     @Override
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public VariableDeclarationExpr clone() {
-        return (VariableDeclarationExpr) accept(new CloneVisitor(), null);
+        return (VariableDeclarationExpr) accept(CloneVisitor.create(), null);
     }
 
     @Override

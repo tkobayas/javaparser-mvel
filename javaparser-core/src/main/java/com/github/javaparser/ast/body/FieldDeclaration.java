@@ -289,7 +289,7 @@ public class FieldDeclaration extends BodyDeclaration<FieldDeclaration> implemen
     @Override
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public FieldDeclaration clone() {
-        return (FieldDeclaration) accept(new CloneVisitor(), null);
+        return (FieldDeclaration) accept(CloneVisitor.create(), null);
     }
 
     @Override

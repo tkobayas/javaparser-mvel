@@ -98,7 +98,7 @@ public class LocalRecordDeclarationStmt extends Statement {
     @Override
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public LocalRecordDeclarationStmt clone() {
-        return (LocalRecordDeclarationStmt) accept(new CloneVisitor(), null);
+        return (LocalRecordDeclarationStmt) accept(CloneVisitor.create(), null);
     }
 
     @Override

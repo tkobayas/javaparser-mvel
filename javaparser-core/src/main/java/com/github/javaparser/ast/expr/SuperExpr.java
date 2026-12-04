@@ -117,7 +117,7 @@ public class SuperExpr extends Expression {
     @Override
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public SuperExpr clone() {
-        return (SuperExpr) accept(new CloneVisitor(), null);
+        return (SuperExpr) accept(CloneVisitor.create(), null);
     }
 
     @Override

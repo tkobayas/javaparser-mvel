@@ -100,7 +100,7 @@ public class ThrowStmt extends Statement implements NodeWithExpression<ThrowStmt
     @Override
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public ThrowStmt clone() {
-        return (ThrowStmt) accept(new CloneVisitor(), null);
+        return (ThrowStmt) accept(CloneVisitor.create(), null);
     }
 
     @Override

@@ -100,7 +100,7 @@ public class ClassExpr extends Expression implements NodeWithType<ClassExpr, Typ
     @Override
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public ClassExpr clone() {
-        return (ClassExpr) accept(new CloneVisitor(), null);
+        return (ClassExpr) accept(CloneVisitor.create(), null);
     }
 
     @Override

@@ -210,7 +210,7 @@ public class ArrayCreationExpr extends Expression {
     @Override
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public ArrayCreationExpr clone() {
-        return (ArrayCreationExpr) accept(new CloneVisitor(), null);
+        return (ArrayCreationExpr) accept(CloneVisitor.create(), null);
     }
 
     @Override

@@ -264,7 +264,7 @@ public class ClassOrInterfaceType extends ReferenceType implements NodeWithSimpl
     @Override
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public ClassOrInterfaceType clone() {
-        return (ClassOrInterfaceType) accept(new CloneVisitor(), null);
+        return (ClassOrInterfaceType) accept(CloneVisitor.create(), null);
     }
 
     @Override

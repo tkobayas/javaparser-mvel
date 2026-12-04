@@ -129,7 +129,7 @@ public abstract class PatternExpr extends ComponentPatternExpr implements NodeWi
     @Override
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public PatternExpr clone() {
-        return (PatternExpr) accept(new CloneVisitor(), null);
+        return (PatternExpr) accept(CloneVisitor.create(), null);
     }
 
     @Override

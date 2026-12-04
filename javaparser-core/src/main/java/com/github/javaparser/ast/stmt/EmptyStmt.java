@@ -67,7 +67,7 @@ public class EmptyStmt extends Statement {
     @Override
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public EmptyStmt clone() {
-        return (EmptyStmt) accept(new CloneVisitor(), null);
+        return (EmptyStmt) accept(CloneVisitor.create(), null);
     }
 
     @Override

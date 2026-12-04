@@ -91,7 +91,7 @@ public class ModuleUsesDirective extends ModuleDirective implements NodeWithName
     @Override
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public ModuleUsesDirective clone() {
-        return (ModuleUsesDirective) accept(new CloneVisitor(), null);
+        return (ModuleUsesDirective) accept(CloneVisitor.create(), null);
     }
 
     @Override

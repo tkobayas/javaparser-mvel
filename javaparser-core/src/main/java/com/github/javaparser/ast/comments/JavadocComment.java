@@ -79,7 +79,7 @@ public abstract class JavadocComment extends Comment {
     @Override
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public JavadocComment clone() {
-        return (JavadocComment) accept(new CloneVisitor(), null);
+        return (JavadocComment) accept(CloneVisitor.create(), null);
     }
 
     @Override

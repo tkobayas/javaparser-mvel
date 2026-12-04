@@ -130,7 +130,7 @@ public class ContinueStmt extends Statement implements NodeWithOptionalLabel<Con
     @Override
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public ContinueStmt clone() {
-        return (ContinueStmt) accept(new CloneVisitor(), null);
+        return (ContinueStmt) accept(CloneVisitor.create(), null);
     }
 
     @Override

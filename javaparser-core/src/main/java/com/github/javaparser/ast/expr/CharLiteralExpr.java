@@ -113,7 +113,7 @@ public class CharLiteralExpr extends LiteralStringValueExpr {
     @Override
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public CharLiteralExpr clone() {
-        return (CharLiteralExpr) accept(new CloneVisitor(), null);
+        return (CharLiteralExpr) accept(CloneVisitor.create(), null);
     }
 
     @Override

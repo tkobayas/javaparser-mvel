@@ -187,7 +187,7 @@ public class Modifier extends Node {
     @Override
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public Modifier clone() {
-        return (Modifier) accept(new CloneVisitor(), null);
+        return (Modifier) accept(CloneVisitor.create(), null);
     }
 
     @Override

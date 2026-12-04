@@ -221,7 +221,7 @@ public class ExplicitConstructorInvocationStmt extends Statement implements Node
     @Override
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public ExplicitConstructorInvocationStmt clone() {
-        return (ExplicitConstructorInvocationStmt) accept(new CloneVisitor(), null);
+        return (ExplicitConstructorInvocationStmt) accept(CloneVisitor.create(), null);
     }
 
     @Override

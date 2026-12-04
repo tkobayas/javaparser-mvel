@@ -105,7 +105,7 @@ public abstract class ComponentPatternExpr extends Expression {
     @Override
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public ComponentPatternExpr clone() {
-        return (ComponentPatternExpr) accept(new CloneVisitor(), null);
+        return (ComponentPatternExpr) accept(CloneVisitor.create(), null);
     }
 
     @Override

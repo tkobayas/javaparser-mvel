@@ -83,7 +83,7 @@ public class VarType extends Type {
     @Override
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public VarType clone() {
-        return (VarType) accept(new CloneVisitor(), null);
+        return (VarType) accept(CloneVisitor.create(), null);
     }
 
     @Override

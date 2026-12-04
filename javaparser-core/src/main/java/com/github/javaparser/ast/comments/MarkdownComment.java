@@ -211,7 +211,7 @@ public class MarkdownComment extends JavadocComment {
     @Override
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public MarkdownComment clone() {
-        return (MarkdownComment) accept(new CloneVisitor(), null);
+        return (MarkdownComment) accept(CloneVisitor.create(), null);
     }
 
     @Override

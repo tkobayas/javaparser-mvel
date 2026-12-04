@@ -113,7 +113,7 @@ public class BlockStmt extends Statement implements NodeWithStatements<BlockStmt
     @Override
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public BlockStmt clone() {
-        return (BlockStmt) accept(new CloneVisitor(), null);
+        return (BlockStmt) accept(CloneVisitor.create(), null);
     }
 
     @Override

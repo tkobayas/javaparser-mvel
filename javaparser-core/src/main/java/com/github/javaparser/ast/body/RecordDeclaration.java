@@ -290,7 +290,7 @@ public class RecordDeclaration extends TypeDeclaration<RecordDeclaration> implem
     @Override
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public RecordDeclaration clone() {
-        return (RecordDeclaration) accept(new CloneVisitor(), null);
+        return (RecordDeclaration) accept(CloneVisitor.create(), null);
     }
 
     @Override

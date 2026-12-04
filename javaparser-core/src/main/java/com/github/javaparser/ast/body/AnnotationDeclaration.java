@@ -84,7 +84,7 @@ public class AnnotationDeclaration extends TypeDeclaration<AnnotationDeclaration
     @Override
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public AnnotationDeclaration clone() {
-        return (AnnotationDeclaration) accept(new CloneVisitor(), null);
+        return (AnnotationDeclaration) accept(CloneVisitor.create(), null);
     }
 
     @Override

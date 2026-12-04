@@ -144,7 +144,7 @@ public class UnionType extends Type implements NodeWithAnnotations<UnionType> {
     @Override
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public UnionType clone() {
-        return (UnionType) accept(new CloneVisitor(), null);
+        return (UnionType) accept(CloneVisitor.create(), null);
     }
 
     @Override

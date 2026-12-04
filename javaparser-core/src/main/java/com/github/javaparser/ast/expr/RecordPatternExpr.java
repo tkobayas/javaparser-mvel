@@ -218,7 +218,7 @@ public class RecordPatternExpr extends PatternExpr implements NodeWithFinalModif
     @Override
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public RecordPatternExpr clone() {
-        return (RecordPatternExpr) accept(new CloneVisitor(), null);
+        return (RecordPatternExpr) accept(CloneVisitor.create(), null);
     }
 
     @Override

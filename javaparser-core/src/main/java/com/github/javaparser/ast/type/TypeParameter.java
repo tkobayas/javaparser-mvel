@@ -186,7 +186,7 @@ public class TypeParameter extends ReferenceType implements NodeWithSimpleName<T
     @Override
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public TypeParameter clone() {
-        return (TypeParameter) accept(new CloneVisitor(), null);
+        return (TypeParameter) accept(CloneVisitor.create(), null);
     }
 
     @Override

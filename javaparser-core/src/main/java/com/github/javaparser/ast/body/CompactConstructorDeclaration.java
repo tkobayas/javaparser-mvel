@@ -286,7 +286,7 @@ public class CompactConstructorDeclaration extends BodyDeclaration<CompactConstr
     @Override
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public CompactConstructorDeclaration clone() {
-        return (CompactConstructorDeclaration) accept(new CloneVisitor(), null);
+        return (CompactConstructorDeclaration) accept(CloneVisitor.create(), null);
     }
 
     @Override

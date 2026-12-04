@@ -78,7 +78,7 @@ public class MarkerAnnotationExpr extends AnnotationExpr {
     @Override
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public MarkerAnnotationExpr clone() {
-        return (MarkerAnnotationExpr) accept(new CloneVisitor(), null);
+        return (MarkerAnnotationExpr) accept(CloneVisitor.create(), null);
     }
 
     @Override

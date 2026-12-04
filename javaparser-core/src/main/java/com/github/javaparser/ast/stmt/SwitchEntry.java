@@ -255,7 +255,7 @@ public class SwitchEntry extends Node implements NodeWithStatements<SwitchEntry>
     @Override
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public SwitchEntry clone() {
-        return (SwitchEntry) accept(new CloneVisitor(), null);
+        return (SwitchEntry) accept(CloneVisitor.create(), null);
     }
 
     @Override

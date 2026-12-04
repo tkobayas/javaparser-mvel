@@ -53,7 +53,7 @@ public abstract class ModuleDirective extends Node {
     @Override
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public ModuleDirective clone() {
-        return (ModuleDirective) accept(new CloneVisitor(), null);
+        return (ModuleDirective) accept(CloneVisitor.create(), null);
     }
 
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")

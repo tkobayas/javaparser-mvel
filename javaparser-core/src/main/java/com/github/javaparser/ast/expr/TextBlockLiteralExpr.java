@@ -108,7 +108,7 @@ public class TextBlockLiteralExpr extends LiteralStringValueExpr {
     @Override
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public TextBlockLiteralExpr clone() {
-        return (TextBlockLiteralExpr) accept(new CloneVisitor(), null);
+        return (TextBlockLiteralExpr) accept(CloneVisitor.create(), null);
     }
 
     @Override

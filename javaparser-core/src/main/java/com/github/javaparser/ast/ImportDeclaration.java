@@ -218,7 +218,7 @@ public class ImportDeclaration extends Node implements NodeWithName<ImportDeclar
     @Override
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public ImportDeclaration clone() {
-        return (ImportDeclaration) accept(new CloneVisitor(), null);
+        return (ImportDeclaration) accept(CloneVisitor.create(), null);
     }
 
     @Override
