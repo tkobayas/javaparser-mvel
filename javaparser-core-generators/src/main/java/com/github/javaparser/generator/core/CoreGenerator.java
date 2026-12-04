@@ -32,7 +32,9 @@ import com.github.javaparser.generator.core.quality.NotNullGenerator;
 import com.github.javaparser.generator.core.visitor.*;
 import com.github.javaparser.ast.Node;
 import com.github.javaparser.metamodel.BaseNodeMetaModel;
+import com.github.javaparser.metamodel.DrlMetaModel;
 import com.github.javaparser.metamodel.JavaParserMetaModel;
+import com.github.javaparser.metamodel.MvelMetaModel;
 import com.github.javaparser.utils.Log;
 import com.github.javaparser.utils.SourceRoot;
 import java.nio.file.Path;
@@ -81,8 +83,8 @@ public class CoreGenerator {
         String visitorPkg = "com.github.javaparser.ast.visitor";
         String extensionPkg = "org.mvel3.parser.ast.visitor";
 
-        List<BaseNodeMetaModel> mvelNodes = resolveMetaModels(MVEL_NODE_NAMES);
-        List<BaseNodeMetaModel> drlNodes = resolveMetaModels(DRL_NODE_NAMES);
+        List<BaseNodeMetaModel> mvelNodes = resolveMetaModels(MvelMetaModel.getNodeMetaModels(), MVEL_NODE_NAMES);
+        List<BaseNodeMetaModel> drlNodes = resolveMetaModels(DrlMetaModel.getNodeMetaModels(), DRL_NODE_NAMES);
         List<BaseNodeMetaModel> allExtensionNodes = new java.util.ArrayList<>(mvelNodes);
         allExtensionNodes.addAll(drlNodes);
 
@@ -91,6 +93,9 @@ public class CoreGenerator {
 
         new ExtensionVisitorClassGenerator(sourceRoot, sourceRoot, extensionPkg, "Mvel", "", mvelNodes).generate();
         new ExtensionVisitorClassGenerator(sourceRoot, sourceRoot, extensionPkg, "Drl", "Mvel", drlNodes).generate();
+
+        new ExtensionTypeCastingGenerator(sourceRoot, sourceRoot, extensionPkg, "MvelExpressions", mvelNodes).generate();
+        new ExtensionTypeCastingGenerator(sourceRoot, sourceRoot, extensionPkg, "DrlExpressions", drlNodes).generate();
 
         sourceRoot.saveAll();
     }
@@ -130,18 +135,19 @@ public class CoreGenerator {
     private static final Set<String> MVEL_NODE_NAMES = Set.of(
             "InlineCastExpr", "FullyQualifiedInlineCastExpr", "BigDecimalLiteralExpr", "BigIntegerLiteralExpr",
             "DrlNameExpr", "DrlxExpression", "HalfBinaryExpr", "PointFreeExpr", "HalfPointFreeExpr",
+            "InfixOperatorExpr", "CompactWithExpression",
             "ListCreationLiteralExpression", "ListCreationLiteralExpressionElement",
             "MapCreationLiteralExpression", "MapCreationLiteralExpressionKeyValuePair",
             "NullSafeFieldAccessExpr", "NullSafeMethodCallExpr",
             "TemporalChunkExpr", "TemporalLiteralChunkExpr", "TemporalLiteralExpr", "TemporalLiteralInfiniteChunkExpr",
-            "ModifyStatement", "WithStatement",
+            "AbstractContextStatement", "ModifyStatement", "WithStatement",
             "OOPathChunk", "OOPathExpr");
 
     private static final Set<String> DRL_NODE_NAMES = Set.of(
             "RuleItem", "RulePattern", "RuleJoinedPatterns", "RuleConsequence", "RuleBody", "RuleDeclaration");
 
-    private static List<BaseNodeMetaModel> resolveMetaModels(Set<String> names) {
-        return JavaParserMetaModel.getNodeMetaModels().stream()
+    private static List<BaseNodeMetaModel> resolveMetaModels(List<BaseNodeMetaModel> metaModels, Set<String> names) {
+        return metaModels.stream()
                 .filter(m -> names.contains(m.getTypeName()))
                 .toList();
     }
