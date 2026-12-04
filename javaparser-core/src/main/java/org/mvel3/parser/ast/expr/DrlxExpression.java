@@ -121,6 +121,6 @@ public class DrlxExpression extends Expression {
     @Override
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public DrlxExpression clone() {
-        return (DrlxExpression) accept(new CloneVisitor(), null);
+        return (DrlxExpression) accept(CloneVisitor.create(), null);
     }
 }

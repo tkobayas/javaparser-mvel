@@ -103,6 +103,6 @@ public class BigIntegerLiteralExpr extends LiteralStringValueExpr {
     @Override
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public BigIntegerLiteralExpr clone() {
-        return (BigIntegerLiteralExpr) accept(new CloneVisitor(), null);
+        return (BigIntegerLiteralExpr) accept(CloneVisitor.create(), null);
     }
 }

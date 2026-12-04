@@ -43,6 +43,6 @@ public class WithStatement extends AbstractContextStatement<WithStatement, Expre
     @Override
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public WithStatement clone() {
-        return (WithStatement) accept(new CloneVisitor(), null);
+        return (WithStatement) accept(CloneVisitor.create(), null);
     }
 }

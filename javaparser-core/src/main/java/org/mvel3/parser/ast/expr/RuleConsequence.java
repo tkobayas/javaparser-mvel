@@ -92,6 +92,6 @@ public class RuleConsequence extends RuleItem {
     @Override
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public RuleConsequence clone() {
-        return (RuleConsequence) accept(new CloneVisitor(), null);
+        return (RuleConsequence) accept(CloneVisitor.create(), null);
     }
 }

@@ -133,6 +133,6 @@ public class InlineCastExpr extends Expression implements NodeWithType<InlineCas
     @Override
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public InlineCastExpr clone() {
-        return (InlineCastExpr) accept(new CloneVisitor(), null);
+        return (InlineCastExpr) accept(CloneVisitor.create(), null);
     }
 }

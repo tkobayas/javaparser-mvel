@@ -260,6 +260,6 @@ public class NullSafeFieldAccessExpr extends Expression implements NodeWithSimpl
     @Override
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public NullSafeFieldAccessExpr clone() {
-        return (NullSafeFieldAccessExpr) accept(new CloneVisitor(), null);
+        return (NullSafeFieldAccessExpr) accept(CloneVisitor.create(), null);
     }
 }

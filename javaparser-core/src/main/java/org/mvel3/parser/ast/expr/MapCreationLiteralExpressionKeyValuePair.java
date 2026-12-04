@@ -101,6 +101,6 @@ public class MapCreationLiteralExpressionKeyValuePair extends Expression {
     @Override
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public MapCreationLiteralExpressionKeyValuePair clone() {
-        return (MapCreationLiteralExpressionKeyValuePair) accept(new CloneVisitor(), null);
+        return (MapCreationLiteralExpressionKeyValuePair) accept(CloneVisitor.create(), null);
     }
 }

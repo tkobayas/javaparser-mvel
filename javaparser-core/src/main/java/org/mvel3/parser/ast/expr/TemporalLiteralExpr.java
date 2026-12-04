@@ -111,6 +111,6 @@ public class TemporalLiteralExpr extends LiteralExpr {
     @Override
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public TemporalLiteralExpr clone() {
-        return (TemporalLiteralExpr) accept(new CloneVisitor(), null);
+        return (TemporalLiteralExpr) accept(CloneVisitor.create(), null);
     }
 }

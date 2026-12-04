@@ -222,6 +222,6 @@ public class OOPathChunk extends Expression {
     @Override
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public OOPathChunk clone() {
-        return (OOPathChunk) accept(new CloneVisitor(), null);
+        return (OOPathChunk) accept(CloneVisitor.create(), null);
     }
 }

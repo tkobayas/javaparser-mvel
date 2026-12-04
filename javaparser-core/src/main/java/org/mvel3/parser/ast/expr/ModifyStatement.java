@@ -43,6 +43,6 @@ public class ModifyStatement extends AbstractContextStatement<ModifyStatement, E
     @Override
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public ModifyStatement clone() {
-        return (ModifyStatement) accept(new CloneVisitor(), null);
+        return (ModifyStatement) accept(CloneVisitor.create(), null);
     }
 }

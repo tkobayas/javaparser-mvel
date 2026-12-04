@@ -142,6 +142,6 @@ public class RulePattern extends RuleItem {
     @Override
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public RulePattern clone() {
-        return (RulePattern) accept(new CloneVisitor(), null);
+        return (RulePattern) accept(CloneVisitor.create(), null);
     }
 }

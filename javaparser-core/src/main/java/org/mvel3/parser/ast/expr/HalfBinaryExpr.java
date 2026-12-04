@@ -162,6 +162,6 @@ public class HalfBinaryExpr extends Expression {
     @Override
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public HalfBinaryExpr clone() {
-        return (HalfBinaryExpr) accept(new CloneVisitor(), null);
+        return (HalfBinaryExpr) accept(CloneVisitor.create(), null);
     }
 }

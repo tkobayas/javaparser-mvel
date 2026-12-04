@@ -130,6 +130,6 @@ public class RuleJoinedPatterns extends RuleItem {
     @Override
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public RuleJoinedPatterns clone() {
-        return (RuleJoinedPatterns) accept(new CloneVisitor(), null);
+        return (RuleJoinedPatterns) accept(CloneVisitor.create(), null);
     }
 }

@@ -291,6 +291,6 @@ public class PointFreeExpr extends Expression {
     @Override
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public PointFreeExpr clone() {
-        return (PointFreeExpr) accept(new CloneVisitor(), null);
+        return (PointFreeExpr) accept(CloneVisitor.create(), null);
     }
 }

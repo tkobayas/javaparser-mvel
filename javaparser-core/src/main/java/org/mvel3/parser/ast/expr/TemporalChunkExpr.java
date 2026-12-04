@@ -43,6 +43,6 @@ public abstract class TemporalChunkExpr extends LiteralExpr {
     @Override
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public TemporalChunkExpr clone() {
-        return (TemporalChunkExpr) accept(new CloneVisitor(), null);
+        return (TemporalChunkExpr) accept(CloneVisitor.create(), null);
     }
 }

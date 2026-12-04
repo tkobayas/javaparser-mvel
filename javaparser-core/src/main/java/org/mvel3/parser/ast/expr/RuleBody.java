@@ -109,6 +109,6 @@ public class RuleBody extends Node {
     @Override
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public RuleBody clone() {
-        return (RuleBody) accept(new CloneVisitor(), null);
+        return (RuleBody) accept(CloneVisitor.create(), null);
     }
 }

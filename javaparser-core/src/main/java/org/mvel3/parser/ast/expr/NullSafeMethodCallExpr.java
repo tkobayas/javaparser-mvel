@@ -287,6 +287,6 @@ public class NullSafeMethodCallExpr extends Expression implements NodeWithTypeAr
     @Override
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public NullSafeMethodCallExpr clone() {
-        return (NullSafeMethodCallExpr) accept(new CloneVisitor(), null);
+        return (NullSafeMethodCallExpr) accept(CloneVisitor.create(), null);
     }
 }

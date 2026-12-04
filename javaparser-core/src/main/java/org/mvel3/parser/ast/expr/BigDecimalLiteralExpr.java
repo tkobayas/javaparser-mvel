@@ -102,6 +102,6 @@ public class BigDecimalLiteralExpr extends LiteralStringValueExpr {
     @Override
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public BigDecimalLiteralExpr clone() {
-        return (BigDecimalLiteralExpr) accept(new CloneVisitor(), null);
+        return (BigDecimalLiteralExpr) accept(CloneVisitor.create(), null);
     }
 }

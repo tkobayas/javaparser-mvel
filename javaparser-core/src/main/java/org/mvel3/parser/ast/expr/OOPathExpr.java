@@ -111,6 +111,6 @@ public class OOPathExpr extends Expression {
     @Override
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public OOPathExpr clone() {
-        return (OOPathExpr) accept(new CloneVisitor(), null);
+        return (OOPathExpr) accept(CloneVisitor.create(), null);
     }
 }

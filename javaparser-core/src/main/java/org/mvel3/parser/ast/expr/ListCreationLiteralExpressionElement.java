@@ -93,6 +93,6 @@ public class ListCreationLiteralExpressionElement extends Expression {
     @Override
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public ListCreationLiteralExpressionElement clone() {
-        return (ListCreationLiteralExpressionElement) accept(new CloneVisitor(), null);
+        return (ListCreationLiteralExpressionElement) accept(CloneVisitor.create(), null);
     }
 }

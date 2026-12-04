@@ -117,6 +117,6 @@ public class FullyQualifiedInlineCastExpr extends Expression {
     @Override
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public FullyQualifiedInlineCastExpr clone() {
-        return (FullyQualifiedInlineCastExpr) accept(new CloneVisitor(), null);
+        return (FullyQualifiedInlineCastExpr) accept(CloneVisitor.create(), null);
     }
 }

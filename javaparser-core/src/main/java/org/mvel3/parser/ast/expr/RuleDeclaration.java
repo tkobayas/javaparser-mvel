@@ -123,6 +123,6 @@ public class RuleDeclaration extends TypeDeclaration<RuleDeclaration> {
     @Override
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public RuleDeclaration clone() {
-        return (RuleDeclaration) accept(new CloneVisitor(), null);
+        return (RuleDeclaration) accept(CloneVisitor.create(), null);
     }
 }

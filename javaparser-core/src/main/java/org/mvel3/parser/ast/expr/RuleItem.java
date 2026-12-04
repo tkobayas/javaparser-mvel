@@ -43,6 +43,6 @@ public abstract class RuleItem extends Node {
     @Override
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public RuleItem clone() {
-        return (RuleItem) accept(new CloneVisitor(), null);
+        return (RuleItem) accept(CloneVisitor.create(), null);
     }
 }

@@ -112,6 +112,6 @@ public abstract class AbstractContextStatement<T extends AbstractContextStatemen
     @Override
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public AbstractContextStatement<?, ?> clone() {
-        return (AbstractContextStatement<?, ?>) accept(new CloneVisitor(), null);
+        return (AbstractContextStatement<?, ?>) accept(CloneVisitor.create(), null);
     }
 }

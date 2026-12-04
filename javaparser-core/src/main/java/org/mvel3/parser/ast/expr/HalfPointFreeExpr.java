@@ -271,6 +271,6 @@ public class HalfPointFreeExpr extends Expression {
     @Override
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public HalfPointFreeExpr clone() {
-        return (HalfPointFreeExpr) accept(new CloneVisitor(), null);
+        return (HalfPointFreeExpr) accept(CloneVisitor.create(), null);
     }
 }
