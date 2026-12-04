@@ -29,8 +29,6 @@ import com.github.javaparser.ast.observer.ObservableProperty;
 import static com.github.javaparser.utils.Utils.assertNotNull;
 import com.github.javaparser.ast.Node;
 import com.github.javaparser.ast.visitor.CloneVisitor;
-import com.github.javaparser.metamodel.DrlxExpressionMetaModel;
-import com.github.javaparser.metamodel.JavaParserMetaModel;
 import com.github.javaparser.ast.Generated;
 
 public class DrlxExpression extends Expression {
@@ -152,11 +150,5 @@ public class DrlxExpression extends Expression {
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public DrlxExpression clone() {
         return (DrlxExpression) accept(new CloneVisitor(), null);
-    }
-
-    @Override
-    @Generated("com.github.javaparser.generator.core.node.GetMetaModelGenerator")
-    public DrlxExpressionMetaModel getMetaModel() {
-        return JavaParserMetaModel.drlxExpressionMetaModel;
     }
 }

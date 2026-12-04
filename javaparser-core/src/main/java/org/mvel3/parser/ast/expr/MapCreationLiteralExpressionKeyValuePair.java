@@ -11,8 +11,6 @@ import com.github.javaparser.ast.observer.ObservableProperty;
 import static com.github.javaparser.utils.Utils.assertNotNull;
 import com.github.javaparser.ast.Node;
 import com.github.javaparser.ast.visitor.CloneVisitor;
-import com.github.javaparser.metamodel.MapCreationLiteralExpressionKeyValuePairMetaModel;
-import com.github.javaparser.metamodel.JavaParserMetaModel;
 import com.github.javaparser.ast.Generated;
 
 public class MapCreationLiteralExpressionKeyValuePair extends Expression {
@@ -132,11 +130,5 @@ public class MapCreationLiteralExpressionKeyValuePair extends Expression {
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public MapCreationLiteralExpressionKeyValuePair clone() {
         return (MapCreationLiteralExpressionKeyValuePair) accept(new CloneVisitor(), null);
-    }
-
-    @Override
-    @Generated("com.github.javaparser.generator.core.node.GetMetaModelGenerator")
-    public MapCreationLiteralExpressionKeyValuePairMetaModel getMetaModel() {
-        return JavaParserMetaModel.mapCreationLiteralExpressionKeyValuePairMetaModel;
     }
 }

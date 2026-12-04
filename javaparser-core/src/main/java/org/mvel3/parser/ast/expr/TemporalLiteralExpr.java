@@ -26,8 +26,6 @@ import com.github.javaparser.ast.observer.ObservableProperty;
 import com.github.javaparser.ast.visitor.CloneVisitor;
 import com.github.javaparser.ast.visitor.GenericVisitor;
 import com.github.javaparser.ast.visitor.VoidVisitor;
-import com.github.javaparser.metamodel.JavaParserMetaModel;
-import com.github.javaparser.metamodel.TemporalLiteralExprMetaModel;
 import java.util.Optional;
 import java.util.function.Consumer;
 import static com.github.javaparser.utils.Utils.assertNotNull;
@@ -141,11 +139,5 @@ public class TemporalLiteralExpr extends LiteralExpr {
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public TemporalLiteralExpr clone() {
         return (TemporalLiteralExpr) accept(new CloneVisitor(), null);
-    }
-
-    @Override
-    @Generated("com.github.javaparser.generator.core.node.GetMetaModelGenerator")
-    public TemporalLiteralExprMetaModel getMetaModel() {
-        return JavaParserMetaModel.temporalLiteralExprMetaModel;
     }
 }

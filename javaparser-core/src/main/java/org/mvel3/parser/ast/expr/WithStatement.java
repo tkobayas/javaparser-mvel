@@ -10,8 +10,6 @@ import com.github.javaparser.ast.visitor.VoidVisitor;
 import java.util.Optional;
 import java.util.function.Consumer;
 import com.github.javaparser.ast.visitor.CloneVisitor;
-import com.github.javaparser.metamodel.WithStatementMetaModel;
-import com.github.javaparser.metamodel.JavaParserMetaModel;
 import com.github.javaparser.ast.Generated;
 import com.github.javaparser.ast.Node;
 
@@ -71,11 +69,5 @@ public class WithStatement extends AbstractContextStatement<WithStatement, Expre
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public WithStatement clone() {
         return (WithStatement) accept(new CloneVisitor(), null);
-    }
-
-    @Override
-    @Generated("com.github.javaparser.generator.core.node.GetMetaModelGenerator")
-    public WithStatementMetaModel getMetaModel() {
-        return JavaParserMetaModel.withStatementMetaModel;
     }
 }

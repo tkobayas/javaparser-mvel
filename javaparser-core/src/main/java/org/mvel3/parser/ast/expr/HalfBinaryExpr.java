@@ -33,12 +33,10 @@ import com.github.javaparser.ast.observer.ObservableProperty;
 import com.github.javaparser.ast.visitor.CloneVisitor;
 import com.github.javaparser.ast.visitor.GenericVisitor;
 import com.github.javaparser.ast.visitor.VoidVisitor;
-import com.github.javaparser.metamodel.JavaParserMetaModel;
 import com.github.javaparser.printer.Stringable;
 import static com.github.javaparser.utils.Utils.assertNotNull;
 import java.util.Optional;
 import java.util.function.Consumer;
-import com.github.javaparser.metamodel.HalfBinaryExprMetaModel;
 import com.github.javaparser.ast.Generated;
 
 public class HalfBinaryExpr extends Expression {
@@ -193,11 +191,5 @@ public class HalfBinaryExpr extends Expression {
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public HalfBinaryExpr clone() {
         return (HalfBinaryExpr) accept(new CloneVisitor(), null);
-    }
-
-    @Override
-    @Generated("com.github.javaparser.generator.core.node.GetMetaModelGenerator")
-    public HalfBinaryExprMetaModel getMetaModel() {
-        return JavaParserMetaModel.halfBinaryExprMetaModel;
     }
 }

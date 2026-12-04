@@ -24,8 +24,6 @@ import com.github.javaparser.ast.observer.ObservableProperty;
 import static com.github.javaparser.utils.Utils.assertNotNull;
 import com.github.javaparser.ast.Node;
 import com.github.javaparser.ast.visitor.CloneVisitor;
-import com.github.javaparser.metamodel.RuleJoinedPatternsMetaModel;
-import com.github.javaparser.metamodel.JavaParserMetaModel;
 import com.github.javaparser.ast.Generated;
 
 public class RuleJoinedPatterns extends RuleItem {
@@ -136,11 +134,5 @@ public class RuleJoinedPatterns extends RuleItem {
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public RuleJoinedPatterns clone() {
         return (RuleJoinedPatterns) accept(new CloneVisitor(), null);
-    }
-
-    @Override
-    @Generated("com.github.javaparser.generator.core.node.GetMetaModelGenerator")
-    public RuleJoinedPatternsMetaModel getMetaModel() {
-        return JavaParserMetaModel.ruleJoinedPatternsMetaModel;
     }
 }

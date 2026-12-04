@@ -40,7 +40,6 @@ import com.github.javaparser.ast.type.Type;
 import com.github.javaparser.ast.visitor.CloneVisitor;
 import com.github.javaparser.ast.visitor.GenericVisitor;
 import com.github.javaparser.ast.visitor.VoidVisitor;
-import com.github.javaparser.metamodel.JavaParserMetaModel;
 import com.github.javaparser.metamodel.OptionalProperty;
 import com.github.javaparser.resolution.Resolvable;
 import com.github.javaparser.resolution.UnsolvedSymbolException;
@@ -291,11 +290,5 @@ public class NullSafeFieldAccessExpr extends Expression implements NodeWithSimpl
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public NullSafeFieldAccessExpr clone() {
         return (NullSafeFieldAccessExpr) accept(new CloneVisitor(), null);
-    }
-
-    @Override
-    @Generated("com.github.javaparser.generator.core.node.GetMetaModelGenerator")
-    public NullSafeFieldAccessExprMetaModel getMetaModel() {
-        return JavaParserMetaModel.nullSafeFieldAccessExprMetaModel;
     }
 }

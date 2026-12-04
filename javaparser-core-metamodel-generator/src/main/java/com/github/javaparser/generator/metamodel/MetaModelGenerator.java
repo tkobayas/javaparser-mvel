@@ -271,8 +271,8 @@ public class MetaModelGenerator extends AbstractGenerator {
 
         generateNodeMetaModels(javaParserMetaModelCu, sourceRoot);
 
-        generateExtensionMetaModel(new ExtensionConfig("Mvel", MVEL_NODE_CLASSES, METAMODEL_PACKAGE));
-        generateExtensionMetaModel(new ExtensionConfig("Drl", DRL_NODE_CLASSES, METAMODEL_PACKAGE));
+        generateExtensionMetaModel(new ExtensionConfig("Mvel", MVEL_NODE_CLASSES, METAMODEL_PACKAGE, List.of()));
+        generateExtensionMetaModel(new ExtensionConfig("Drl", DRL_NODE_CLASSES, METAMODEL_PACKAGE, List.of("Mvel")));
     }
 
     private void generateNodeMetaModels(CompilationUnit javaParserMetaModelCu, SourceRoot sourceRoot)
@@ -334,6 +334,10 @@ public class MetaModelGenerator extends AbstractGenerator {
         cu.addImport("java.util.ArrayList");
         cu.addImport("java.util.List");
         cu.addImport("java.util.Optional");
+        cu.addImport(METAMODEL_PACKAGE + ".JavaParserMetaModel", false, true);
+        for (String parentPrefix : config.parentPrefixes()) {
+            cu.addImport(METAMODEL_PACKAGE + "." + parentPrefix + "MetaModel", false, true);
+        }
 
         ClassOrInterfaceDeclaration metaModelCoid = cu.addClass(className).setPublic(true).setFinal(true);
 

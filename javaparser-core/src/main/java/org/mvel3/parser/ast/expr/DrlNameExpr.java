@@ -37,8 +37,6 @@ import java.util.Optional;
 import java.util.function.Consumer;
 import com.github.javaparser.ast.observer.ObservableProperty;
 import com.github.javaparser.ast.visitor.CloneVisitor;
-import com.github.javaparser.metamodel.DrlNameExprMetaModel;
-import com.github.javaparser.metamodel.JavaParserMetaModel;
 import com.github.javaparser.ast.Node;
 
 /**
@@ -133,11 +131,5 @@ public class DrlNameExpr extends NameExpr implements NodeWithSimpleName<NameExpr
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public DrlNameExpr clone() {
         return (DrlNameExpr) accept(new CloneVisitor(), null);
-    }
-
-    @Override
-    @Generated("com.github.javaparser.generator.core.node.GetMetaModelGenerator")
-    public DrlNameExprMetaModel getMetaModel() {
-        return JavaParserMetaModel.drlNameExprMetaModel;
     }
 }

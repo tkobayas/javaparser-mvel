@@ -46,7 +46,6 @@ import com.github.javaparser.resolution.declarations.ResolvedMethodDeclaration;
 import static com.github.javaparser.utils.Utils.assertNotNull;
 import java.util.function.Consumer;
 import com.github.javaparser.metamodel.NullSafeMethodCallExprMetaModel;
-import com.github.javaparser.metamodel.JavaParserMetaModel;
 
 public class NullSafeMethodCallExpr extends Expression implements NodeWithTypeArguments<NullSafeMethodCallExpr>, NodeWithArguments<NullSafeMethodCallExpr>, NodeWithSimpleName<NullSafeMethodCallExpr>, NodeWithOptionalScope<NullSafeMethodCallExpr>, Resolvable<ResolvedMethodDeclaration> {
 
@@ -319,11 +318,5 @@ public class NullSafeMethodCallExpr extends Expression implements NodeWithTypeAr
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public NullSafeMethodCallExpr clone() {
         return (NullSafeMethodCallExpr) accept(new CloneVisitor(), null);
-    }
-
-    @Override
-    @Generated("com.github.javaparser.generator.core.node.GetMetaModelGenerator")
-    public NullSafeMethodCallExprMetaModel getMetaModel() {
-        return JavaParserMetaModel.nullSafeMethodCallExprMetaModel;
     }
 }

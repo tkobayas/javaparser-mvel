@@ -26,8 +26,6 @@ import com.github.javaparser.ast.observer.ObservableProperty;
 import static com.github.javaparser.utils.Utils.assertNotNull;
 import com.github.javaparser.ast.Node;
 import com.github.javaparser.ast.visitor.CloneVisitor;
-import com.github.javaparser.metamodel.RuleConsequenceMetaModel;
-import com.github.javaparser.metamodel.JavaParserMetaModel;
 import com.github.javaparser.ast.Generated;
 
 public class RuleConsequence extends RuleItem {
@@ -97,11 +95,5 @@ public class RuleConsequence extends RuleItem {
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public RuleConsequence clone() {
         return (RuleConsequence) accept(new CloneVisitor(), null);
-    }
-
-    @Override
-    @Generated("com.github.javaparser.generator.core.node.GetMetaModelGenerator")
-    public RuleConsequenceMetaModel getMetaModel() {
-        return JavaParserMetaModel.ruleConsequenceMetaModel;
     }
 }

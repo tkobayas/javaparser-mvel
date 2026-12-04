@@ -30,8 +30,6 @@ import com.github.javaparser.ast.observer.ObservableProperty;
 import static com.github.javaparser.utils.Utils.assertNotNull;
 import com.github.javaparser.ast.Node;
 import com.github.javaparser.ast.visitor.CloneVisitor;
-import com.github.javaparser.metamodel.OOPathChunkMetaModel;
-import com.github.javaparser.metamodel.JavaParserMetaModel;
 import com.github.javaparser.ast.Generated;
 import com.github.javaparser.metamodel.OptionalProperty;
 
@@ -256,11 +254,5 @@ public class OOPathChunk extends Expression {
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public OOPathChunk clone() {
         return (OOPathChunk) accept(new CloneVisitor(), null);
-    }
-
-    @Override
-    @Generated("com.github.javaparser.generator.core.node.GetMetaModelGenerator")
-    public OOPathChunkMetaModel getMetaModel() {
-        return JavaParserMetaModel.oOPathChunkMetaModel;
     }
 }

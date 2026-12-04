@@ -24,8 +24,6 @@ import java.util.Optional;
 import java.util.function.Consumer;
 import com.github.javaparser.ast.Generated;
 import com.github.javaparser.ast.visitor.CloneVisitor;
-import com.github.javaparser.metamodel.TemporalChunkExprMetaModel;
-import com.github.javaparser.metamodel.JavaParserMetaModel;
 import com.github.javaparser.ast.Node;
 
 public abstract class TemporalChunkExpr extends LiteralExpr {
@@ -71,11 +69,5 @@ public abstract class TemporalChunkExpr extends LiteralExpr {
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public TemporalChunkExpr clone() {
         return (TemporalChunkExpr) accept(new CloneVisitor(), null);
-    }
-
-    @Override
-    @Generated("com.github.javaparser.generator.core.node.GetMetaModelGenerator")
-    public TemporalChunkExprMetaModel getMetaModel() {
-        return JavaParserMetaModel.temporalChunkExprMetaModel;
     }
 }

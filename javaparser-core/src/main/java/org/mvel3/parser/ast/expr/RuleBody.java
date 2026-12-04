@@ -26,8 +26,6 @@ import com.github.javaparser.ast.visitor.VoidVisitor;
 import com.github.javaparser.ast.observer.ObservableProperty;
 import static com.github.javaparser.utils.Utils.assertNotNull;
 import com.github.javaparser.ast.visitor.CloneVisitor;
-import com.github.javaparser.metamodel.RuleBodyMetaModel;
-import com.github.javaparser.metamodel.JavaParserMetaModel;
 import com.github.javaparser.ast.Generated;
 
 public class RuleBody extends Node {
@@ -114,11 +112,5 @@ public class RuleBody extends Node {
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public RuleBody clone() {
         return (RuleBody) accept(new CloneVisitor(), null);
-    }
-
-    @Override
-    @Generated("com.github.javaparser.generator.core.node.GetMetaModelGenerator")
-    public RuleBodyMetaModel getMetaModel() {
-        return JavaParserMetaModel.ruleBodyMetaModel;
     }
 }

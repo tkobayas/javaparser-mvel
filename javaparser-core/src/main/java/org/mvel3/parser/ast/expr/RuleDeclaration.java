@@ -36,8 +36,6 @@ import com.github.javaparser.ast.observer.ObservableProperty;
 import static com.github.javaparser.utils.Utils.assertNotNull;
 import com.github.javaparser.ast.Node;
 import com.github.javaparser.ast.visitor.CloneVisitor;
-import com.github.javaparser.metamodel.RuleDeclarationMetaModel;
-import com.github.javaparser.metamodel.JavaParserMetaModel;
 import com.github.javaparser.ast.Generated;
 
 /**
@@ -153,11 +151,5 @@ public class RuleDeclaration extends TypeDeclaration<RuleDeclaration> {
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public RuleDeclaration clone() {
         return (RuleDeclaration) accept(new CloneVisitor(), null);
-    }
-
-    @Override
-    @Generated("com.github.javaparser.generator.core.node.GetMetaModelGenerator")
-    public RuleDeclarationMetaModel getMetaModel() {
-        return JavaParserMetaModel.ruleDeclarationMetaModel;
     }
 }

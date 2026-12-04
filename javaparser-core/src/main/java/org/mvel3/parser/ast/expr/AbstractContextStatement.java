@@ -11,8 +11,6 @@ import java.util.Optional;
 import java.util.function.Consumer;
 import com.github.javaparser.ast.Node;
 import com.github.javaparser.ast.visitor.CloneVisitor;
-import com.github.javaparser.metamodel.AbstractContextStatementMetaModel;
-import com.github.javaparser.metamodel.JavaParserMetaModel;
 import com.github.javaparser.ast.Generated;
 
 public abstract class AbstractContextStatement<T extends AbstractContextStatement, R extends Expression> extends Statement {
@@ -114,13 +112,6 @@ public abstract class AbstractContextStatement<T extends AbstractContextStatemen
         }
         return super.replace(node, replacementNode);
     }
-
-    @Override
-    @Generated("com.github.javaparser.generator.core.node.GetMetaModelGenerator")
-    public AbstractContextStatementMetaModel getMetaModel() {
-        return JavaParserMetaModel.abstractContextStatementMetaModel;
-    }
-
     @Override
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public boolean isAbstractContextStatement() {

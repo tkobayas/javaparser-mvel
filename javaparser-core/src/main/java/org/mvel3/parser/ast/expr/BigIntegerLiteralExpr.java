@@ -34,10 +34,8 @@ import com.github.javaparser.ast.type.ClassOrInterfaceType;
 import com.github.javaparser.ast.visitor.CloneVisitor;
 import com.github.javaparser.ast.visitor.GenericVisitor;
 import com.github.javaparser.ast.visitor.VoidVisitor;
-import com.github.javaparser.metamodel.JavaParserMetaModel;
 import java.util.Optional;
 import java.util.function.Consumer;
-import com.github.javaparser.metamodel.BigIntegerLiteralExprMetaModel;
 import com.github.javaparser.ast.Generated;
 import com.github.javaparser.ast.Node;
 
@@ -131,11 +129,5 @@ public class BigIntegerLiteralExpr extends LiteralStringValueExpr {
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public BigIntegerLiteralExpr clone() {
         return (BigIntegerLiteralExpr) accept(new CloneVisitor(), null);
-    }
-
-    @Override
-    @Generated("com.github.javaparser.generator.core.node.GetMetaModelGenerator")
-    public BigIntegerLiteralExprMetaModel getMetaModel() {
-        return JavaParserMetaModel.bigIntegerLiteralExprMetaModel;
     }
 }

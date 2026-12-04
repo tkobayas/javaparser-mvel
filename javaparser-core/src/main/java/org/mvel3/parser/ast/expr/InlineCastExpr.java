@@ -40,7 +40,6 @@ import com.github.javaparser.ast.visitor.GenericVisitor;
 import com.github.javaparser.ast.visitor.VoidVisitor;
 import static com.github.javaparser.utils.Utils.assertNotNull;
 import com.github.javaparser.metamodel.InlineCastExprMetaModel;
-import com.github.javaparser.metamodel.JavaParserMetaModel;
 
 public class InlineCastExpr extends Expression implements NodeWithType<InlineCastExpr, Type>, NodeWithExpression<InlineCastExpr> {
 
@@ -163,11 +162,5 @@ public class InlineCastExpr extends Expression implements NodeWithType<InlineCas
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public InlineCastExpr clone() {
         return (InlineCastExpr) accept(new CloneVisitor(), null);
-    }
-
-    @Override
-    @Generated("com.github.javaparser.generator.core.node.GetMetaModelGenerator")
-    public InlineCastExprMetaModel getMetaModel() {
-        return JavaParserMetaModel.inlineCastExprMetaModel;
     }
 }

@@ -28,8 +28,6 @@ import com.github.javaparser.ast.observer.ObservableProperty;
 import static com.github.javaparser.utils.Utils.assertNotNull;
 import com.github.javaparser.ast.Node;
 import com.github.javaparser.ast.visitor.CloneVisitor;
-import com.github.javaparser.metamodel.ListCreationLiteralExpressionElementMetaModel;
-import com.github.javaparser.metamodel.JavaParserMetaModel;
 import com.github.javaparser.ast.Generated;
 
 public class ListCreationLiteralExpressionElement extends Expression {
@@ -123,11 +121,5 @@ public class ListCreationLiteralExpressionElement extends Expression {
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public ListCreationLiteralExpressionElement clone() {
         return (ListCreationLiteralExpressionElement) accept(new CloneVisitor(), null);
-    }
-
-    @Override
-    @Generated("com.github.javaparser.generator.core.node.GetMetaModelGenerator")
-    public ListCreationLiteralExpressionElementMetaModel getMetaModel() {
-        return JavaParserMetaModel.listCreationLiteralExpressionElementMetaModel;
     }
 }
