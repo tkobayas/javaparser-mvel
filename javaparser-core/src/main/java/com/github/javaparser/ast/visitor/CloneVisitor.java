@@ -1141,7 +1141,7 @@ public class CloneVisitor implements GenericVisitor<Visitable, Object> {
         return (T) r;
     }
 
-    private <N extends Node> NodeList<N> cloneList(NodeList<N> list, Object arg) {
+    protected <N extends Node> NodeList<N> cloneList(NodeList<N> list, Object arg) {
         if (list == null) {
             return null;
         }
@@ -1251,7 +1251,7 @@ public class CloneVisitor implements GenericVisitor<Visitable, Object> {
         return r;
     }
 
-    private void copyData(Node source, Node destination) {
+    protected void copyData(Node source, Node destination) {
         for (DataKey dataKey : source.getDataKeys()) {
             destination.setData(dataKey, source.getData(dataKey));
         }

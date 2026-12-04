@@ -1199,11 +1199,11 @@ public class ModifierVisitor<A> implements GenericVisitor<Visitable, A> {
         return n;
     }
 
-    private <N extends Node> NodeList<N> modifyList(NodeList<N> list, A arg) {
+    protected <N extends Node> NodeList<N> modifyList(NodeList<N> list, A arg) {
         return (NodeList<N>) list.accept(this, arg);
     }
 
-    private <N extends Node> NodeList<N> modifyList(Optional<NodeList<N>> list, A arg) {
+    protected <N extends Node> NodeList<N> modifyList(Optional<NodeList<N>> list, A arg) {
         return list.map(ns -> modifyList(ns, arg)).orElse(null);
     }
 
