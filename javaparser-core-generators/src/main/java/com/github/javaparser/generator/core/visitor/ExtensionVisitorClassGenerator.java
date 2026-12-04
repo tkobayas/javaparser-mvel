@@ -25,6 +25,7 @@ public class ExtensionVisitorClassGenerator extends Generator {
     private final SourceRoot outputSourceRoot;
     private final String outputPackage;
     private final String prefix;
+    private final String parentPrefix;
     private final List<BaseNodeMetaModel> extensionNodes;
 
     public ExtensionVisitorClassGenerator(
@@ -32,11 +33,13 @@ public class ExtensionVisitorClassGenerator extends Generator {
             SourceRoot outputSourceRoot,
             String outputPackage,
             String prefix,
+            String parentPrefix,
             List<BaseNodeMetaModel> extensionNodes) {
         super(sourceRoot);
         this.outputSourceRoot = outputSourceRoot;
         this.outputPackage = outputPackage;
         this.prefix = prefix;
+        this.parentPrefix = parentPrefix;
         this.extensionNodes = extensionNodes;
     }
 
@@ -48,30 +51,44 @@ public class ExtensionVisitorClassGenerator extends Generator {
                 .filter(n -> !n.isAbstract())
                 .toList();
 
-        generateInterface(prefix + "GenericVisitor", "GenericVisitor", "R", "A", concreteNodes);
-        generateInterface(prefix + "VoidVisitor", "VoidVisitor", "void", "A", concreteNodes);
-        generateCloneVisitor(prefix + "CloneVisitor", "CloneVisitor", prefix + "GenericVisitor", concreteNodes);
-        generateVoidVisitorAdapter(prefix + "VoidVisitorAdapter", "VoidVisitorAdapter", prefix + "VoidVisitor", concreteNodes);
-        generateGenericVisitorAdapter(prefix + "GenericVisitorAdapter", "GenericVisitorAdapter", prefix + "GenericVisitor", concreteNodes);
-        generateGenericVisitorWithDefaults(prefix + "GenericVisitorWithDefaults", "GenericVisitorWithDefaults", prefix + "GenericVisitor", concreteNodes);
-        generateVoidVisitorWithDefaults(prefix + "VoidVisitorWithDefaults", "VoidVisitorWithDefaults", prefix + "VoidVisitor", concreteNodes);
-        generateEqualsVisitor(prefix + "EqualsVisitor", "EqualsVisitor", prefix + "GenericVisitor", concreteNodes);
-        generateHashCodeVisitor(prefix + "HashCodeVisitor", "HashCodeVisitor", prefix + "GenericVisitor", concreteNodes);
-        generateModifierVisitor(prefix + "ModifierVisitor", "ModifierVisitor", prefix + "GenericVisitor", concreteNodes);
+        String pp = parentPrefix.isEmpty() ? "" : parentPrefix;
+        generateInterface(prefix + "GenericVisitor", pp + "GenericVisitor", "R", "A", concreteNodes);
+        generateInterface(prefix + "VoidVisitor", pp + "VoidVisitor", "void", "A", concreteNodes);
+        generateCloneVisitor(prefix + "CloneVisitor", pp + "CloneVisitor", prefix + "GenericVisitor", concreteNodes);
+        generateVoidVisitorAdapter(prefix + "VoidVisitorAdapter", pp + "VoidVisitorAdapter", prefix + "VoidVisitor", concreteNodes);
+        generateGenericVisitorAdapter(prefix + "GenericVisitorAdapter", pp + "GenericVisitorAdapter", prefix + "GenericVisitor", concreteNodes);
+        generateGenericVisitorWithDefaults(prefix + "GenericVisitorWithDefaults", pp + "GenericVisitorWithDefaults", prefix + "GenericVisitor", concreteNodes);
+        generateVoidVisitorWithDefaults(prefix + "VoidVisitorWithDefaults", pp + "VoidVisitorWithDefaults", prefix + "VoidVisitor", concreteNodes);
+        generateEqualsVisitor(prefix + "EqualsVisitor", pp + "EqualsVisitor", prefix + "GenericVisitor", concreteNodes);
+        generateHashCodeVisitor(prefix + "HashCodeVisitor", pp + "HashCodeVisitor", prefix + "GenericVisitor", concreteNodes);
+        generateModifierVisitor(prefix + "ModifierVisitor", pp + "ModifierVisitor", prefix + "GenericVisitor", concreteNodes);
 
         outputSourceRoot.saveAll();
+    }
+
+    private String resolveBaseImport(String baseClass) {
+        if (parentPrefix.isEmpty()) {
+            return "com.github.javaparser.ast.visitor." + baseClass;
+        }
+        return outputPackage + "." + baseClass;
     }
 
     private void generateInterface(String className, String baseInterface,
                                    String returnType, String argType,
                                    List<BaseNodeMetaModel> nodes) {
         CompilationUnit cu = new CompilationUnit(outputPackage);
-        cu.addImport("com.github.javaparser.ast.visitor." + baseInterface);
+        cu.addImport(resolveBaseImport(baseInterface));
 
         boolean isVoid = "void".equals(returnType);
         String typeParams = isVoid ? "<" + argType + ">" : "<" + returnType + ", " + argType + ">";
 
         ClassOrInterfaceDeclaration iface = cu.addInterface(className);
+        if (isVoid) {
+            iface.addTypeParameter(argType);
+        } else {
+            iface.addTypeParameter(returnType);
+            iface.addTypeParameter(argType);
+        }
         iface.addExtendedType(baseInterface + typeParams);
 
         for (BaseNodeMetaModel node : nodes) {
@@ -92,7 +109,7 @@ public class ExtensionVisitorClassGenerator extends Generator {
                                       String implementsInterface,
                                       List<BaseNodeMetaModel> nodes) {
         CompilationUnit cu = new CompilationUnit(outputPackage);
-        cu.addImport("com.github.javaparser.ast.visitor." + baseClass);
+        cu.addImport(resolveBaseImport(baseClass));
         cu.addImport("com.github.javaparser.ast.visitor.Visitable");
         cu.addImport("com.github.javaparser.ast.Node");
         cu.addImport("com.github.javaparser.ast.NodeList");
@@ -155,7 +172,7 @@ public class ExtensionVisitorClassGenerator extends Generator {
                                             String implementsInterface,
                                             List<BaseNodeMetaModel> nodes) {
         CompilationUnit cu = new CompilationUnit(outputPackage);
-        cu.addImport("com.github.javaparser.ast.visitor." + baseClass);
+        cu.addImport(resolveBaseImport(baseClass));
 
         ClassOrInterfaceDeclaration clazz = cu.addClass(className).setPublic(true);
         clazz.addTypeParameter("A");
@@ -195,7 +212,7 @@ public class ExtensionVisitorClassGenerator extends Generator {
                                                String implementsInterface,
                                                List<BaseNodeMetaModel> nodes) {
         CompilationUnit cu = new CompilationUnit(outputPackage);
-        cu.addImport("com.github.javaparser.ast.visitor." + baseClass);
+        cu.addImport(resolveBaseImport(baseClass));
 
         ClassOrInterfaceDeclaration clazz = cu.addClass(className).setPublic(true);
         clazz.addTypeParameter("R");
@@ -236,7 +253,7 @@ public class ExtensionVisitorClassGenerator extends Generator {
                                                     String implementsInterface,
                                                     List<BaseNodeMetaModel> nodes) {
         CompilationUnit cu = new CompilationUnit(outputPackage);
-        cu.addImport("com.github.javaparser.ast.visitor." + baseClass);
+        cu.addImport(resolveBaseImport(baseClass));
 
         ClassOrInterfaceDeclaration clazz = cu.addClass(className).setPublic(true).setAbstract(true);
         clazz.addTypeParameter("R");
@@ -261,7 +278,7 @@ public class ExtensionVisitorClassGenerator extends Generator {
                                                  String implementsInterface,
                                                  List<BaseNodeMetaModel> nodes) {
         CompilationUnit cu = new CompilationUnit(outputPackage);
-        cu.addImport("com.github.javaparser.ast.visitor." + baseClass);
+        cu.addImport(resolveBaseImport(baseClass));
 
         ClassOrInterfaceDeclaration clazz = cu.addClass(className).setPublic(true).setAbstract(true);
         clazz.addTypeParameter("A");
@@ -285,7 +302,7 @@ public class ExtensionVisitorClassGenerator extends Generator {
                                        String implementsInterface,
                                        List<BaseNodeMetaModel> nodes) {
         CompilationUnit cu = new CompilationUnit(outputPackage);
-        cu.addImport("com.github.javaparser.ast.visitor." + baseClass);
+        cu.addImport(resolveBaseImport(baseClass));
         cu.addImport("com.github.javaparser.ast.visitor.Visitable");
 
         ClassOrInterfaceDeclaration clazz = cu.addClass(className).setPublic(true);
@@ -321,7 +338,7 @@ public class ExtensionVisitorClassGenerator extends Generator {
                                          String implementsInterface,
                                          List<BaseNodeMetaModel> nodes) {
         CompilationUnit cu = new CompilationUnit(outputPackage);
-        cu.addImport("com.github.javaparser.ast.visitor." + baseClass);
+        cu.addImport(resolveBaseImport(baseClass));
 
         ClassOrInterfaceDeclaration clazz = cu.addClass(className).setPublic(true);
         clazz.addExtendedType(baseClass);
@@ -354,7 +371,7 @@ public class ExtensionVisitorClassGenerator extends Generator {
                                          String implementsInterface,
                                          List<BaseNodeMetaModel> nodes) {
         CompilationUnit cu = new CompilationUnit(outputPackage);
-        cu.addImport("com.github.javaparser.ast.visitor." + baseClass);
+        cu.addImport(resolveBaseImport(baseClass));
         cu.addImport("com.github.javaparser.ast.visitor.Visitable");
         cu.addImport("com.github.javaparser.ast.Node");
         cu.addImport("com.github.javaparser.ast.NodeList");

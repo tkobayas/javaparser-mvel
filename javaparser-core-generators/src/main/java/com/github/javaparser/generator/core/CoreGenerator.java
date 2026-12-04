@@ -89,8 +89,8 @@ public class CoreGenerator {
         new ExtensionDefaultMethodGenerator(sourceRoot, visitorPkg, "GenericVisitor", allExtensionNodes, false).generate();
         new ExtensionDefaultMethodGenerator(sourceRoot, visitorPkg, "VoidVisitor", allExtensionNodes, true).generate();
 
-        new ExtensionVisitorClassGenerator(sourceRoot, sourceRoot, extensionPkg, "Mvel", mvelNodes).generate();
-        new ExtensionVisitorClassGenerator(sourceRoot, sourceRoot, extensionPkg, "Drl", drlNodes).generate();
+        new ExtensionVisitorClassGenerator(sourceRoot, sourceRoot, extensionPkg, "Mvel", "", mvelNodes).generate();
+        new ExtensionVisitorClassGenerator(sourceRoot, sourceRoot, extensionPkg, "Drl", "Mvel", drlNodes).generate();
 
         sourceRoot.saveAll();
     }
