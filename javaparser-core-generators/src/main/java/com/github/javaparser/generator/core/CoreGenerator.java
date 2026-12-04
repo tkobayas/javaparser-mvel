@@ -30,10 +30,16 @@ import com.github.javaparser.generator.core.other.BndGenerator;
 import com.github.javaparser.generator.core.other.TokenKindGenerator;
 import com.github.javaparser.generator.core.quality.NotNullGenerator;
 import com.github.javaparser.generator.core.visitor.*;
+import com.github.javaparser.ast.Node;
+import com.github.javaparser.metamodel.BaseNodeMetaModel;
+import com.github.javaparser.metamodel.JavaParserMetaModel;
 import com.github.javaparser.utils.Log;
 import com.github.javaparser.utils.SourceRoot;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.util.List;
+import java.util.Set;
+import java.util.stream.Collectors;
 
 /**
  * Generates all generated visitors in the javaparser-core module.
@@ -65,6 +71,26 @@ public class CoreGenerator {
                 ;
 
         new CoreGenerator().run(sourceRoot, generatedJavaCcSourceRoot);
+
+        sourceRoot.saveAll();
+
+        runExtensionGenerators(sourceRoot);
+    }
+
+    private static void runExtensionGenerators(SourceRoot sourceRoot) throws Exception {
+        String visitorPkg = "com.github.javaparser.ast.visitor";
+        String extensionPkg = "org.mvel3.parser.ast.visitor";
+
+        List<BaseNodeMetaModel> mvelNodes = resolveMetaModels(MVEL_NODE_NAMES);
+        List<BaseNodeMetaModel> drlNodes = resolveMetaModels(DRL_NODE_NAMES);
+        List<BaseNodeMetaModel> allExtensionNodes = new java.util.ArrayList<>(mvelNodes);
+        allExtensionNodes.addAll(drlNodes);
+
+        new ExtensionDefaultMethodGenerator(sourceRoot, visitorPkg, "GenericVisitor", allExtensionNodes, false).generate();
+        new ExtensionDefaultMethodGenerator(sourceRoot, visitorPkg, "VoidVisitor", allExtensionNodes, true).generate();
+
+        new ExtensionVisitorClassGenerator(sourceRoot, sourceRoot, extensionPkg, "Mvel", mvelNodes).generate();
+        new ExtensionVisitorClassGenerator(sourceRoot, sourceRoot, extensionPkg, "Drl", drlNodes).generate();
 
         sourceRoot.saveAll();
     }
@@ -99,5 +125,24 @@ public class CoreGenerator {
         new BndGenerator(sourceRoot).generate();
 
         new NotNullGenerator(sourceRoot).generate();
+    }
+
+    private static final Set<String> MVEL_NODE_NAMES = Set.of(
+            "InlineCastExpr", "FullyQualifiedInlineCastExpr", "BigDecimalLiteralExpr", "BigIntegerLiteralExpr",
+            "DrlNameExpr", "DrlxExpression", "HalfBinaryExpr", "PointFreeExpr", "HalfPointFreeExpr",
+            "ListCreationLiteralExpression", "ListCreationLiteralExpressionElement",
+            "MapCreationLiteralExpression", "MapCreationLiteralExpressionKeyValuePair",
+            "NullSafeFieldAccessExpr", "NullSafeMethodCallExpr",
+            "TemporalChunkExpr", "TemporalLiteralChunkExpr", "TemporalLiteralExpr", "TemporalLiteralInfiniteChunkExpr",
+            "ModifyStatement", "WithStatement",
+            "OOPathChunk", "OOPathExpr");
+
+    private static final Set<String> DRL_NODE_NAMES = Set.of(
+            "RuleItem", "RulePattern", "RuleJoinedPatterns", "RuleConsequence", "RuleBody", "RuleDeclaration");
+
+    private static List<BaseNodeMetaModel> resolveMetaModels(Set<String> names) {
+        return JavaParserMetaModel.getNodeMetaModels().stream()
+                .filter(m -> names.contains(m.getTypeName()))
+                .toList();
     }
 }
