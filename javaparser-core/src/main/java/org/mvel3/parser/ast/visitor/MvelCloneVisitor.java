@@ -7,8 +7,9 @@ import com.github.javaparser.ast.NodeList;
 import com.github.javaparser.ast.comments.Comment;
 import org.mvel3.parser.ast.expr.BigDecimalLiteralExpr;
 import org.mvel3.parser.ast.expr.BigIntegerLiteralExpr;
-import org.mvel3.parser.ast.expr.DrlxExpression;
+import org.mvel3.parser.ast.expr.DrlNameExpr;
 import com.github.javaparser.ast.expr.SimpleName;
+import org.mvel3.parser.ast.expr.DrlxExpression;
 import com.github.javaparser.ast.expr.Expression;
 import org.mvel3.parser.ast.expr.FullyQualifiedInlineCastExpr;
 import com.github.javaparser.ast.type.Type;
@@ -48,6 +49,17 @@ public class MvelCloneVisitor extends CloneVisitor implements MvelGenericVisitor
     public Visitable visit(BigIntegerLiteralExpr n, Object arg) {
         Comment comment = cloneNode(n.getComment(), arg);
         BigIntegerLiteralExpr r = new BigIntegerLiteralExpr(n.getTokenRange().orElse(null), n.getValue());
+        r.setComment(comment);
+        n.getOrphanComments().stream().map(Comment::clone).forEach(r::addOrphanComment);
+        copyData(n, r);
+        return r;
+    }
+
+    @Override()
+    public Visitable visit(DrlNameExpr n, Object arg) {
+        SimpleName name = cloneNode(n.getName(), arg);
+        Comment comment = cloneNode(n.getComment(), arg);
+        DrlNameExpr r = new DrlNameExpr(n.getTokenRange().orElse(null), name, n.getBackReferencesCount());
         r.setComment(comment);
         n.getOrphanComments().stream().map(Comment::clone).forEach(r::addOrphanComment);
         copyData(n, r);

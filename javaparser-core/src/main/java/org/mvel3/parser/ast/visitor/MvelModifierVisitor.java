@@ -7,8 +7,9 @@ import com.github.javaparser.ast.NodeList;
 import org.mvel3.parser.ast.expr.BigDecimalLiteralExpr;
 import com.github.javaparser.ast.comments.Comment;
 import org.mvel3.parser.ast.expr.BigIntegerLiteralExpr;
-import org.mvel3.parser.ast.expr.DrlxExpression;
+import org.mvel3.parser.ast.expr.DrlNameExpr;
 import com.github.javaparser.ast.expr.SimpleName;
+import org.mvel3.parser.ast.expr.DrlxExpression;
 import com.github.javaparser.ast.expr.Expression;
 import org.mvel3.parser.ast.expr.FullyQualifiedInlineCastExpr;
 import com.github.javaparser.ast.type.Type;
@@ -44,6 +45,15 @@ public class MvelModifierVisitor<A> extends ModifierVisitor<A> implements MvelGe
 
     @Override()
     public Visitable visit(BigIntegerLiteralExpr n, A arg) {
+        if (n.getComment().isPresent()) {
+            n.setComment((Comment) n.getComment().get().accept(this, arg));
+        }
+        return n;
+    }
+
+    @Override()
+    public Visitable visit(DrlNameExpr n, A arg) {
+        n.setName((SimpleName) n.getName().accept(this, arg));
         if (n.getComment().isPresent()) {
             n.setComment((Comment) n.getComment().get().accept(this, arg));
         }

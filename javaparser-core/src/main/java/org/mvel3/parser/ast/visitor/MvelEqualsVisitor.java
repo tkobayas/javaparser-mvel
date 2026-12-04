@@ -4,6 +4,7 @@ import com.github.javaparser.ast.visitor.EqualsVisitor;
 import com.github.javaparser.ast.visitor.Visitable;
 import org.mvel3.parser.ast.expr.BigDecimalLiteralExpr;
 import org.mvel3.parser.ast.expr.BigIntegerLiteralExpr;
+import org.mvel3.parser.ast.expr.DrlNameExpr;
 import org.mvel3.parser.ast.expr.DrlxExpression;
 import org.mvel3.parser.ast.expr.FullyQualifiedInlineCastExpr;
 import org.mvel3.parser.ast.expr.HalfBinaryExpr;
@@ -40,6 +41,18 @@ public class MvelEqualsVisitor extends EqualsVisitor implements MvelGenericVisit
     public Boolean visit(BigIntegerLiteralExpr n, Visitable arg) {
         final BigIntegerLiteralExpr n2 = (BigIntegerLiteralExpr) arg;
         if (!objEquals(n.getValue(), n2.getValue()))
+            return false;
+        if (!nodeEquals(n.getComment(), n2.getComment()))
+            return false;
+        return true;
+    }
+
+    @Override()
+    public Boolean visit(DrlNameExpr n, Visitable arg) {
+        final DrlNameExpr n2 = (DrlNameExpr) arg;
+        if (!objEquals(n.getBackReferencesCount(), n2.getBackReferencesCount()))
+            return false;
+        if (!nodeEquals(n.getName(), n2.getName()))
             return false;
         if (!nodeEquals(n.getComment(), n2.getComment()))
             return false;

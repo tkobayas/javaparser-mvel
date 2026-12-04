@@ -1013,18 +1013,22 @@ public abstract class Expression extends Node {
     public void ifBigIntegerLiteralExpr(Consumer<BigIntegerLiteralExpr> action) {
     }
 
+    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public boolean isDrlNameExpr() {
         return false;
     }
 
+    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public DrlNameExpr asDrlNameExpr() {
         throw new IllegalStateException(f("%s is not DrlNameExpr, it is %s", this, this.getClass().getSimpleName()));
     }
 
+    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public Optional<DrlNameExpr> toDrlNameExpr() {
         return Optional.empty();
     }
 
+    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public void ifDrlNameExpr(Consumer<DrlNameExpr> action) {
     }
 

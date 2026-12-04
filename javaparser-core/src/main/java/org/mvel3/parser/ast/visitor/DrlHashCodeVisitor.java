@@ -11,26 +11,26 @@ public class DrlHashCodeVisitor extends MvelHashCodeVisitor implements DrlGeneri
 
     @Override()
     public Integer visit(RuleBody n, Void arg) {
-        return n.getItems().hashCode();
+        return (n.getItems().accept(this, arg)) * 31 + (n.getComment().isPresent() ? n.getComment().get().accept(this, arg) : 0);
     }
 
     @Override()
     public Integer visit(RuleConsequence n, Void arg) {
-        return n.getStatement().hashCode();
+        return (n.getStatement().accept(this, arg)) * 31 + (n.getComment().isPresent() ? n.getComment().get().accept(this, arg) : 0);
     }
 
     @Override()
     public Integer visit(RuleDeclaration n, Void arg) {
-        return n.getRuleBody().hashCode();
+        return (n.getRuleBody().accept(this, arg)) * 31 + (n.getMembers().accept(this, arg)) * 31 + (n.getModifiers().accept(this, arg)) * 31 + (n.getName().accept(this, arg)) * 31 + (n.getAnnotations().accept(this, arg)) * 31 + (n.getComment().isPresent() ? n.getComment().get().accept(this, arg) : 0);
     }
 
     @Override()
     public Integer visit(RuleJoinedPatterns n, Void arg) {
-        return n.getItems().hashCode();
+        return (n.getItems().accept(this, arg)) * 31 + (n.getType().hashCode()) * 31 + (n.getComment().isPresent() ? n.getComment().get().accept(this, arg) : 0);
     }
 
     @Override()
     public Integer visit(RulePattern n, Void arg) {
-        return n.getBind().hashCode();
+        return (n.getBind().accept(this, arg)) * 31 + (n.getExpr().accept(this, arg)) * 31 + (n.getType().accept(this, arg)) * 31 + (n.getComment().isPresent() ? n.getComment().get().accept(this, arg) : 0);
     }
 }

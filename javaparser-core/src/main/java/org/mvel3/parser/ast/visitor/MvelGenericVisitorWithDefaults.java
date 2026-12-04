@@ -3,6 +3,7 @@ package org.mvel3.parser.ast.visitor;
 import com.github.javaparser.ast.visitor.GenericVisitorWithDefaults;
 import org.mvel3.parser.ast.expr.BigDecimalLiteralExpr;
 import org.mvel3.parser.ast.expr.BigIntegerLiteralExpr;
+import org.mvel3.parser.ast.expr.DrlNameExpr;
 import org.mvel3.parser.ast.expr.DrlxExpression;
 import org.mvel3.parser.ast.expr.FullyQualifiedInlineCastExpr;
 import org.mvel3.parser.ast.expr.HalfBinaryExpr;
@@ -32,6 +33,11 @@ public abstract class MvelGenericVisitorWithDefaults<R, A> extends GenericVisito
 
     @Override()
     public R visit(BigIntegerLiteralExpr n, A arg) {
+        return defaultAction(n, arg);
+    }
+
+    @Override()
+    public R visit(DrlNameExpr n, A arg) {
         return defaultAction(n, arg);
     }
 

@@ -183,19 +183,24 @@ public class ExtensionVisitorClassGenerator extends Generator {
                                             List<BaseNodeMetaModel> nodes) {
         CompilationUnit cu = new CompilationUnit(outputPackage);
         cu.addImport(resolveBaseImport(baseClass));
+        cu.addImport("com.github.javaparser.ast.visitor.VoidVisitor");
 
         ClassOrInterfaceDeclaration clazz = cu.addClass(className).setPublic(true);
         clazz.addTypeParameter("A");
         clazz.addExtendedType(baseClass + "<A>");
         clazz.addImplementedType(implementsInterface + "<A>");
 
+        clazz.addMember(parseBodyDeclaration("protected VoidVisitor<A> wrapped;"));
+        clazz.addMember(parseBodyDeclaration(f("public %s() {}", className)));
+        clazz.addMember(parseBodyDeclaration(f("public %s(VoidVisitor<A> wrapped) { this.wrapped = wrapped; }", className)));
+
         for (BaseNodeMetaModel node : nodes) {
             cu.addImport(node.getType().getName());
             MethodDeclaration method = clazz.addMethod("visit", PUBLIC)
-                    .addAnnotation("Override")
-                    .setType("void")
-                    .addParameter(node.getTypeName(), "n")
-                    .addParameter("A", "arg");
+                                            .addAnnotation("Override")
+                                            .setType("void")
+                                            .addParameter(node.getTypeName(), "n")
+                                            .addParameter("A", "arg");
 
             BlockStmt body = new BlockStmt();
             for (PropertyMetaModel field : node.getAllPropertyMetaModels()) {
@@ -213,6 +218,23 @@ public class ExtensionVisitorClassGenerator extends Generator {
                 }
             }
             method.setBody(body);
+        }
+
+        java.util.Set<String> extensionNodeNames = nodes.stream()
+                                                        .map(BaseNodeMetaModel::getTypeName)
+                                                        .collect(java.util.stream.Collectors.toSet());
+        for (BaseNodeMetaModel node : com.github.javaparser.metamodel.JavaParserMetaModel.getNodeMetaModels()) {
+            if (node.isAbstract()) {continue;}
+            if (extensionNodeNames.contains(node.getTypeName())) {continue;}
+            cu.addImport(node.getPackageName() + "." + node.getTypeName());
+            MethodDeclaration method = clazz.addMethod("visit", PUBLIC)
+                                            .addAnnotation("Override")
+                                            .setType("void")
+                                            .addParameter(node.getTypeName(), "n")
+                                            .addParameter("A", "arg");
+            method.setBody(new BlockStmt()
+                                   .addStatement("if (wrapped != null) { wrapped.visit(n, arg); return; }")
+                                   .addStatement("super.visit(n, arg);"));
         }
 
         outputSourceRoot.add(outputPackage, className + ".java", cu);
@@ -361,21 +383,37 @@ public class ExtensionVisitorClassGenerator extends Generator {
         for (BaseNodeMetaModel node : nodes) {
             cu.addImport(node.getType().getName());
             MethodDeclaration method = clazz.addMethod("visit", PUBLIC)
-                    .addAnnotation("Override")
-                    .setType("Integer")
-                    .addParameter(node.getTypeName(), "n")
-                    .addParameter("Void", "arg");
+                                            .addAnnotation("Override")
+                                            .setType("Integer")
+                                            .addParameter(node.getTypeName(), "n")
+                                            .addParameter("Void", "arg");
 
-            BlockStmt body = new BlockStmt();
-            for (PropertyMetaModel field : node.getAllPropertyMetaModels()) {
-                String getter = field.getGetterMethodName() + "()";
-                body.addStatement(f("return n.%s.hashCode();", getter));
-                break;
+            SeparatedItemStringBuilder builder = new SeparatedItemStringBuilder("return ", "* 31 +", ";");
+            List<PropertyMetaModel>    props   = node.getAllPropertyMetaModels();
+            if (props.isEmpty()) {
+                builder.append("0");
+            } else {
+                for (PropertyMetaModel field : props) {
+                    String getter = field.getGetterMethodName() + "()";
+                    if (field.getNodeReference().isPresent()) {
+                        if (field.isOptional()) {
+                            builder.append(f("(n.%s.isPresent()? n.%s.get().accept(this, arg):0)", getter, getter));
+                        } else {
+                            builder.append(f("(n.%s.accept(this, arg))", getter));
+                        }
+                    } else {
+                        Class<?> type = field.getType();
+                        if (type.equals(boolean.class)) {
+                            builder.append(f("(n.%s?1:0)", getter));
+                        } else if (type.equals(int.class)) {
+                            builder.append(f("n.%s", getter));
+                        } else {
+                            builder.append(f("(n.%s.hashCode())", getter));
+                        }
+                    }
+                }
             }
-            if (body.getStatements().isEmpty()) {
-                body.addStatement("return 0;");
-            }
-            method.setBody(body);
+            method.setBody(new BlockStmt().addStatement(builder.toString()));
         }
 
         outputSourceRoot.add(outputPackage, className + ".java", cu);
