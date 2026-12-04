@@ -33,17 +33,12 @@ public class InfixOperatorExpr extends Expression {
 
     @Override
     public <R, A> R accept(final GenericVisitor<R, A> v, final A arg) {
-        if (v instanceof org.mvel3.parser.ast.visitor.DrlGenericVisitor) {
-            return ((org.mvel3.parser.ast.visitor.DrlGenericVisitor<R, A>) v).visit(this, arg);
-        }
-        return null;
+        return v.visit(this, arg);
     }
 
     @Override
     public <A> void accept(final VoidVisitor<A> v, final A arg) {
-        if (v instanceof org.mvel3.parser.ast.visitor.DrlVoidVisitor) {
-            ((org.mvel3.parser.ast.visitor.DrlVoidVisitor<A>) v).visit(this, arg);
-        }
+        v.visit(this, arg);
     }
 
     public Expression getLeft() { return left; }

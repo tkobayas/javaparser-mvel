@@ -38,6 +38,7 @@ import org.mvel3.parser.ast.expr.DrlxExpression;
 import org.mvel3.parser.ast.expr.FullyQualifiedInlineCastExpr;
 import org.mvel3.parser.ast.expr.HalfBinaryExpr;
 import org.mvel3.parser.ast.expr.HalfPointFreeExpr;
+import org.mvel3.parser.ast.expr.InfixOperatorExpr;
 import org.mvel3.parser.ast.expr.PointFreeExpr;
 import org.mvel3.parser.ast.expr.ListCreationLiteralExpressionElement;
 import org.mvel3.parser.ast.expr.ListCreationLiteralExpression;
@@ -332,4 +333,8 @@ public interface GenericVisitor<R, A> {
     R visit(RuleJoinedPatterns n, A arg);
 
     R visit(RulePattern n, A arg);
+
+    default R visit(InfixOperatorExpr n, A arg) {
+        return null;
+    }
 }

@@ -38,6 +38,7 @@ import org.mvel3.parser.ast.expr.DrlxExpression;
 import org.mvel3.parser.ast.expr.FullyQualifiedInlineCastExpr;
 import org.mvel3.parser.ast.expr.HalfBinaryExpr;
 import org.mvel3.parser.ast.expr.HalfPointFreeExpr;
+import org.mvel3.parser.ast.expr.InfixOperatorExpr;
 import org.mvel3.parser.ast.expr.PointFreeExpr;
 import org.mvel3.parser.ast.expr.ListCreationLiteralExpressionElement;
 import org.mvel3.parser.ast.expr.ListCreationLiteralExpression;
@@ -327,4 +328,7 @@ public interface VoidVisitor<A> {
     void visit(RuleJoinedPatterns n, A arg);
 
     void visit(RulePattern n, A arg);
+
+    default void visit(InfixOperatorExpr n, A arg) {
+    }
 }
