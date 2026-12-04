@@ -107,8 +107,8 @@ public class ExtensionVisitorClassGenerator extends Generator {
             MethodDeclaration method = clazz.addMethod("visit", PUBLIC)
                     .addAnnotation("Override")
                     .setType("Visitable")
-                    .addParameter("final " + node.getTypeName(), "n")
-                    .addParameter("final Object", "arg");
+                    .addParameter(node.getTypeName(), "n")
+                    .addParameter("Object", "arg");
 
             BlockStmt body = new BlockStmt();
 
@@ -167,8 +167,8 @@ public class ExtensionVisitorClassGenerator extends Generator {
             MethodDeclaration method = clazz.addMethod("visit", PUBLIC)
                     .addAnnotation("Override")
                     .setType("void")
-                    .addParameter("final " + node.getTypeName(), "n")
-                    .addParameter("final A", "arg");
+                    .addParameter(node.getTypeName(), "n")
+                    .addParameter("A", "arg");
 
             BlockStmt body = new BlockStmt();
             for (PropertyMetaModel field : node.getAllPropertyMetaModels()) {
@@ -208,8 +208,8 @@ public class ExtensionVisitorClassGenerator extends Generator {
             MethodDeclaration method = clazz.addMethod("visit", PUBLIC)
                     .addAnnotation("Override")
                     .setType("R")
-                    .addParameter("final " + node.getTypeName(), "n")
-                    .addParameter("final A", "arg");
+                    .addParameter(node.getTypeName(), "n")
+                    .addParameter("A", "arg");
 
             BlockStmt body = new BlockStmt();
             body.addStatement("R result;");
@@ -297,8 +297,8 @@ public class ExtensionVisitorClassGenerator extends Generator {
             MethodDeclaration method = clazz.addMethod("visit", PUBLIC)
                     .addAnnotation("Override")
                     .setType("Boolean")
-                    .addParameter("final " + node.getTypeName(), "n")
-                    .addParameter("final Visitable", "arg");
+                    .addParameter(node.getTypeName(), "n")
+                    .addParameter("Visitable", "arg");
 
             BlockStmt body = new BlockStmt();
             body.addStatement(f("final %s n2 = (%s) arg;", node.getTypeName(), node.getTypeName()));
@@ -332,8 +332,8 @@ public class ExtensionVisitorClassGenerator extends Generator {
             MethodDeclaration method = clazz.addMethod("visit", PUBLIC)
                     .addAnnotation("Override")
                     .setType("Integer")
-                    .addParameter("final " + node.getTypeName(), "n")
-                    .addParameter("final Void", "arg");
+                    .addParameter(node.getTypeName(), "n")
+                    .addParameter("Void", "arg");
 
             BlockStmt body = new BlockStmt();
             for (PropertyMetaModel field : node.getAllPropertyMetaModels()) {
@@ -369,8 +369,8 @@ public class ExtensionVisitorClassGenerator extends Generator {
             MethodDeclaration method = clazz.addMethod("visit", PUBLIC)
                     .addAnnotation("Override")
                     .setType("Visitable")
-                    .addParameter("final " + node.getTypeName(), "n")
-                    .addParameter("final A", "arg");
+                    .addParameter(node.getTypeName(), "n")
+                    .addParameter("A", "arg");
 
             BlockStmt body = new BlockStmt();
             for (PropertyMetaModel field : node.getAllPropertyMetaModels()) {
