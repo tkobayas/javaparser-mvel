@@ -334,9 +334,9 @@ public class MetaModelGenerator extends AbstractGenerator {
         cu.addImport("java.util.ArrayList");
         cu.addImport("java.util.List");
         cu.addImport("java.util.Optional");
-        cu.addImport(METAMODEL_PACKAGE + ".JavaParserMetaModel", false, true);
+        cu.addImport(METAMODEL_PACKAGE + ".JavaParserMetaModel", true, true);
         for (String parentPrefix : config.parentPrefixes()) {
-            cu.addImport(METAMODEL_PACKAGE + "." + parentPrefix + "MetaModel", false, true);
+            cu.addImport(METAMODEL_PACKAGE + "." + parentPrefix + "MetaModel", true, true);
         }
 
         ClassOrInterfaceDeclaration metaModelCoid = cu.addClass(className).setPublic(true).setFinal(true);
