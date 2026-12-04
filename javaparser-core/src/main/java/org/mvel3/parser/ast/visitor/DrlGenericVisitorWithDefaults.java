@@ -8,6 +8,7 @@ import org.mvel3.parser.ast.expr.DrlxExpression;
 import org.mvel3.parser.ast.expr.FullyQualifiedInlineCastExpr;
 import org.mvel3.parser.ast.expr.HalfBinaryExpr;
 import org.mvel3.parser.ast.expr.HalfPointFreeExpr;
+import org.mvel3.parser.ast.expr.InfixOperatorExpr;
 import org.mvel3.parser.ast.expr.InlineCastExpr;
 import org.mvel3.parser.ast.expr.ListCreationLiteralExpression;
 import org.mvel3.parser.ast.expr.ListCreationLiteralExpressionElement;
@@ -80,6 +81,10 @@ public abstract class DrlGenericVisitorWithDefaults<R, A> extends GenericVisitor
     }
 
     public R visit(PointFreeExpr n, A arg) {
+        return defaultAction(n, arg);
+    }
+
+    public R visit(InfixOperatorExpr n, A arg) {
         return defaultAction(n, arg);
     }
 

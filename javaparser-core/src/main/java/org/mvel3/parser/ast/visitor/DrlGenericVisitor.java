@@ -25,6 +25,7 @@ import org.mvel3.parser.ast.expr.DrlxExpression;
 import org.mvel3.parser.ast.expr.FullyQualifiedInlineCastExpr;
 import org.mvel3.parser.ast.expr.HalfBinaryExpr;
 import org.mvel3.parser.ast.expr.HalfPointFreeExpr;
+import org.mvel3.parser.ast.expr.InfixOperatorExpr;
 import org.mvel3.parser.ast.expr.InlineCastExpr;
 import org.mvel3.parser.ast.expr.ListCreationLiteralExpression;
 import org.mvel3.parser.ast.expr.ListCreationLiteralExpressionElement;
@@ -101,4 +102,6 @@ public interface DrlGenericVisitor<R, A> extends GenericVisitor<R, A> {
     R visit(ListCreationLiteralExpressionElement n, A arg);
 
     R visit(WithStatement withStatement, A arg);
+
+    R visit(InfixOperatorExpr n, A arg);
 }

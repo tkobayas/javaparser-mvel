@@ -109,6 +109,7 @@ import org.mvel3.parser.ast.expr.DrlxExpression;
 import org.mvel3.parser.ast.expr.FullyQualifiedInlineCastExpr;
 import org.mvel3.parser.ast.expr.HalfBinaryExpr;
 import org.mvel3.parser.ast.expr.HalfPointFreeExpr;
+import org.mvel3.parser.ast.expr.InfixOperatorExpr;
 import org.mvel3.parser.ast.expr.InlineCastExpr;
 import org.mvel3.parser.ast.expr.ListCreationLiteralExpression;
 import org.mvel3.parser.ast.expr.ListCreationLiteralExpressionElement;
@@ -287,6 +288,12 @@ public class DrlVoidVisitorAdapter<A> extends VoidVisitorAdapter<A> implements D
     public void visit(WithStatement n, A arg) {
         n.getExpressions().accept(this, arg);
         n.getTarget().accept(this, arg);
+    }
+
+    public void visit(InfixOperatorExpr n, A arg) {
+        n.getLeft().accept(this, arg);
+        n.getRight().accept(this, arg);
+        n.getArguments().forEach(a -> a.accept(this, arg));
     }
 
     public void visit(CompactWithExpression n, A arg) {
