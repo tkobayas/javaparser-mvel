@@ -334,7 +334,6 @@ public class MetaModelGenerator extends AbstractGenerator {
         cu.addImport("java.util.ArrayList");
         cu.addImport("java.util.List");
         cu.addImport("java.util.Optional");
-        cu.addImport("javax.annotation.processing.Generated");
 
         ClassOrInterfaceDeclaration metaModelCoid = cu.addClass(className).setPublic(true).setFinal(true);
 
