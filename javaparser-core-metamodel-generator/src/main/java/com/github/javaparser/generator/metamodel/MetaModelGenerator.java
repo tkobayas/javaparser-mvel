@@ -195,39 +195,6 @@ public class MetaModelGenerator extends AbstractGenerator {
             add(com.github.javaparser.ast.modules.ModuleProvidesDirective.class);
             add(com.github.javaparser.ast.modules.ModuleRequiresDirective.class);
             add(com.github.javaparser.ast.modules.ModuleUsesDirective.class);
-
-            // MVEL3 + DRL nodes — still in ALL_NODE_CLASSES for metamodel registration.
-            // MVEL_NODE_CLASSES and DRL_NODE_CLASSES control extension visitor generation.
-            add(org.mvel3.parser.ast.expr.InlineCastExpr.class);
-            add(org.mvel3.parser.ast.expr.FullyQualifiedInlineCastExpr.class);
-            add(org.mvel3.parser.ast.expr.BigDecimalLiteralExpr.class);
-            add(org.mvel3.parser.ast.expr.BigIntegerLiteralExpr.class);
-            add(org.mvel3.parser.ast.expr.DrlNameExpr.class);
-            add(org.mvel3.parser.ast.expr.DrlxExpression.class);
-            add(org.mvel3.parser.ast.expr.HalfBinaryExpr.class);
-            add(org.mvel3.parser.ast.expr.PointFreeExpr.class);
-            add(org.mvel3.parser.ast.expr.HalfPointFreeExpr.class);
-            add(org.mvel3.parser.ast.expr.ListCreationLiteralExpression.class);
-            add(org.mvel3.parser.ast.expr.ListCreationLiteralExpressionElement.class);
-            add(org.mvel3.parser.ast.expr.MapCreationLiteralExpression.class);
-            add(org.mvel3.parser.ast.expr.MapCreationLiteralExpressionKeyValuePair.class);
-            add(org.mvel3.parser.ast.expr.NullSafeFieldAccessExpr.class);
-            add(org.mvel3.parser.ast.expr.NullSafeMethodCallExpr.class);
-            add(org.mvel3.parser.ast.expr.TemporalChunkExpr.class);
-            add(org.mvel3.parser.ast.expr.TemporalLiteralChunkExpr.class);
-            add(org.mvel3.parser.ast.expr.TemporalLiteralExpr.class);
-            add(org.mvel3.parser.ast.expr.TemporalLiteralInfiniteChunkExpr.class);
-            add(org.mvel3.parser.ast.expr.AbstractContextStatement.class);
-            add(org.mvel3.parser.ast.expr.ModifyStatement.class);
-            add(org.mvel3.parser.ast.expr.WithStatement.class);
-            add(org.mvel3.parser.ast.expr.OOPathChunk.class);
-            add(org.mvel3.parser.ast.expr.OOPathExpr.class);
-            add(org.mvel3.parser.ast.expr.RuleItem.class);
-            add(org.mvel3.parser.ast.expr.RulePattern.class);
-            add(org.mvel3.parser.ast.expr.RuleJoinedPatterns.class);
-            add(org.mvel3.parser.ast.expr.RuleConsequence.class);
-            add(org.mvel3.parser.ast.expr.RuleBody.class);
-            add(org.mvel3.parser.ast.expr.RuleDeclaration.class);
         }
     };
 
@@ -257,6 +224,8 @@ public class MetaModelGenerator extends AbstractGenerator {
             add(org.mvel3.parser.ast.expr.WithStatement.class);
             add(org.mvel3.parser.ast.expr.OOPathChunk.class);
             add(org.mvel3.parser.ast.expr.OOPathExpr.class);
+            add(org.mvel3.parser.ast.expr.InfixOperatorExpr.class);
+            add(org.mvel3.parser.ast.expr.CompactWithExpression.class);
         }
     };
 
