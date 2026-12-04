@@ -92,25 +92,11 @@ public class ListCreationLiteralExpressionElement extends Expression {
         }
         return super.replace(node, replacementNode);
     }
-
-    @Override
-    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
-    public boolean isListCreationLiteralExpressionElement() {
-        return true;
-    }
-
     @Override
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public ListCreationLiteralExpressionElement asListCreationLiteralExpressionElement() {
         return this;
     }
-
-    @Override
-    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
-    public Optional<ListCreationLiteralExpressionElement> toListCreationLiteralExpressionElement() {
-        return Optional.of(this);
-    }
-
     @Override
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public void ifListCreationLiteralExpressionElement(Consumer<ListCreationLiteralExpressionElement> action) {

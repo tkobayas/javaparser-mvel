@@ -133,25 +133,11 @@ public class InlineCastExpr extends Expression implements NodeWithType<InlineCas
     public <A> void accept(final VoidVisitor<A> v, final A arg) {
         v.visit(this, arg);
     }
-
-    @Override
-    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
-    public boolean isInlineCastExpr() {
-        return true;
-    }
-
     @Override
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public InlineCastExpr asInlineCastExpr() {
         return this;
     }
-
-    @Override
-    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
-    public Optional<InlineCastExpr> toInlineCastExpr() {
-        return Optional.of(this);
-    }
-
     @Override
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public void ifInlineCastExpr(Consumer<InlineCastExpr> action) {

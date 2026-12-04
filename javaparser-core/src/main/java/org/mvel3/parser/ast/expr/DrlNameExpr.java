@@ -102,25 +102,11 @@ public class DrlNameExpr extends NameExpr implements NodeWithSimpleName<NameExpr
         this.backReferencesCount = backReferencesCount;
         return this;
     }
-
-    @Override
-    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
-    public boolean isDrlNameExpr() {
-        return true;
-    }
-
     @Override
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public DrlNameExpr asDrlNameExpr() {
         return this;
     }
-
-    @Override
-    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
-    public Optional<DrlNameExpr> toDrlNameExpr() {
-        return Optional.of(this);
-    }
-
     @Override
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public void ifDrlNameExpr(Consumer<DrlNameExpr> action) {

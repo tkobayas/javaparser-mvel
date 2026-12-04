@@ -121,25 +121,11 @@ public class DrlxExpression extends Expression {
         setExpr(expr);
         customInitialization();
     }
-
-    @Override
-    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
-    public boolean isDrlxExpression() {
-        return true;
-    }
-
     @Override
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public DrlxExpression asDrlxExpression() {
         return this;
     }
-
-    @Override
-    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
-    public Optional<DrlxExpression> toDrlxExpression() {
-        return Optional.of(this);
-    }
-
     @Override
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public void ifDrlxExpression(Consumer<DrlxExpression> action) {

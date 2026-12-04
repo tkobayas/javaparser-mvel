@@ -225,25 +225,11 @@ public class OOPathChunk extends Expression {
     public OOPathChunk removeInlineCast() {
         return setInlineCast((SimpleName) null);
     }
-
-    @Override
-    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
-    public boolean isOOPathChunk() {
-        return true;
-    }
-
     @Override
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public OOPathChunk asOOPathChunk() {
         return this;
     }
-
-    @Override
-    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
-    public Optional<OOPathChunk> toOOPathChunk() {
-        return Optional.of(this);
-    }
-
     @Override
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public void ifOOPathChunk(Consumer<OOPathChunk> action) {

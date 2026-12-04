@@ -114,22 +114,9 @@ public abstract class AbstractContextStatement<T extends AbstractContextStatemen
     }
     @Override
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
-    public boolean isAbstractContextStatement() {
-        return true;
-    }
-
-    @Override
-    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public AbstractContextStatement asAbstractContextStatement() {
         return this;
     }
-
-    @Override
-    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
-    public Optional<AbstractContextStatement> toAbstractContextStatement() {
-        return Optional.of(this);
-    }
-
     @Override
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public void ifAbstractContextStatement(Consumer<AbstractContextStatement> action) {

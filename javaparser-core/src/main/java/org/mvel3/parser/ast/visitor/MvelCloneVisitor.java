@@ -7,6 +7,9 @@ import com.github.javaparser.ast.NodeList;
 import com.github.javaparser.ast.comments.Comment;
 import org.mvel3.parser.ast.expr.BigDecimalLiteralExpr;
 import org.mvel3.parser.ast.expr.BigIntegerLiteralExpr;
+import org.mvel3.parser.ast.expr.CompactWithExpression;
+import com.github.javaparser.ast.expr.AssignExpr;
+import com.github.javaparser.ast.expr.NameExpr;
 import org.mvel3.parser.ast.expr.DrlNameExpr;
 import com.github.javaparser.ast.expr.SimpleName;
 import org.mvel3.parser.ast.expr.DrlxExpression;
@@ -15,6 +18,7 @@ import org.mvel3.parser.ast.expr.FullyQualifiedInlineCastExpr;
 import com.github.javaparser.ast.type.Type;
 import org.mvel3.parser.ast.expr.HalfBinaryExpr;
 import org.mvel3.parser.ast.expr.HalfPointFreeExpr;
+import org.mvel3.parser.ast.expr.InfixOperatorExpr;
 import org.mvel3.parser.ast.expr.InlineCastExpr;
 import org.mvel3.parser.ast.expr.ListCreationLiteralExpressionElement;
 import org.mvel3.parser.ast.expr.ListCreationLiteralExpression;
@@ -49,6 +53,18 @@ public class MvelCloneVisitor extends CloneVisitor implements MvelGenericVisitor
     public Visitable visit(BigIntegerLiteralExpr n, Object arg) {
         Comment comment = cloneNode(n.getComment(), arg);
         BigIntegerLiteralExpr r = new BigIntegerLiteralExpr(n.getTokenRange().orElse(null), n.getValue());
+        r.setComment(comment);
+        n.getOrphanComments().stream().map(Comment::clone).forEach(r::addOrphanComment);
+        copyData(n, r);
+        return r;
+    }
+
+    @Override()
+    public Visitable visit(CompactWithExpression n, Object arg) {
+        NodeList<AssignExpr> assignments = cloneList(n.getAssignments(), arg);
+        NameExpr target = cloneNode(n.getTarget(), arg);
+        Comment comment = cloneNode(n.getComment(), arg);
+        CompactWithExpression r = new CompactWithExpression(n.getTokenRange().orElse(null), target, assignments);
         r.setComment(comment);
         n.getOrphanComments().stream().map(Comment::clone).forEach(r::addOrphanComment);
         copyData(n, r);
@@ -111,6 +127,20 @@ public class MvelCloneVisitor extends CloneVisitor implements MvelGenericVisitor
         NodeList<Expression> right = cloneList(n.getRight(), arg);
         Comment comment = cloneNode(n.getComment(), arg);
         HalfPointFreeExpr r = new HalfPointFreeExpr(n.getTokenRange().orElse(null), right, operator, n.isNegated(), arg1, arg2, arg3, arg4);
+        r.setComment(comment);
+        n.getOrphanComments().stream().map(Comment::clone).forEach(r::addOrphanComment);
+        copyData(n, r);
+        return r;
+    }
+
+    @Override()
+    public Visitable visit(InfixOperatorExpr n, Object arg) {
+        NodeList<Expression> arguments = cloneList(n.getArguments(), arg);
+        Expression left = cloneNode(n.getLeft(), arg);
+        SimpleName operator = cloneNode(n.getOperator(), arg);
+        Expression right = cloneNode(n.getRight(), arg);
+        Comment comment = cloneNode(n.getComment(), arg);
+        InfixOperatorExpr r = new InfixOperatorExpr(n.getTokenRange().orElse(null), left, right, operator, arguments, n.isImperfect());
         r.setComment(comment);
         n.getOrphanComments().stream().map(Comment::clone).forEach(r::addOrphanComment);
         copyData(n, r);

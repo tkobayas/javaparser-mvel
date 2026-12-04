@@ -122,25 +122,11 @@ public class RuleDeclaration extends TypeDeclaration<RuleDeclaration> {
         }
         return super.replace(node, replacementNode);
     }
-
-    @Override
-    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
-    public boolean isRuleDeclaration() {
-        return true;
-    }
-
     @Override
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public RuleDeclaration asRuleDeclaration() {
         return this;
     }
-
-    @Override
-    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
-    public Optional<RuleDeclaration> toRuleDeclaration() {
-        return Optional.of(this);
-    }
-
     @Override
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public void ifRuleDeclaration(Consumer<RuleDeclaration> action) {

@@ -3,11 +3,13 @@ package org.mvel3.parser.ast.visitor;
 import com.github.javaparser.ast.visitor.HashCodeVisitor;
 import org.mvel3.parser.ast.expr.BigDecimalLiteralExpr;
 import org.mvel3.parser.ast.expr.BigIntegerLiteralExpr;
+import org.mvel3.parser.ast.expr.CompactWithExpression;
 import org.mvel3.parser.ast.expr.DrlNameExpr;
 import org.mvel3.parser.ast.expr.DrlxExpression;
 import org.mvel3.parser.ast.expr.FullyQualifiedInlineCastExpr;
 import org.mvel3.parser.ast.expr.HalfBinaryExpr;
 import org.mvel3.parser.ast.expr.HalfPointFreeExpr;
+import org.mvel3.parser.ast.expr.InfixOperatorExpr;
 import org.mvel3.parser.ast.expr.InlineCastExpr;
 import org.mvel3.parser.ast.expr.ListCreationLiteralExpressionElement;
 import org.mvel3.parser.ast.expr.ListCreationLiteralExpression;
@@ -37,6 +39,11 @@ public class MvelHashCodeVisitor extends HashCodeVisitor implements MvelGenericV
     }
 
     @Override()
+    public Integer visit(CompactWithExpression n, Void arg) {
+        return (n.getAssignments().accept(this, arg)) * 31 + (n.getTarget().accept(this, arg)) * 31 + (n.getComment().isPresent() ? n.getComment().get().accept(this, arg) : 0);
+    }
+
+    @Override()
     public Integer visit(DrlNameExpr n, Void arg) {
         return n.getBackReferencesCount() * 31 + (n.getName().accept(this, arg)) * 31 + (n.getComment().isPresent() ? n.getComment().get().accept(this, arg) : 0);
     }
@@ -59,6 +66,11 @@ public class MvelHashCodeVisitor extends HashCodeVisitor implements MvelGenericV
     @Override()
     public Integer visit(HalfPointFreeExpr n, Void arg) {
         return (n.getArg1().accept(this, arg)) * 31 + (n.getArg2().accept(this, arg)) * 31 + (n.getArg3().accept(this, arg)) * 31 + (n.getArg4().accept(this, arg)) * 31 + (n.isNegated() ? 1 : 0) * 31 + (n.getOperator().accept(this, arg)) * 31 + (n.getRight().accept(this, arg)) * 31 + (n.getComment().isPresent() ? n.getComment().get().accept(this, arg) : 0);
+    }
+
+    @Override()
+    public Integer visit(InfixOperatorExpr n, Void arg) {
+        return (n.getArguments().accept(this, arg)) * 31 + (n.isImperfect() ? 1 : 0) * 31 + (n.getLeft().accept(this, arg)) * 31 + (n.getOperator().accept(this, arg)) * 31 + (n.getRight().accept(this, arg)) * 31 + (n.getComment().isPresent() ? n.getComment().get().accept(this, arg) : 0);
     }
 
     @Override()

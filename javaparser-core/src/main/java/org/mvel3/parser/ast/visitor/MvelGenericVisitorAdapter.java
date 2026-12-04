@@ -3,11 +3,13 @@ package org.mvel3.parser.ast.visitor;
 import com.github.javaparser.ast.visitor.GenericVisitorAdapter;
 import org.mvel3.parser.ast.expr.BigDecimalLiteralExpr;
 import org.mvel3.parser.ast.expr.BigIntegerLiteralExpr;
+import org.mvel3.parser.ast.expr.CompactWithExpression;
 import org.mvel3.parser.ast.expr.DrlNameExpr;
 import org.mvel3.parser.ast.expr.DrlxExpression;
 import org.mvel3.parser.ast.expr.FullyQualifiedInlineCastExpr;
 import org.mvel3.parser.ast.expr.HalfBinaryExpr;
 import org.mvel3.parser.ast.expr.HalfPointFreeExpr;
+import org.mvel3.parser.ast.expr.InfixOperatorExpr;
 import org.mvel3.parser.ast.expr.InlineCastExpr;
 import org.mvel3.parser.ast.expr.ListCreationLiteralExpressionElement;
 import org.mvel3.parser.ast.expr.ListCreationLiteralExpression;
@@ -40,6 +42,27 @@ public class MvelGenericVisitorAdapter<R, A> extends GenericVisitorAdapter<R, A>
     @Override()
     public R visit(BigIntegerLiteralExpr n, A arg) {
         R result;
+        if (n.getComment().isPresent()) {
+            result = n.getComment().get().accept(this, arg);
+            if (result != null)
+                return result;
+        }
+        return null;
+    }
+
+    @Override()
+    public R visit(CompactWithExpression n, A arg) {
+        R result;
+        {
+            result = n.getAssignments().accept(this, arg);
+            if (result != null)
+                return result;
+        }
+        {
+            result = n.getTarget().accept(this, arg);
+            if (result != null)
+                return result;
+        }
         if (n.getComment().isPresent()) {
             result = n.getComment().get().accept(this, arg);
             if (result != null)
@@ -142,6 +165,37 @@ public class MvelGenericVisitorAdapter<R, A> extends GenericVisitorAdapter<R, A>
         }
         {
             result = n.getArg4().accept(this, arg);
+            if (result != null)
+                return result;
+        }
+        {
+            result = n.getOperator().accept(this, arg);
+            if (result != null)
+                return result;
+        }
+        {
+            result = n.getRight().accept(this, arg);
+            if (result != null)
+                return result;
+        }
+        if (n.getComment().isPresent()) {
+            result = n.getComment().get().accept(this, arg);
+            if (result != null)
+                return result;
+        }
+        return null;
+    }
+
+    @Override()
+    public R visit(InfixOperatorExpr n, A arg) {
+        R result;
+        {
+            result = n.getArguments().accept(this, arg);
+            if (result != null)
+                return result;
+        }
+        {
+            result = n.getLeft().accept(this, arg);
             if (result != null)
                 return result;
         }

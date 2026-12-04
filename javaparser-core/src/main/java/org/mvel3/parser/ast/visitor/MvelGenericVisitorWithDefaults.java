@@ -3,11 +3,13 @@ package org.mvel3.parser.ast.visitor;
 import com.github.javaparser.ast.visitor.GenericVisitorWithDefaults;
 import org.mvel3.parser.ast.expr.BigDecimalLiteralExpr;
 import org.mvel3.parser.ast.expr.BigIntegerLiteralExpr;
+import org.mvel3.parser.ast.expr.CompactWithExpression;
 import org.mvel3.parser.ast.expr.DrlNameExpr;
 import org.mvel3.parser.ast.expr.DrlxExpression;
 import org.mvel3.parser.ast.expr.FullyQualifiedInlineCastExpr;
 import org.mvel3.parser.ast.expr.HalfBinaryExpr;
 import org.mvel3.parser.ast.expr.HalfPointFreeExpr;
+import org.mvel3.parser.ast.expr.InfixOperatorExpr;
 import org.mvel3.parser.ast.expr.InlineCastExpr;
 import org.mvel3.parser.ast.expr.ListCreationLiteralExpressionElement;
 import org.mvel3.parser.ast.expr.ListCreationLiteralExpression;
@@ -37,6 +39,11 @@ public abstract class MvelGenericVisitorWithDefaults<R, A> extends GenericVisito
     }
 
     @Override()
+    public R visit(CompactWithExpression n, A arg) {
+        return defaultAction(n, arg);
+    }
+
+    @Override()
     public R visit(DrlNameExpr n, A arg) {
         return defaultAction(n, arg);
     }
@@ -58,6 +65,11 @@ public abstract class MvelGenericVisitorWithDefaults<R, A> extends GenericVisito
 
     @Override()
     public R visit(HalfPointFreeExpr n, A arg) {
+        return defaultAction(n, arg);
+    }
+
+    @Override()
+    public R visit(InfixOperatorExpr n, A arg) {
         return defaultAction(n, arg);
     }
 

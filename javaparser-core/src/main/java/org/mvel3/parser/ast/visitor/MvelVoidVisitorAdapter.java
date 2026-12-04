@@ -4,11 +4,13 @@ import com.github.javaparser.ast.visitor.VoidVisitorAdapter;
 import com.github.javaparser.ast.visitor.VoidVisitor;
 import org.mvel3.parser.ast.expr.BigDecimalLiteralExpr;
 import org.mvel3.parser.ast.expr.BigIntegerLiteralExpr;
+import org.mvel3.parser.ast.expr.CompactWithExpression;
 import org.mvel3.parser.ast.expr.DrlNameExpr;
 import org.mvel3.parser.ast.expr.DrlxExpression;
 import org.mvel3.parser.ast.expr.FullyQualifiedInlineCastExpr;
 import org.mvel3.parser.ast.expr.HalfBinaryExpr;
 import org.mvel3.parser.ast.expr.HalfPointFreeExpr;
+import org.mvel3.parser.ast.expr.InfixOperatorExpr;
 import org.mvel3.parser.ast.expr.InlineCastExpr;
 import org.mvel3.parser.ast.expr.ListCreationLiteralExpressionElement;
 import org.mvel3.parser.ast.expr.ListCreationLiteralExpression;
@@ -99,11 +101,6 @@ import com.github.javaparser.ast.body.ReceiverParameter;
 import com.github.javaparser.ast.body.RecordDeclaration;
 import com.github.javaparser.ast.expr.RecordPatternExpr;
 import com.github.javaparser.ast.stmt.ReturnStmt;
-import org.mvel3.parser.ast.expr.RuleBody;
-import org.mvel3.parser.ast.expr.RuleConsequence;
-import org.mvel3.parser.ast.expr.RuleDeclaration;
-import org.mvel3.parser.ast.expr.RuleJoinedPatterns;
-import org.mvel3.parser.ast.expr.RulePattern;
 import com.github.javaparser.ast.expr.SimpleName;
 import com.github.javaparser.ast.expr.SingleMemberAnnotationExpr;
 import com.github.javaparser.ast.expr.StringLiteralExpr;
@@ -154,6 +151,13 @@ public class MvelVoidVisitorAdapter<A> extends VoidVisitorAdapter<A> implements 
     }
 
     @Override()
+    public void visit(CompactWithExpression n, A arg) {
+        n.getAssignments().forEach(p -> p.accept(this, arg));
+        n.getTarget().accept(this, arg);
+        n.getComment().ifPresent(l -> l.accept(this, arg));
+    }
+
+    @Override()
     public void visit(DrlNameExpr n, A arg) {
         n.getName().accept(this, arg);
         n.getComment().ifPresent(l -> l.accept(this, arg));
@@ -187,6 +191,15 @@ public class MvelVoidVisitorAdapter<A> extends VoidVisitorAdapter<A> implements 
         n.getArg4().accept(this, arg);
         n.getOperator().accept(this, arg);
         n.getRight().forEach(p -> p.accept(this, arg));
+        n.getComment().ifPresent(l -> l.accept(this, arg));
+    }
+
+    @Override()
+    public void visit(InfixOperatorExpr n, A arg) {
+        n.getArguments().forEach(p -> p.accept(this, arg));
+        n.getLeft().accept(this, arg);
+        n.getOperator().accept(this, arg);
+        n.getRight().accept(this, arg);
         n.getComment().ifPresent(l -> l.accept(this, arg));
     }
 
@@ -963,51 +976,6 @@ public class MvelVoidVisitorAdapter<A> extends VoidVisitorAdapter<A> implements 
 
     @Override()
     public void visit(ReturnStmt n, A arg) {
-        if (wrapped != null) {
-            wrapped.visit(n, arg);
-            return;
-        }
-        super.visit(n, arg);
-    }
-
-    @Override()
-    public void visit(RuleBody n, A arg) {
-        if (wrapped != null) {
-            wrapped.visit(n, arg);
-            return;
-        }
-        super.visit(n, arg);
-    }
-
-    @Override()
-    public void visit(RuleConsequence n, A arg) {
-        if (wrapped != null) {
-            wrapped.visit(n, arg);
-            return;
-        }
-        super.visit(n, arg);
-    }
-
-    @Override()
-    public void visit(RuleDeclaration n, A arg) {
-        if (wrapped != null) {
-            wrapped.visit(n, arg);
-            return;
-        }
-        super.visit(n, arg);
-    }
-
-    @Override()
-    public void visit(RuleJoinedPatterns n, A arg) {
-        if (wrapped != null) {
-            wrapped.visit(n, arg);
-            return;
-        }
-        super.visit(n, arg);
-    }
-
-    @Override()
-    public void visit(RulePattern n, A arg) {
         if (wrapped != null) {
             wrapped.visit(n, arg);
             return;

@@ -276,25 +276,11 @@ public class HalfPointFreeExpr extends Expression {
         setArg4(arg4);
         customInitialization();
     }
-
-    @Override
-    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
-    public boolean isHalfPointFreeExpr() {
-        return true;
-    }
-
     @Override
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public HalfPointFreeExpr asHalfPointFreeExpr() {
         return this;
     }
-
-    @Override
-    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
-    public Optional<HalfPointFreeExpr> toHalfPointFreeExpr() {
-        return Optional.of(this);
-    }
-
     @Override
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public void ifHalfPointFreeExpr(Consumer<HalfPointFreeExpr> action) {

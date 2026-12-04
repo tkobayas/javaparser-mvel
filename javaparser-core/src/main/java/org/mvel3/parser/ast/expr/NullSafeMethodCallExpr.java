@@ -289,25 +289,11 @@ public class NullSafeMethodCallExpr extends Expression implements NodeWithTypeAr
     public ResolvedMethodDeclaration resolveInvokedMethod() {
         return resolve();
     }
-
-    @Override
-    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
-    public boolean isNullSafeMethodCallExpr() {
-        return true;
-    }
-
     @Override
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public NullSafeMethodCallExpr asNullSafeMethodCallExpr() {
         return this;
     }
-
-    @Override
-    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
-    public Optional<NullSafeMethodCallExpr> toNullSafeMethodCallExpr() {
-        return Optional.of(this);
-    }
-
     @Override
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public void ifNullSafeMethodCallExpr(Consumer<NullSafeMethodCallExpr> action) {

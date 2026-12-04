@@ -4,11 +4,13 @@ import com.github.javaparser.ast.visitor.EqualsVisitor;
 import com.github.javaparser.ast.visitor.Visitable;
 import org.mvel3.parser.ast.expr.BigDecimalLiteralExpr;
 import org.mvel3.parser.ast.expr.BigIntegerLiteralExpr;
+import org.mvel3.parser.ast.expr.CompactWithExpression;
 import org.mvel3.parser.ast.expr.DrlNameExpr;
 import org.mvel3.parser.ast.expr.DrlxExpression;
 import org.mvel3.parser.ast.expr.FullyQualifiedInlineCastExpr;
 import org.mvel3.parser.ast.expr.HalfBinaryExpr;
 import org.mvel3.parser.ast.expr.HalfPointFreeExpr;
+import org.mvel3.parser.ast.expr.InfixOperatorExpr;
 import org.mvel3.parser.ast.expr.InlineCastExpr;
 import org.mvel3.parser.ast.expr.ListCreationLiteralExpressionElement;
 import org.mvel3.parser.ast.expr.ListCreationLiteralExpression;
@@ -41,6 +43,18 @@ public class MvelEqualsVisitor extends EqualsVisitor implements MvelGenericVisit
     public Boolean visit(BigIntegerLiteralExpr n, Visitable arg) {
         final BigIntegerLiteralExpr n2 = (BigIntegerLiteralExpr) arg;
         if (!objEquals(n.getValue(), n2.getValue()))
+            return false;
+        if (!nodeEquals(n.getComment(), n2.getComment()))
+            return false;
+        return true;
+    }
+
+    @Override()
+    public Boolean visit(CompactWithExpression n, Visitable arg) {
+        final CompactWithExpression n2 = (CompactWithExpression) arg;
+        if (!nodesEquals(n.getAssignments(), n2.getAssignments()))
+            return false;
+        if (!nodeEquals(n.getTarget(), n2.getTarget()))
             return false;
         if (!nodeEquals(n.getComment(), n2.getComment()))
             return false;
@@ -111,6 +125,24 @@ public class MvelEqualsVisitor extends EqualsVisitor implements MvelGenericVisit
         if (!nodeEquals(n.getOperator(), n2.getOperator()))
             return false;
         if (!nodesEquals(n.getRight(), n2.getRight()))
+            return false;
+        if (!nodeEquals(n.getComment(), n2.getComment()))
+            return false;
+        return true;
+    }
+
+    @Override()
+    public Boolean visit(InfixOperatorExpr n, Visitable arg) {
+        final InfixOperatorExpr n2 = (InfixOperatorExpr) arg;
+        if (!nodesEquals(n.getArguments(), n2.getArguments()))
+            return false;
+        if (!objEquals(n.isImperfect(), n2.isImperfect()))
+            return false;
+        if (!nodeEquals(n.getLeft(), n2.getLeft()))
+            return false;
+        if (!nodeEquals(n.getOperator(), n2.getOperator()))
+            return false;
+        if (!nodeEquals(n.getRight(), n2.getRight()))
             return false;
         if (!nodeEquals(n.getComment(), n2.getComment()))
             return false;

@@ -110,25 +110,11 @@ public class TemporalLiteralExpr extends LiteralExpr {
         }
         return super.replace(node, replacementNode);
     }
-
-    @Override
-    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
-    public boolean isTemporalLiteralExpr() {
-        return true;
-    }
-
     @Override
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public TemporalLiteralExpr asTemporalLiteralExpr() {
         return this;
     }
-
-    @Override
-    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
-    public Optional<TemporalLiteralExpr> toTemporalLiteralExpr() {
-        return Optional.of(this);
-    }
-
     @Override
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public void ifTemporalLiteralExpr(Consumer<TemporalLiteralExpr> action) {

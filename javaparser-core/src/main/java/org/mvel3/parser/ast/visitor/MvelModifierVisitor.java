@@ -7,6 +7,9 @@ import com.github.javaparser.ast.NodeList;
 import org.mvel3.parser.ast.expr.BigDecimalLiteralExpr;
 import com.github.javaparser.ast.comments.Comment;
 import org.mvel3.parser.ast.expr.BigIntegerLiteralExpr;
+import org.mvel3.parser.ast.expr.CompactWithExpression;
+import com.github.javaparser.ast.expr.AssignExpr;
+import com.github.javaparser.ast.expr.NameExpr;
 import org.mvel3.parser.ast.expr.DrlNameExpr;
 import com.github.javaparser.ast.expr.SimpleName;
 import org.mvel3.parser.ast.expr.DrlxExpression;
@@ -15,6 +18,7 @@ import org.mvel3.parser.ast.expr.FullyQualifiedInlineCastExpr;
 import com.github.javaparser.ast.type.Type;
 import org.mvel3.parser.ast.expr.HalfBinaryExpr;
 import org.mvel3.parser.ast.expr.HalfPointFreeExpr;
+import org.mvel3.parser.ast.expr.InfixOperatorExpr;
 import org.mvel3.parser.ast.expr.InlineCastExpr;
 import org.mvel3.parser.ast.expr.ListCreationLiteralExpressionElement;
 import org.mvel3.parser.ast.expr.ListCreationLiteralExpression;
@@ -45,6 +49,17 @@ public class MvelModifierVisitor<A> extends ModifierVisitor<A> implements MvelGe
 
     @Override()
     public Visitable visit(BigIntegerLiteralExpr n, A arg) {
+        if (n.getComment().isPresent()) {
+            n.setComment((Comment) n.getComment().get().accept(this, arg));
+        }
+        return n;
+    }
+
+    @Override()
+    public Visitable visit(CompactWithExpression n, A arg) {
+        NodeList<AssignExpr> assignments = modifyList(n.getAssignments(), arg);
+        n.setAssignments(assignments);
+        n.setTarget((NameExpr) n.getTarget().accept(this, arg));
         if (n.getComment().isPresent()) {
             n.setComment((Comment) n.getComment().get().accept(this, arg));
         }
@@ -98,6 +113,19 @@ public class MvelModifierVisitor<A> extends ModifierVisitor<A> implements MvelGe
         n.setOperator((SimpleName) n.getOperator().accept(this, arg));
         NodeList<Expression> right = modifyList(n.getRight(), arg);
         n.setRight(right);
+        if (n.getComment().isPresent()) {
+            n.setComment((Comment) n.getComment().get().accept(this, arg));
+        }
+        return n;
+    }
+
+    @Override()
+    public Visitable visit(InfixOperatorExpr n, A arg) {
+        NodeList<Expression> arguments = modifyList(n.getArguments(), arg);
+        n.setArguments(arguments);
+        n.setLeft((Expression) n.getLeft().accept(this, arg));
+        n.setOperator((SimpleName) n.getOperator().accept(this, arg));
+        n.setRight((Expression) n.getRight().accept(this, arg));
         if (n.getComment().isPresent()) {
             n.setComment((Comment) n.getComment().get().accept(this, arg));
         }

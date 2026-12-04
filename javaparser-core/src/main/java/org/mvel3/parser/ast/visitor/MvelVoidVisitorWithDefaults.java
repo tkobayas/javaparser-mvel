@@ -3,11 +3,13 @@ package org.mvel3.parser.ast.visitor;
 import com.github.javaparser.ast.visitor.VoidVisitorWithDefaults;
 import org.mvel3.parser.ast.expr.BigDecimalLiteralExpr;
 import org.mvel3.parser.ast.expr.BigIntegerLiteralExpr;
+import org.mvel3.parser.ast.expr.CompactWithExpression;
 import org.mvel3.parser.ast.expr.DrlNameExpr;
 import org.mvel3.parser.ast.expr.DrlxExpression;
 import org.mvel3.parser.ast.expr.FullyQualifiedInlineCastExpr;
 import org.mvel3.parser.ast.expr.HalfBinaryExpr;
 import org.mvel3.parser.ast.expr.HalfPointFreeExpr;
+import org.mvel3.parser.ast.expr.InfixOperatorExpr;
 import org.mvel3.parser.ast.expr.InlineCastExpr;
 import org.mvel3.parser.ast.expr.ListCreationLiteralExpressionElement;
 import org.mvel3.parser.ast.expr.ListCreationLiteralExpression;
@@ -37,6 +39,11 @@ public abstract class MvelVoidVisitorWithDefaults<A> extends VoidVisitorWithDefa
     }
 
     @Override()
+    public void visit(CompactWithExpression n, A arg) {
+        defaultAction(n, arg);
+    }
+
+    @Override()
     public void visit(DrlNameExpr n, A arg) {
         defaultAction(n, arg);
     }
@@ -58,6 +65,11 @@ public abstract class MvelVoidVisitorWithDefaults<A> extends VoidVisitorWithDefa
 
     @Override()
     public void visit(HalfPointFreeExpr n, A arg) {
+        defaultAction(n, arg);
+    }
+
+    @Override()
+    public void visit(InfixOperatorExpr n, A arg) {
         defaultAction(n, arg);
     }
 

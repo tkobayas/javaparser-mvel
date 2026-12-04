@@ -99,25 +99,11 @@ public class BigDecimalLiteralExpr extends LiteralStringValueExpr {
     public ObjectCreationExpr convertToObjectCreationExpr() {
         return new ObjectCreationExpr(null, new ClassOrInterfaceType(null, BigDecimal.class.getCanonicalName()), NodeList.nodeList(new StringLiteralExpr(getValue())));
     }
-
-    @Override
-    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
-    public boolean isBigDecimalLiteralExpr() {
-        return true;
-    }
-
     @Override
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public BigDecimalLiteralExpr asBigDecimalLiteralExpr() {
         return this;
     }
-
-    @Override
-    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
-    public Optional<BigDecimalLiteralExpr> toBigDecimalLiteralExpr() {
-        return Optional.of(this);
-    }
-
     @Override
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public void ifBigDecimalLiteralExpr(Consumer<BigDecimalLiteralExpr> action) {

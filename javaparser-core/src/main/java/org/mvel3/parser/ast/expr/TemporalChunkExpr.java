@@ -40,25 +40,11 @@ public abstract class TemporalChunkExpr extends LiteralExpr {
         super(tokenRange);
         customInitialization();
     }
-
-    @Override
-    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
-    public boolean isTemporalChunkExpr() {
-        return true;
-    }
-
     @Override
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public TemporalChunkExpr asTemporalChunkExpr() {
         return this;
     }
-
-    @Override
-    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
-    public Optional<TemporalChunkExpr> toTemporalChunkExpr() {
-        return Optional.of(this);
-    }
-
     @Override
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public void ifTemporalChunkExpr(Consumer<TemporalChunkExpr> action) {

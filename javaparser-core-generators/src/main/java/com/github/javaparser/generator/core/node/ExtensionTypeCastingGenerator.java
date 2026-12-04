@@ -54,6 +54,7 @@ public class ExtensionTypeCastingGenerator extends Generator {
             cu.addImport(node.getPackageName() + "." + typeName);
             cu.addImport("com.github.javaparser.ast.expr.Expression");
             cu.addImport("com.github.javaparser.ast.stmt.Statement");
+            cu.addImport("com.github.javaparser.ast.body.BodyDeclaration");
 
             clazz.addMember(parseBodyDeclaration(f(
                     "public static boolean is%s(%s e) { return e instanceof %s; }",

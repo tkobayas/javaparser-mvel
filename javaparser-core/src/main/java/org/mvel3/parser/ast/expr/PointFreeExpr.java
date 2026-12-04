@@ -297,25 +297,11 @@ public class PointFreeExpr extends Expression {
         setArg4(arg4);
         customInitialization();
     }
-
-    @Override
-    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
-    public boolean isPointFreeExpr() {
-        return true;
-    }
-
     @Override
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public PointFreeExpr asPointFreeExpr() {
         return this;
     }
-
-    @Override
-    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
-    public Optional<PointFreeExpr> toPointFreeExpr() {
-        return Optional.of(this);
-    }
-
     @Override
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public void ifPointFreeExpr(Consumer<PointFreeExpr> action) {

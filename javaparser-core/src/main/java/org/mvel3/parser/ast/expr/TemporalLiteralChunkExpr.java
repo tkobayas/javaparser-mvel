@@ -106,25 +106,11 @@ public class TemporalLiteralChunkExpr extends TemporalChunkExpr {
         setTimeUnit(timeUnit);
         customInitialization();
     }
-
-    @Override
-    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
-    public boolean isTemporalLiteralChunkExpr() {
-        return true;
-    }
-
     @Override
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public TemporalLiteralChunkExpr asTemporalLiteralChunkExpr() {
         return this;
     }
-
-    @Override
-    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
-    public Optional<TemporalLiteralChunkExpr> toTemporalLiteralChunkExpr() {
-        return Optional.of(this);
-    }
-
     @Override
     @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public void ifTemporalLiteralChunkExpr(Consumer<TemporalLiteralChunkExpr> action) {

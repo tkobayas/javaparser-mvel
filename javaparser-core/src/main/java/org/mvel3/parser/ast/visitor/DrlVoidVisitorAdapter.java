@@ -16,8 +16,6 @@ import com.github.javaparser.ast.expr.ArrayInitializerExpr;
 import com.github.javaparser.ast.type.ArrayType;
 import com.github.javaparser.ast.stmt.AssertStmt;
 import com.github.javaparser.ast.expr.AssignExpr;
-import org.mvel3.parser.ast.expr.BigDecimalLiteralExpr;
-import org.mvel3.parser.ast.expr.BigIntegerLiteralExpr;
 import com.github.javaparser.ast.expr.BinaryExpr;
 import com.github.javaparser.ast.comments.BlockComment;
 import com.github.javaparser.ast.stmt.BlockStmt;
@@ -36,8 +34,6 @@ import com.github.javaparser.ast.body.ConstructorDeclaration;
 import com.github.javaparser.ast.stmt.ContinueStmt;
 import com.github.javaparser.ast.stmt.DoStmt;
 import com.github.javaparser.ast.expr.DoubleLiteralExpr;
-import org.mvel3.parser.ast.expr.DrlNameExpr;
-import org.mvel3.parser.ast.expr.DrlxExpression;
 import com.github.javaparser.ast.stmt.EmptyStmt;
 import com.github.javaparser.ast.expr.EnclosedExpr;
 import com.github.javaparser.ast.body.EnumConstantDeclaration;
@@ -48,26 +44,18 @@ import com.github.javaparser.ast.expr.FieldAccessExpr;
 import com.github.javaparser.ast.body.FieldDeclaration;
 import com.github.javaparser.ast.stmt.ForEachStmt;
 import com.github.javaparser.ast.stmt.ForStmt;
-import org.mvel3.parser.ast.expr.FullyQualifiedInlineCastExpr;
-import org.mvel3.parser.ast.expr.HalfBinaryExpr;
-import org.mvel3.parser.ast.expr.HalfPointFreeExpr;
 import com.github.javaparser.ast.stmt.IfStmt;
 import com.github.javaparser.ast.ImportDeclaration;
 import com.github.javaparser.ast.body.InitializerDeclaration;
-import org.mvel3.parser.ast.expr.InlineCastExpr;
 import com.github.javaparser.ast.expr.InstanceOfExpr;
 import com.github.javaparser.ast.expr.IntegerLiteralExpr;
 import com.github.javaparser.ast.type.IntersectionType;
 import com.github.javaparser.ast.stmt.LabeledStmt;
 import com.github.javaparser.ast.expr.LambdaExpr;
 import com.github.javaparser.ast.comments.LineComment;
-import org.mvel3.parser.ast.expr.ListCreationLiteralExpressionElement;
-import org.mvel3.parser.ast.expr.ListCreationLiteralExpression;
 import com.github.javaparser.ast.stmt.LocalClassDeclarationStmt;
 import com.github.javaparser.ast.stmt.LocalRecordDeclarationStmt;
 import com.github.javaparser.ast.expr.LongLiteralExpr;
-import org.mvel3.parser.ast.expr.MapCreationLiteralExpressionKeyValuePair;
-import org.mvel3.parser.ast.expr.MapCreationLiteralExpression;
 import com.github.javaparser.ast.comments.MarkdownComment;
 import com.github.javaparser.ast.expr.MarkerAnnotationExpr;
 import com.github.javaparser.ast.expr.MatchAllPatternExpr;
@@ -76,7 +64,6 @@ import com.github.javaparser.ast.expr.MethodCallExpr;
 import com.github.javaparser.ast.body.MethodDeclaration;
 import com.github.javaparser.ast.expr.MethodReferenceExpr;
 import com.github.javaparser.ast.Modifier;
-import org.mvel3.parser.ast.expr.ModifyStatement;
 import com.github.javaparser.ast.modules.ModuleDeclaration;
 import com.github.javaparser.ast.modules.ModuleExportsDirective;
 import com.github.javaparser.ast.modules.ModuleOpensDirective;
@@ -87,14 +74,9 @@ import com.github.javaparser.ast.expr.NameExpr;
 import com.github.javaparser.ast.expr.Name;
 import com.github.javaparser.ast.expr.NormalAnnotationExpr;
 import com.github.javaparser.ast.expr.NullLiteralExpr;
-import org.mvel3.parser.ast.expr.NullSafeFieldAccessExpr;
-import org.mvel3.parser.ast.expr.NullSafeMethodCallExpr;
-import org.mvel3.parser.ast.expr.OOPathChunk;
-import org.mvel3.parser.ast.expr.OOPathExpr;
 import com.github.javaparser.ast.expr.ObjectCreationExpr;
 import com.github.javaparser.ast.PackageDeclaration;
 import com.github.javaparser.ast.body.Parameter;
-import org.mvel3.parser.ast.expr.PointFreeExpr;
 import com.github.javaparser.ast.type.PrimitiveType;
 import com.github.javaparser.ast.body.ReceiverParameter;
 import com.github.javaparser.ast.body.RecordDeclaration;
@@ -108,9 +90,6 @@ import com.github.javaparser.ast.stmt.SwitchEntry;
 import com.github.javaparser.ast.expr.SwitchExpr;
 import com.github.javaparser.ast.stmt.SwitchStmt;
 import com.github.javaparser.ast.stmt.SynchronizedStmt;
-import org.mvel3.parser.ast.expr.TemporalLiteralChunkExpr;
-import org.mvel3.parser.ast.expr.TemporalLiteralExpr;
-import org.mvel3.parser.ast.expr.TemporalLiteralInfiniteChunkExpr;
 import com.github.javaparser.ast.expr.TextBlockLiteralExpr;
 import com.github.javaparser.ast.expr.ThisExpr;
 import com.github.javaparser.ast.stmt.ThrowStmt;
@@ -129,7 +108,6 @@ import com.github.javaparser.ast.body.VariableDeclarator;
 import com.github.javaparser.ast.type.VoidType;
 import com.github.javaparser.ast.stmt.WhileStmt;
 import com.github.javaparser.ast.type.WildcardType;
-import org.mvel3.parser.ast.expr.WithStatement;
 import com.github.javaparser.ast.stmt.YieldStmt;
 
 public class DrlVoidVisitorAdapter<A> extends MvelVoidVisitorAdapter<A> implements DrlVoidVisitor<A> {
@@ -253,24 +231,6 @@ public class DrlVoidVisitorAdapter<A> extends MvelVoidVisitorAdapter<A> implemen
 
     @Override()
     public void visit(AssignExpr n, A arg) {
-        if (wrapped != null) {
-            wrapped.visit(n, arg);
-            return;
-        }
-        super.visit(n, arg);
-    }
-
-    @Override()
-    public void visit(BigDecimalLiteralExpr n, A arg) {
-        if (wrapped != null) {
-            wrapped.visit(n, arg);
-            return;
-        }
-        super.visit(n, arg);
-    }
-
-    @Override()
-    public void visit(BigIntegerLiteralExpr n, A arg) {
         if (wrapped != null) {
             wrapped.visit(n, arg);
             return;
@@ -441,24 +401,6 @@ public class DrlVoidVisitorAdapter<A> extends MvelVoidVisitorAdapter<A> implemen
     }
 
     @Override()
-    public void visit(DrlNameExpr n, A arg) {
-        if (wrapped != null) {
-            wrapped.visit(n, arg);
-            return;
-        }
-        super.visit(n, arg);
-    }
-
-    @Override()
-    public void visit(DrlxExpression n, A arg) {
-        if (wrapped != null) {
-            wrapped.visit(n, arg);
-            return;
-        }
-        super.visit(n, arg);
-    }
-
-    @Override()
     public void visit(EmptyStmt n, A arg) {
         if (wrapped != null) {
             wrapped.visit(n, arg);
@@ -549,33 +491,6 @@ public class DrlVoidVisitorAdapter<A> extends MvelVoidVisitorAdapter<A> implemen
     }
 
     @Override()
-    public void visit(FullyQualifiedInlineCastExpr n, A arg) {
-        if (wrapped != null) {
-            wrapped.visit(n, arg);
-            return;
-        }
-        super.visit(n, arg);
-    }
-
-    @Override()
-    public void visit(HalfBinaryExpr n, A arg) {
-        if (wrapped != null) {
-            wrapped.visit(n, arg);
-            return;
-        }
-        super.visit(n, arg);
-    }
-
-    @Override()
-    public void visit(HalfPointFreeExpr n, A arg) {
-        if (wrapped != null) {
-            wrapped.visit(n, arg);
-            return;
-        }
-        super.visit(n, arg);
-    }
-
-    @Override()
     public void visit(IfStmt n, A arg) {
         if (wrapped != null) {
             wrapped.visit(n, arg);
@@ -595,15 +510,6 @@ public class DrlVoidVisitorAdapter<A> extends MvelVoidVisitorAdapter<A> implemen
 
     @Override()
     public void visit(InitializerDeclaration n, A arg) {
-        if (wrapped != null) {
-            wrapped.visit(n, arg);
-            return;
-        }
-        super.visit(n, arg);
-    }
-
-    @Override()
-    public void visit(InlineCastExpr n, A arg) {
         if (wrapped != null) {
             wrapped.visit(n, arg);
             return;
@@ -666,24 +572,6 @@ public class DrlVoidVisitorAdapter<A> extends MvelVoidVisitorAdapter<A> implemen
     }
 
     @Override()
-    public void visit(ListCreationLiteralExpressionElement n, A arg) {
-        if (wrapped != null) {
-            wrapped.visit(n, arg);
-            return;
-        }
-        super.visit(n, arg);
-    }
-
-    @Override()
-    public void visit(ListCreationLiteralExpression n, A arg) {
-        if (wrapped != null) {
-            wrapped.visit(n, arg);
-            return;
-        }
-        super.visit(n, arg);
-    }
-
-    @Override()
     public void visit(LocalClassDeclarationStmt n, A arg) {
         if (wrapped != null) {
             wrapped.visit(n, arg);
@@ -703,24 +591,6 @@ public class DrlVoidVisitorAdapter<A> extends MvelVoidVisitorAdapter<A> implemen
 
     @Override()
     public void visit(LongLiteralExpr n, A arg) {
-        if (wrapped != null) {
-            wrapped.visit(n, arg);
-            return;
-        }
-        super.visit(n, arg);
-    }
-
-    @Override()
-    public void visit(MapCreationLiteralExpressionKeyValuePair n, A arg) {
-        if (wrapped != null) {
-            wrapped.visit(n, arg);
-            return;
-        }
-        super.visit(n, arg);
-    }
-
-    @Override()
-    public void visit(MapCreationLiteralExpression n, A arg) {
         if (wrapped != null) {
             wrapped.visit(n, arg);
             return;
@@ -793,15 +663,6 @@ public class DrlVoidVisitorAdapter<A> extends MvelVoidVisitorAdapter<A> implemen
 
     @Override()
     public void visit(Modifier n, A arg) {
-        if (wrapped != null) {
-            wrapped.visit(n, arg);
-            return;
-        }
-        super.visit(n, arg);
-    }
-
-    @Override()
-    public void visit(ModifyStatement n, A arg) {
         if (wrapped != null) {
             wrapped.visit(n, arg);
             return;
@@ -900,42 +761,6 @@ public class DrlVoidVisitorAdapter<A> extends MvelVoidVisitorAdapter<A> implemen
     }
 
     @Override()
-    public void visit(NullSafeFieldAccessExpr n, A arg) {
-        if (wrapped != null) {
-            wrapped.visit(n, arg);
-            return;
-        }
-        super.visit(n, arg);
-    }
-
-    @Override()
-    public void visit(NullSafeMethodCallExpr n, A arg) {
-        if (wrapped != null) {
-            wrapped.visit(n, arg);
-            return;
-        }
-        super.visit(n, arg);
-    }
-
-    @Override()
-    public void visit(OOPathChunk n, A arg) {
-        if (wrapped != null) {
-            wrapped.visit(n, arg);
-            return;
-        }
-        super.visit(n, arg);
-    }
-
-    @Override()
-    public void visit(OOPathExpr n, A arg) {
-        if (wrapped != null) {
-            wrapped.visit(n, arg);
-            return;
-        }
-        super.visit(n, arg);
-    }
-
-    @Override()
     public void visit(ObjectCreationExpr n, A arg) {
         if (wrapped != null) {
             wrapped.visit(n, arg);
@@ -955,15 +780,6 @@ public class DrlVoidVisitorAdapter<A> extends MvelVoidVisitorAdapter<A> implemen
 
     @Override()
     public void visit(Parameter n, A arg) {
-        if (wrapped != null) {
-            wrapped.visit(n, arg);
-            return;
-        }
-        super.visit(n, arg);
-    }
-
-    @Override()
-    public void visit(PointFreeExpr n, A arg) {
         if (wrapped != null) {
             wrapped.visit(n, arg);
             return;
@@ -1081,33 +897,6 @@ public class DrlVoidVisitorAdapter<A> extends MvelVoidVisitorAdapter<A> implemen
 
     @Override()
     public void visit(SynchronizedStmt n, A arg) {
-        if (wrapped != null) {
-            wrapped.visit(n, arg);
-            return;
-        }
-        super.visit(n, arg);
-    }
-
-    @Override()
-    public void visit(TemporalLiteralChunkExpr n, A arg) {
-        if (wrapped != null) {
-            wrapped.visit(n, arg);
-            return;
-        }
-        super.visit(n, arg);
-    }
-
-    @Override()
-    public void visit(TemporalLiteralExpr n, A arg) {
-        if (wrapped != null) {
-            wrapped.visit(n, arg);
-            return;
-        }
-        super.visit(n, arg);
-    }
-
-    @Override()
-    public void visit(TemporalLiteralInfiniteChunkExpr n, A arg) {
         if (wrapped != null) {
             wrapped.visit(n, arg);
             return;
@@ -1270,15 +1059,6 @@ public class DrlVoidVisitorAdapter<A> extends MvelVoidVisitorAdapter<A> implemen
 
     @Override()
     public void visit(WildcardType n, A arg) {
-        if (wrapped != null) {
-            wrapped.visit(n, arg);
-            return;
-        }
-        super.visit(n, arg);
-    }
-
-    @Override()
-    public void visit(WithStatement n, A arg) {
         if (wrapped != null) {
             wrapped.visit(n, arg);
             return;
