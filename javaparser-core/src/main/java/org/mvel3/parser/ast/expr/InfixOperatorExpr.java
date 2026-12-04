@@ -1,6 +1,7 @@
 package org.mvel3.parser.ast.expr;
 
 import com.github.javaparser.TokenRange;
+import com.github.javaparser.ast.AllFieldsConstructor;
 import com.github.javaparser.ast.Node;
 import com.github.javaparser.ast.NodeList;
 import com.github.javaparser.ast.expr.Expression;
@@ -20,17 +21,19 @@ public class InfixOperatorExpr extends Expression {
 
     private boolean imperfect;
 
+    @AllFieldsConstructor
+    public InfixOperatorExpr(Expression left, Expression right, SimpleName operator, NodeList<Expression> arguments, boolean imperfect) {
+        this(null, left, right, operator, arguments, imperfect);
+    }
+
     public InfixOperatorExpr(TokenRange tokenRange, Expression left, Expression right, SimpleName operator, NodeList<Expression> arguments, boolean imperfect) {
         super(tokenRange);
-        this.left = left;
-        this.right = right;
-        this.operator = operator;
-        this.arguments = arguments;
-        this.imperfect = imperfect;
-        setAsParentNodeOf(left);
-        setAsParentNodeOf(right);
-        setAsParentNodeOf(operator);
-        setAsParentNodeOf(arguments);
+        setLeft(left);
+        setRight(right);
+        setOperator(operator);
+        setArguments(arguments);
+        setImperfect(imperfect);
+        customInitialization();
     }
 
     @Override
@@ -63,7 +66,7 @@ public class InfixOperatorExpr extends Expression {
         return imperfect;
     }
 
-    public InfixOperatorExpr setLeft(Expression left) {
+    public InfixOperatorExpr setLeft(final Expression left) {
         if (this.left != null)
             this.left.setParentNode(null);
         this.left = left;
@@ -71,7 +74,7 @@ public class InfixOperatorExpr extends Expression {
         return this;
     }
 
-    public InfixOperatorExpr setRight(Expression right) {
+    public InfixOperatorExpr setRight(final Expression right) {
         if (this.right != null)
             this.right.setParentNode(null);
         this.right = right;
@@ -79,7 +82,7 @@ public class InfixOperatorExpr extends Expression {
         return this;
     }
 
-    public InfixOperatorExpr setOperator(SimpleName operator) {
+    public InfixOperatorExpr setOperator(final SimpleName operator) {
         if (this.operator != null)
             this.operator.setParentNode(null);
         this.operator = operator;
@@ -87,7 +90,7 @@ public class InfixOperatorExpr extends Expression {
         return this;
     }
 
-    public InfixOperatorExpr setArguments(NodeList<Expression> arguments) {
+    public InfixOperatorExpr setArguments(final NodeList<Expression> arguments) {
         if (this.arguments != null)
             this.arguments.setParentNode(null);
         this.arguments = arguments;
@@ -95,7 +98,7 @@ public class InfixOperatorExpr extends Expression {
         return this;
     }
 
-    public InfixOperatorExpr setImperfect(boolean imperfect) {
+    public InfixOperatorExpr setImperfect(final boolean imperfect) {
         this.imperfect = imperfect;
         return this;
     }
