@@ -229,30 +229,37 @@ public class OOPathChunk extends Expression {
     }
 
     @Override
+    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public boolean isOOPathChunk() {
         return true;
     }
 
     @Override
+    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public OOPathChunk asOOPathChunk() {
         return this;
     }
 
     @Override
+    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public Optional<OOPathChunk> toOOPathChunk() {
         return Optional.of(this);
     }
 
+    @Override
+    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public void ifOOPathChunk(Consumer<OOPathChunk> action) {
         action.accept(this);
     }
 
     @Override
+    @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public OOPathChunk clone() {
         return (OOPathChunk) accept(new CloneVisitor(), null);
     }
 
     @Override
+    @Generated("com.github.javaparser.generator.core.node.GetMetaModelGenerator")
     public OOPathChunkMetaModel getMetaModel() {
         return JavaParserMetaModel.oOPathChunkMetaModel;
     }

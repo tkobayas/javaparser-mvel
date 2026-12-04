@@ -264,30 +264,37 @@ public class NullSafeFieldAccessExpr extends Expression implements NodeWithSimpl
     }
 
     @Override
+    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public boolean isNullSafeFieldAccessExpr() {
         return true;
     }
 
     @Override
+    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public NullSafeFieldAccessExpr asNullSafeFieldAccessExpr() {
         return this;
     }
 
     @Override
+    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public Optional<NullSafeFieldAccessExpr> toNullSafeFieldAccessExpr() {
         return Optional.of(this);
     }
 
+    @Override
+    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public void ifNullSafeFieldAccessExpr(Consumer<NullSafeFieldAccessExpr> action) {
         action.accept(this);
     }
 
     @Override
+    @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public NullSafeFieldAccessExpr clone() {
         return (NullSafeFieldAccessExpr) accept(new CloneVisitor(), null);
     }
 
     @Override
+    @Generated("com.github.javaparser.generator.core.node.GetMetaModelGenerator")
     public NullSafeFieldAccessExprMetaModel getMetaModel() {
         return JavaParserMetaModel.nullSafeFieldAccessExprMetaModel;
     }

@@ -97,7 +97,7 @@ public class MvelEqualsVisitor extends EqualsVisitor implements MvelGenericVisit
             return false;
         if (!nodeEquals(n.getOperator(), n2.getOperator()))
             return false;
-        if (!nodeEquals(n.getRight(), n2.getRight()))
+        if (!nodesEquals(n.getRight(), n2.getRight()))
             return false;
         if (!nodeEquals(n.getComment(), n2.getComment()))
             return false;
@@ -129,7 +129,7 @@ public class MvelEqualsVisitor extends EqualsVisitor implements MvelGenericVisit
     @Override()
     public Boolean visit(ListCreationLiteralExpression n, Visitable arg) {
         final ListCreationLiteralExpression n2 = (ListCreationLiteralExpression) arg;
-        if (!nodeEquals(n.getExpressions(), n2.getExpressions()))
+        if (!nodesEquals(n.getExpressions(), n2.getExpressions()))
             return false;
         if (!nodeEquals(n.getComment(), n2.getComment()))
             return false;
@@ -151,7 +151,7 @@ public class MvelEqualsVisitor extends EqualsVisitor implements MvelGenericVisit
     @Override()
     public Boolean visit(MapCreationLiteralExpression n, Visitable arg) {
         final MapCreationLiteralExpression n2 = (MapCreationLiteralExpression) arg;
-        if (!nodeEquals(n.getExpressions(), n2.getExpressions()))
+        if (!nodesEquals(n.getExpressions(), n2.getExpressions()))
             return false;
         if (!nodeEquals(n.getComment(), n2.getComment()))
             return false;
@@ -161,7 +161,7 @@ public class MvelEqualsVisitor extends EqualsVisitor implements MvelGenericVisit
     @Override()
     public Boolean visit(ModifyStatement n, Visitable arg) {
         final ModifyStatement n2 = (ModifyStatement) arg;
-        if (!nodeEquals(n.getExpressions(), n2.getExpressions()))
+        if (!nodesEquals(n.getExpressions(), n2.getExpressions()))
             return false;
         if (!nodeEquals(n.getTarget(), n2.getTarget()))
             return false;
@@ -177,7 +177,7 @@ public class MvelEqualsVisitor extends EqualsVisitor implements MvelGenericVisit
             return false;
         if (!nodeEquals(n.getScope(), n2.getScope()))
             return false;
-        if (!nodeEquals(n.getTypeArguments(), n2.getTypeArguments()))
+        if (!nodesEquals(n.getTypeArguments(), n2.getTypeArguments()))
             return false;
         if (!nodeEquals(n.getComment(), n2.getComment()))
             return false;
@@ -187,13 +187,13 @@ public class MvelEqualsVisitor extends EqualsVisitor implements MvelGenericVisit
     @Override()
     public Boolean visit(NullSafeMethodCallExpr n, Visitable arg) {
         final NullSafeMethodCallExpr n2 = (NullSafeMethodCallExpr) arg;
-        if (!nodeEquals(n.getArguments(), n2.getArguments()))
+        if (!nodesEquals(n.getArguments(), n2.getArguments()))
             return false;
         if (!nodeEquals(n.getName(), n2.getName()))
             return false;
         if (!nodeEquals(n.getScope(), n2.getScope()))
             return false;
-        if (!nodeEquals(n.getTypeArguments(), n2.getTypeArguments()))
+        if (!nodesEquals(n.getTypeArguments(), n2.getTypeArguments()))
             return false;
         if (!nodeEquals(n.getComment(), n2.getComment()))
             return false;
@@ -203,7 +203,7 @@ public class MvelEqualsVisitor extends EqualsVisitor implements MvelGenericVisit
     @Override()
     public Boolean visit(OOPathChunk n, Visitable arg) {
         final OOPathChunk n2 = (OOPathChunk) arg;
-        if (!nodeEquals(n.getCondition(), n2.getCondition()))
+        if (!nodesEquals(n.getCondition(), n2.getCondition()))
             return false;
         if (!nodeEquals(n.getField(), n2.getField()))
             return false;
@@ -221,7 +221,7 @@ public class MvelEqualsVisitor extends EqualsVisitor implements MvelGenericVisit
     @Override()
     public Boolean visit(OOPathExpr n, Visitable arg) {
         final OOPathExpr n2 = (OOPathExpr) arg;
-        if (!nodeEquals(n.getChunks(), n2.getChunks()))
+        if (!nodesEquals(n.getChunks(), n2.getChunks()))
             return false;
         if (!nodeEquals(n.getComment(), n2.getComment()))
             return false;
@@ -245,7 +245,7 @@ public class MvelEqualsVisitor extends EqualsVisitor implements MvelGenericVisit
             return false;
         if (!nodeEquals(n.getOperator(), n2.getOperator()))
             return false;
-        if (!nodeEquals(n.getRight(), n2.getRight()))
+        if (!nodesEquals(n.getRight(), n2.getRight()))
             return false;
         if (!nodeEquals(n.getComment(), n2.getComment()))
             return false;
@@ -267,7 +267,7 @@ public class MvelEqualsVisitor extends EqualsVisitor implements MvelGenericVisit
     @Override()
     public Boolean visit(TemporalLiteralExpr n, Visitable arg) {
         final TemporalLiteralExpr n2 = (TemporalLiteralExpr) arg;
-        if (!nodeEquals(n.getChunks(), n2.getChunks()))
+        if (!nodesEquals(n.getChunks(), n2.getChunks()))
             return false;
         if (!nodeEquals(n.getComment(), n2.getComment()))
             return false;
@@ -289,7 +289,7 @@ public class MvelEqualsVisitor extends EqualsVisitor implements MvelGenericVisit
     @Override()
     public Boolean visit(WithStatement n, Visitable arg) {
         final WithStatement n2 = (WithStatement) arg;
-        if (!nodeEquals(n.getExpressions(), n2.getExpressions()))
+        if (!nodesEquals(n.getExpressions(), n2.getExpressions()))
             return false;
         if (!nodeEquals(n.getTarget(), n2.getTarget()))
             return false;

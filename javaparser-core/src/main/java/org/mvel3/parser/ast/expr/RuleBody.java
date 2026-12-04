@@ -111,11 +111,13 @@ public class RuleBody extends Node {
     }
 
     @Override
+    @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public RuleBody clone() {
         return (RuleBody) accept(new CloneVisitor(), null);
     }
 
     @Override
+    @Generated("com.github.javaparser.generator.core.node.GetMetaModelGenerator")
     public RuleBodyMetaModel getMetaModel() {
         return JavaParserMetaModel.ruleBodyMetaModel;
     }

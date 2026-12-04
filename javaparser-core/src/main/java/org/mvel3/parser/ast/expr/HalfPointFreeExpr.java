@@ -280,30 +280,37 @@ public class HalfPointFreeExpr extends Expression {
     }
 
     @Override
+    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public boolean isHalfPointFreeExpr() {
         return true;
     }
 
     @Override
+    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public HalfPointFreeExpr asHalfPointFreeExpr() {
         return this;
     }
 
     @Override
+    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public Optional<HalfPointFreeExpr> toHalfPointFreeExpr() {
         return Optional.of(this);
     }
 
+    @Override
+    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public void ifHalfPointFreeExpr(Consumer<HalfPointFreeExpr> action) {
         action.accept(this);
     }
 
     @Override
+    @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public HalfPointFreeExpr clone() {
         return (HalfPointFreeExpr) accept(new CloneVisitor(), null);
     }
 
     @Override
+    @Generated("com.github.javaparser.generator.core.node.GetMetaModelGenerator")
     public HalfPointFreeExprMetaModel getMetaModel() {
         return JavaParserMetaModel.halfPointFreeExprMetaModel;
     }

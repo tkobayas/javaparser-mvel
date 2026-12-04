@@ -110,30 +110,37 @@ public class TemporalLiteralChunkExpr extends TemporalChunkExpr {
     }
 
     @Override
+    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public boolean isTemporalLiteralChunkExpr() {
         return true;
     }
 
     @Override
+    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public TemporalLiteralChunkExpr asTemporalLiteralChunkExpr() {
         return this;
     }
 
     @Override
+    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public Optional<TemporalLiteralChunkExpr> toTemporalLiteralChunkExpr() {
         return Optional.of(this);
     }
 
+    @Override
+    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public void ifTemporalLiteralChunkExpr(Consumer<TemporalLiteralChunkExpr> action) {
         action.accept(this);
     }
 
     @Override
+    @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public TemporalLiteralChunkExpr clone() {
         return (TemporalLiteralChunkExpr) accept(new CloneVisitor(), null);
     }
 
     @Override
+    @Generated("com.github.javaparser.generator.core.node.GetMetaModelGenerator")
     public TemporalLiteralChunkExprMetaModel getMetaModel() {
         return JavaParserMetaModel.temporalLiteralChunkExprMetaModel;
     }

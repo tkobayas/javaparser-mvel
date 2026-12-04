@@ -975,33 +975,41 @@ public abstract class Expression extends Node {
     public void ifPatternExpr(Consumer<PatternExpr> action) {
     }
 
+    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public boolean isBigDecimalLiteralExpr() {
         return false;
     }
 
+    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public BigDecimalLiteralExpr asBigDecimalLiteralExpr() {
         throw new IllegalStateException(f("%s is not BigDecimalLiteralExpr, it is %s", this, this.getClass().getSimpleName()));
     }
 
+    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public Optional<BigDecimalLiteralExpr> toBigDecimalLiteralExpr() {
         return Optional.empty();
     }
 
+    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public void ifBigDecimalLiteralExpr(Consumer<BigDecimalLiteralExpr> action) {
     }
 
+    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public boolean isBigIntegerLiteralExpr() {
         return false;
     }
 
+    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public BigIntegerLiteralExpr asBigIntegerLiteralExpr() {
         throw new IllegalStateException(f("%s is not BigIntegerLiteralExpr, it is %s", this, this.getClass().getSimpleName()));
     }
 
+    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public Optional<BigIntegerLiteralExpr> toBigIntegerLiteralExpr() {
         return Optional.empty();
     }
 
+    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public void ifBigIntegerLiteralExpr(Consumer<BigIntegerLiteralExpr> action) {
     }
 
@@ -1020,273 +1028,345 @@ public abstract class Expression extends Node {
     public void ifDrlNameExpr(Consumer<DrlNameExpr> action) {
     }
 
+    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public boolean isDrlxExpression() {
         return false;
     }
 
+    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public DrlxExpression asDrlxExpression() {
         throw new IllegalStateException(f("%s is not DrlxExpression, it is %s", this, this.getClass().getSimpleName()));
     }
 
+    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public Optional<DrlxExpression> toDrlxExpression() {
         return Optional.empty();
     }
 
+    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public void ifDrlxExpression(Consumer<DrlxExpression> action) {
     }
 
+    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public boolean isFullyQualifiedInlineCastExpr() {
         return false;
     }
 
+    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public FullyQualifiedInlineCastExpr asFullyQualifiedInlineCastExpr() {
         throw new IllegalStateException(f("%s is not FullyQualifiedInlineCastExpr, it is %s", this, this.getClass().getSimpleName()));
     }
 
+    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public Optional<FullyQualifiedInlineCastExpr> toFullyQualifiedInlineCastExpr() {
         return Optional.empty();
     }
 
+    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public void ifFullyQualifiedInlineCastExpr(Consumer<FullyQualifiedInlineCastExpr> action) {
     }
 
+    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public boolean isHalfBinaryExpr() {
         return false;
     }
 
+    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public HalfBinaryExpr asHalfBinaryExpr() {
         throw new IllegalStateException(f("%s is not HalfBinaryExpr, it is %s", this, this.getClass().getSimpleName()));
     }
 
+    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public Optional<HalfBinaryExpr> toHalfBinaryExpr() {
         return Optional.empty();
     }
 
+    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public void ifHalfBinaryExpr(Consumer<HalfBinaryExpr> action) {
     }
 
+    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public boolean isHalfPointFreeExpr() {
         return false;
     }
 
+    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public HalfPointFreeExpr asHalfPointFreeExpr() {
         throw new IllegalStateException(f("%s is not HalfPointFreeExpr, it is %s", this, this.getClass().getSimpleName()));
     }
 
+    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public Optional<HalfPointFreeExpr> toHalfPointFreeExpr() {
         return Optional.empty();
     }
 
+    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public void ifHalfPointFreeExpr(Consumer<HalfPointFreeExpr> action) {
     }
 
+    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public boolean isInlineCastExpr() {
         return false;
     }
 
+    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public InlineCastExpr asInlineCastExpr() {
         throw new IllegalStateException(f("%s is not InlineCastExpr, it is %s", this, this.getClass().getSimpleName()));
     }
 
+    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public Optional<InlineCastExpr> toInlineCastExpr() {
         return Optional.empty();
     }
 
+    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public void ifInlineCastExpr(Consumer<InlineCastExpr> action) {
     }
 
+    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public boolean isListCreationLiteralExpressionElement() {
         return false;
     }
 
+    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public ListCreationLiteralExpressionElement asListCreationLiteralExpressionElement() {
         throw new IllegalStateException(f("%s is not ListCreationLiteralExpressionElement, it is %s", this, this.getClass().getSimpleName()));
     }
 
+    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public Optional<ListCreationLiteralExpressionElement> toListCreationLiteralExpressionElement() {
         return Optional.empty();
     }
 
+    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public void ifListCreationLiteralExpressionElement(Consumer<ListCreationLiteralExpressionElement> action) {
     }
 
+    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public boolean isListCreationLiteralExpression() {
         return false;
     }
 
+    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public ListCreationLiteralExpression asListCreationLiteralExpression() {
         throw new IllegalStateException(f("%s is not ListCreationLiteralExpression, it is %s", this, this.getClass().getSimpleName()));
     }
 
+    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public Optional<ListCreationLiteralExpression> toListCreationLiteralExpression() {
         return Optional.empty();
     }
 
+    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public void ifListCreationLiteralExpression(Consumer<ListCreationLiteralExpression> action) {
     }
 
+    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public boolean isMapCreationLiteralExpressionKeyValuePair() {
         return false;
     }
 
+    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public MapCreationLiteralExpressionKeyValuePair asMapCreationLiteralExpressionKeyValuePair() {
         throw new IllegalStateException(f("%s is not MapCreationLiteralExpressionKeyValuePair, it is %s", this, this.getClass().getSimpleName()));
     }
 
+    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public Optional<MapCreationLiteralExpressionKeyValuePair> toMapCreationLiteralExpressionKeyValuePair() {
         return Optional.empty();
     }
 
+    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public void ifMapCreationLiteralExpressionKeyValuePair(Consumer<MapCreationLiteralExpressionKeyValuePair> action) {
     }
 
+    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public boolean isMapCreationLiteralExpression() {
         return false;
     }
 
+    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public MapCreationLiteralExpression asMapCreationLiteralExpression() {
         throw new IllegalStateException(f("%s is not MapCreationLiteralExpression, it is %s", this, this.getClass().getSimpleName()));
     }
 
+    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public Optional<MapCreationLiteralExpression> toMapCreationLiteralExpression() {
         return Optional.empty();
     }
 
+    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public void ifMapCreationLiteralExpression(Consumer<MapCreationLiteralExpression> action) {
     }
 
+    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public boolean isNullSafeFieldAccessExpr() {
         return false;
     }
 
+    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public NullSafeFieldAccessExpr asNullSafeFieldAccessExpr() {
         throw new IllegalStateException(f("%s is not NullSafeFieldAccessExpr, it is %s", this, this.getClass().getSimpleName()));
     }
 
+    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public Optional<NullSafeFieldAccessExpr> toNullSafeFieldAccessExpr() {
         return Optional.empty();
     }
 
+    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public void ifNullSafeFieldAccessExpr(Consumer<NullSafeFieldAccessExpr> action) {
     }
 
+    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public boolean isNullSafeMethodCallExpr() {
         return false;
     }
 
+    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public NullSafeMethodCallExpr asNullSafeMethodCallExpr() {
         throw new IllegalStateException(f("%s is not NullSafeMethodCallExpr, it is %s", this, this.getClass().getSimpleName()));
     }
 
+    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public Optional<NullSafeMethodCallExpr> toNullSafeMethodCallExpr() {
         return Optional.empty();
     }
 
+    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public void ifNullSafeMethodCallExpr(Consumer<NullSafeMethodCallExpr> action) {
     }
 
+    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public boolean isOOPathChunk() {
         return false;
     }
 
+    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public OOPathChunk asOOPathChunk() {
         throw new IllegalStateException(f("%s is not OOPathChunk, it is %s", this, this.getClass().getSimpleName()));
     }
 
+    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public Optional<OOPathChunk> toOOPathChunk() {
         return Optional.empty();
     }
 
+    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public void ifOOPathChunk(Consumer<OOPathChunk> action) {
     }
 
+    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public boolean isOOPathExpr() {
         return false;
     }
 
+    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public OOPathExpr asOOPathExpr() {
         throw new IllegalStateException(f("%s is not OOPathExpr, it is %s", this, this.getClass().getSimpleName()));
     }
 
+    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public Optional<OOPathExpr> toOOPathExpr() {
         return Optional.empty();
     }
 
+    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public void ifOOPathExpr(Consumer<OOPathExpr> action) {
     }
 
+    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public boolean isPointFreeExpr() {
         return false;
     }
 
+    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public PointFreeExpr asPointFreeExpr() {
         throw new IllegalStateException(f("%s is not PointFreeExpr, it is %s", this, this.getClass().getSimpleName()));
     }
 
+    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public Optional<PointFreeExpr> toPointFreeExpr() {
         return Optional.empty();
     }
 
+    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public void ifPointFreeExpr(Consumer<PointFreeExpr> action) {
     }
 
+    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public boolean isTemporalChunkExpr() {
         return false;
     }
 
+    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public TemporalChunkExpr asTemporalChunkExpr() {
         throw new IllegalStateException(f("%s is not TemporalChunkExpr, it is %s", this, this.getClass().getSimpleName()));
     }
 
+    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public Optional<TemporalChunkExpr> toTemporalChunkExpr() {
         return Optional.empty();
     }
 
+    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public void ifTemporalChunkExpr(Consumer<TemporalChunkExpr> action) {
     }
 
+    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public boolean isTemporalLiteralChunkExpr() {
         return false;
     }
 
+    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public TemporalLiteralChunkExpr asTemporalLiteralChunkExpr() {
         throw new IllegalStateException(f("%s is not TemporalLiteralChunkExpr, it is %s", this, this.getClass().getSimpleName()));
     }
 
+    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public Optional<TemporalLiteralChunkExpr> toTemporalLiteralChunkExpr() {
         return Optional.empty();
     }
 
+    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public void ifTemporalLiteralChunkExpr(Consumer<TemporalLiteralChunkExpr> action) {
     }
 
+    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public boolean isTemporalLiteralExpr() {
         return false;
     }
 
+    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public TemporalLiteralExpr asTemporalLiteralExpr() {
         throw new IllegalStateException(f("%s is not TemporalLiteralExpr, it is %s", this, this.getClass().getSimpleName()));
     }
 
+    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public Optional<TemporalLiteralExpr> toTemporalLiteralExpr() {
         return Optional.empty();
     }
 
+    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public void ifTemporalLiteralExpr(Consumer<TemporalLiteralExpr> action) {
     }
 
+    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public boolean isTemporalLiteralInfiniteChunkExpr() {
         return false;
     }
 
+    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public TemporalLiteralInfiniteChunkExpr asTemporalLiteralInfiniteChunkExpr() {
         throw new IllegalStateException(f("%s is not TemporalLiteralInfiniteChunkExpr, it is %s", this, this.getClass().getSimpleName()));
     }
 
+    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public Optional<TemporalLiteralInfiniteChunkExpr> toTemporalLiteralInfiniteChunkExpr() {
         return Optional.empty();
     }
 
+    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public void ifTemporalLiteralInfiniteChunkExpr(Consumer<TemporalLiteralInfiniteChunkExpr> action) {
     }
 }

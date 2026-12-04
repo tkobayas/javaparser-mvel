@@ -126,30 +126,37 @@ public class RuleDeclaration extends TypeDeclaration<RuleDeclaration> {
     }
 
     @Override
+    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public boolean isRuleDeclaration() {
         return true;
     }
 
     @Override
+    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public RuleDeclaration asRuleDeclaration() {
         return this;
     }
 
     @Override
+    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public Optional<RuleDeclaration> toRuleDeclaration() {
         return Optional.of(this);
     }
 
+    @Override
+    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public void ifRuleDeclaration(Consumer<RuleDeclaration> action) {
         action.accept(this);
     }
 
     @Override
+    @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public RuleDeclaration clone() {
         return (RuleDeclaration) accept(new CloneVisitor(), null);
     }
 
     @Override
+    @Generated("com.github.javaparser.generator.core.node.GetMetaModelGenerator")
     public RuleDeclarationMetaModel getMetaModel() {
         return JavaParserMetaModel.ruleDeclarationMetaModel;
     }

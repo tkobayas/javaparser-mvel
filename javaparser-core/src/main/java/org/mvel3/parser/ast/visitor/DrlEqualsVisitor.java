@@ -13,7 +13,7 @@ public class DrlEqualsVisitor extends MvelEqualsVisitor implements DrlGenericVis
     @Override()
     public Boolean visit(RuleBody n, Visitable arg) {
         final RuleBody n2 = (RuleBody) arg;
-        if (!nodeEquals(n.getItems(), n2.getItems()))
+        if (!nodesEquals(n.getItems(), n2.getItems()))
             return false;
         if (!nodeEquals(n.getComment(), n2.getComment()))
             return false;
@@ -35,13 +35,13 @@ public class DrlEqualsVisitor extends MvelEqualsVisitor implements DrlGenericVis
         final RuleDeclaration n2 = (RuleDeclaration) arg;
         if (!nodeEquals(n.getRuleBody(), n2.getRuleBody()))
             return false;
-        if (!nodeEquals(n.getMembers(), n2.getMembers()))
+        if (!nodesEquals(n.getMembers(), n2.getMembers()))
             return false;
-        if (!nodeEquals(n.getModifiers(), n2.getModifiers()))
+        if (!nodesEquals(n.getModifiers(), n2.getModifiers()))
             return false;
         if (!nodeEquals(n.getName(), n2.getName()))
             return false;
-        if (!nodeEquals(n.getAnnotations(), n2.getAnnotations()))
+        if (!nodesEquals(n.getAnnotations(), n2.getAnnotations()))
             return false;
         if (!nodeEquals(n.getComment(), n2.getComment()))
             return false;
@@ -51,7 +51,7 @@ public class DrlEqualsVisitor extends MvelEqualsVisitor implements DrlGenericVis
     @Override()
     public Boolean visit(RuleJoinedPatterns n, Visitable arg) {
         final RuleJoinedPatterns n2 = (RuleJoinedPatterns) arg;
-        if (!nodeEquals(n.getItems(), n2.getItems()))
+        if (!nodesEquals(n.getItems(), n2.getItems()))
             return false;
         if (!objEquals(n.getType(), n2.getType()))
             return false;

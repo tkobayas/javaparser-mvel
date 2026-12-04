@@ -42,11 +42,13 @@ public abstract class RuleItem extends Node {
     }
 
     @Override
+    @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public RuleItem clone() {
         return (RuleItem) accept(new CloneVisitor(), null);
     }
 
     @Override
+    @Generated("com.github.javaparser.generator.core.node.GetMetaModelGenerator")
     public RuleItemMetaModel getMetaModel() {
         return JavaParserMetaModel.ruleItemMetaModel;
     }

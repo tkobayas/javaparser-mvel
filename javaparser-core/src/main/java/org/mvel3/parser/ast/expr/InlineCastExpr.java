@@ -136,30 +136,37 @@ public class InlineCastExpr extends Expression implements NodeWithType<InlineCas
     }
 
     @Override
+    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public boolean isInlineCastExpr() {
         return true;
     }
 
     @Override
+    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public InlineCastExpr asInlineCastExpr() {
         return this;
     }
 
     @Override
+    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public Optional<InlineCastExpr> toInlineCastExpr() {
         return Optional.of(this);
     }
 
+    @Override
+    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public void ifInlineCastExpr(Consumer<InlineCastExpr> action) {
         action.accept(this);
     }
 
     @Override
+    @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public InlineCastExpr clone() {
         return (InlineCastExpr) accept(new CloneVisitor(), null);
     }
 
     @Override
+    @Generated("com.github.javaparser.generator.core.node.GetMetaModelGenerator")
     public InlineCastExprMetaModel getMetaModel() {
         return JavaParserMetaModel.inlineCastExprMetaModel;
     }

@@ -96,30 +96,37 @@ public class ListCreationLiteralExpressionElement extends Expression {
     }
 
     @Override
+    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public boolean isListCreationLiteralExpressionElement() {
         return true;
     }
 
     @Override
+    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public ListCreationLiteralExpressionElement asListCreationLiteralExpressionElement() {
         return this;
     }
 
     @Override
+    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public Optional<ListCreationLiteralExpressionElement> toListCreationLiteralExpressionElement() {
         return Optional.of(this);
     }
 
+    @Override
+    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public void ifListCreationLiteralExpressionElement(Consumer<ListCreationLiteralExpressionElement> action) {
         action.accept(this);
     }
 
     @Override
+    @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public ListCreationLiteralExpressionElement clone() {
         return (ListCreationLiteralExpressionElement) accept(new CloneVisitor(), null);
     }
 
     @Override
+    @Generated("com.github.javaparser.generator.core.node.GetMetaModelGenerator")
     public ListCreationLiteralExpressionElementMetaModel getMetaModel() {
         return JavaParserMetaModel.listCreationLiteralExpressionElementMetaModel;
     }

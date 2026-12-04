@@ -378,18 +378,22 @@ public abstract class BodyDeclaration<T extends BodyDeclaration<?>> extends Node
         return Optional.empty();
     }
 
+    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public boolean isRuleDeclaration() {
         return false;
     }
 
+    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public RuleDeclaration asRuleDeclaration() {
         throw new IllegalStateException(f("%s is not RuleDeclaration, it is %s", this, this.getClass().getSimpleName()));
     }
 
+    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public Optional<RuleDeclaration> toRuleDeclaration() {
         return Optional.empty();
     }
 
+    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public void ifRuleDeclaration(Consumer<RuleDeclaration> action) {
     }
 }

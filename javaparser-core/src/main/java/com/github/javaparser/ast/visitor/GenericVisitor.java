@@ -278,34 +278,119 @@ public interface GenericVisitor<R, A> {
 
     R visit(MarkdownComment n, A arg);
 
-    default R visit(InlineCastExpr n, A arg) { throw new UnsupportedOperationException("InlineCastExpr requires MvelGenericVisitor"); }
+    default R visit(InlineCastExpr n, A arg) {
+        throw new UnsupportedOperationException();
+    }
 
-    default R visit(BigDecimalLiteralExpr n, A arg) { throw new UnsupportedOperationException(); }
-    default R visit(BigIntegerLiteralExpr n, A arg) { throw new UnsupportedOperationException(); }
-    default R visit(DrlNameExpr n, A arg) { throw new UnsupportedOperationException(); }
-    default R visit(DrlxExpression n, A arg) { throw new UnsupportedOperationException(); }
-    default R visit(FullyQualifiedInlineCastExpr n, A arg) { throw new UnsupportedOperationException(); }
-    default R visit(HalfBinaryExpr n, A arg) { throw new UnsupportedOperationException(); }
-    default R visit(HalfPointFreeExpr n, A arg) { throw new UnsupportedOperationException(); }
-    default R visit(PointFreeExpr n, A arg) { throw new UnsupportedOperationException(); }
-    default R visit(ListCreationLiteralExpressionElement n, A arg) { throw new UnsupportedOperationException(); }
-    default R visit(ListCreationLiteralExpression n, A arg) { throw new UnsupportedOperationException(); }
-    default R visit(MapCreationLiteralExpressionKeyValuePair n, A arg) { throw new UnsupportedOperationException(); }
-    default R visit(MapCreationLiteralExpression n, A arg) { throw new UnsupportedOperationException(); }
-    default R visit(NullSafeFieldAccessExpr n, A arg) { throw new UnsupportedOperationException(); }
-    default R visit(NullSafeMethodCallExpr n, A arg) { throw new UnsupportedOperationException(); }
-    default R visit(TemporalLiteralChunkExpr n, A arg) { throw new UnsupportedOperationException(); }
-    default R visit(TemporalLiteralExpr n, A arg) { throw new UnsupportedOperationException(); }
-    default R visit(TemporalLiteralInfiniteChunkExpr n, A arg) { throw new UnsupportedOperationException(); }
-    default R visit(ModifyStatement n, A arg) { throw new UnsupportedOperationException(); }
-    default R visit(WithStatement n, A arg) { throw new UnsupportedOperationException(); }
-    default R visit(CompactWithExpression n, A arg) { throw new UnsupportedOperationException(); }
-    default R visit(OOPathChunk n, A arg) { throw new UnsupportedOperationException(); }
-    default R visit(OOPathExpr n, A arg) { throw new UnsupportedOperationException(); }
-    default R visit(RuleBody n, A arg) { throw new UnsupportedOperationException(); }
-    default R visit(RuleConsequence n, A arg) { throw new UnsupportedOperationException(); }
-    default R visit(RuleDeclaration n, A arg) { throw new UnsupportedOperationException(); }
-    default R visit(RuleJoinedPatterns n, A arg) { throw new UnsupportedOperationException(); }
-    default R visit(RulePattern n, A arg) { throw new UnsupportedOperationException(); }
-    default R visit(InfixOperatorExpr n, A arg) { throw new UnsupportedOperationException(); }
+    default R visit(BigDecimalLiteralExpr n, A arg) {
+        throw new UnsupportedOperationException();
+    }
+
+    default R visit(BigIntegerLiteralExpr n, A arg) {
+        throw new UnsupportedOperationException();
+    }
+
+    default R visit(DrlNameExpr n, A arg) {
+        throw new UnsupportedOperationException();
+    }
+
+    default R visit(DrlxExpression n, A arg) {
+        throw new UnsupportedOperationException();
+    }
+
+    default R visit(FullyQualifiedInlineCastExpr n, A arg) {
+        throw new UnsupportedOperationException();
+    }
+
+    default R visit(HalfBinaryExpr n, A arg) {
+        throw new UnsupportedOperationException();
+    }
+
+    default R visit(HalfPointFreeExpr n, A arg) {
+        throw new UnsupportedOperationException();
+    }
+
+    default R visit(PointFreeExpr n, A arg) {
+        throw new UnsupportedOperationException();
+    }
+
+    default R visit(ListCreationLiteralExpressionElement n, A arg) {
+        throw new UnsupportedOperationException();
+    }
+
+    default R visit(ListCreationLiteralExpression n, A arg) {
+        throw new UnsupportedOperationException();
+    }
+
+    default R visit(MapCreationLiteralExpressionKeyValuePair n, A arg) {
+        throw new UnsupportedOperationException();
+    }
+
+    default R visit(MapCreationLiteralExpression n, A arg) {
+        throw new UnsupportedOperationException();
+    }
+
+    default R visit(NullSafeFieldAccessExpr n, A arg) {
+        throw new UnsupportedOperationException();
+    }
+
+    default R visit(NullSafeMethodCallExpr n, A arg) {
+        throw new UnsupportedOperationException();
+    }
+
+    default R visit(TemporalLiteralChunkExpr n, A arg) {
+        throw new UnsupportedOperationException();
+    }
+
+    default R visit(TemporalLiteralExpr n, A arg) {
+        throw new UnsupportedOperationException();
+    }
+
+    default R visit(TemporalLiteralInfiniteChunkExpr n, A arg) {
+        throw new UnsupportedOperationException();
+    }
+
+    default R visit(ModifyStatement n, A arg) {
+        throw new UnsupportedOperationException();
+    }
+
+    default R visit(WithStatement n, A arg) {
+        throw new UnsupportedOperationException();
+    }
+
+    default R visit(CompactWithExpression n, A arg) {
+        throw new UnsupportedOperationException();
+    }
+
+    default R visit(OOPathChunk n, A arg) {
+        throw new UnsupportedOperationException();
+    }
+
+    default R visit(OOPathExpr n, A arg) {
+        throw new UnsupportedOperationException();
+    }
+
+    default R visit(RuleBody n, A arg) {
+        throw new UnsupportedOperationException();
+    }
+
+    default R visit(RuleConsequence n, A arg) {
+        throw new UnsupportedOperationException();
+    }
+
+    default R visit(RuleDeclaration n, A arg) {
+        throw new UnsupportedOperationException();
+    }
+
+    default R visit(RuleJoinedPatterns n, A arg) {
+        throw new UnsupportedOperationException();
+    }
+
+    default R visit(RulePattern n, A arg) {
+        throw new UnsupportedOperationException();
+    }
+
+    default R visit(InfixOperatorExpr n, A arg) {
+        throw new UnsupportedOperationException();
+    }
 }

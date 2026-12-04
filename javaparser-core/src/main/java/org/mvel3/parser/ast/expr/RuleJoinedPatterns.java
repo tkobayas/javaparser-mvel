@@ -133,11 +133,13 @@ public class RuleJoinedPatterns extends RuleItem {
     }
 
     @Override
+    @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public RuleJoinedPatterns clone() {
         return (RuleJoinedPatterns) accept(new CloneVisitor(), null);
     }
 
     @Override
+    @Generated("com.github.javaparser.generator.core.node.GetMetaModelGenerator")
     public RuleJoinedPatternsMetaModel getMetaModel() {
         return JavaParserMetaModel.ruleJoinedPatternsMetaModel;
     }

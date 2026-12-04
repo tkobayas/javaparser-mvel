@@ -116,7 +116,37 @@ public abstract class AbstractContextStatement<T extends AbstractContextStatemen
     }
 
     @Override
+    @Generated("com.github.javaparser.generator.core.node.GetMetaModelGenerator")
     public AbstractContextStatementMetaModel getMetaModel() {
         return JavaParserMetaModel.abstractContextStatementMetaModel;
+    }
+
+    @Override
+    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
+    public boolean isAbstractContextStatement() {
+        return true;
+    }
+
+    @Override
+    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
+    public AbstractContextStatement asAbstractContextStatement() {
+        return this;
+    }
+
+    @Override
+    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
+    public Optional<AbstractContextStatement> toAbstractContextStatement() {
+        return Optional.of(this);
+    }
+
+    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
+    public void ifAbstractContextStatement(Consumer<AbstractContextStatement> action) {
+        action.accept(this);
+    }
+
+    @Override
+    @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
+    public AbstractContextStatement<?, ?> clone() {
+        return (AbstractContextStatement<?, ?>) accept(new CloneVisitor(), null);
     }
 }

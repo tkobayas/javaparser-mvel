@@ -5,10 +5,18 @@ import com.github.javaparser.ast.visitor.Visitable;
 import com.github.javaparser.ast.Node;
 import com.github.javaparser.ast.NodeList;
 import org.mvel3.parser.ast.expr.RuleBody;
+import org.mvel3.parser.ast.expr.RuleItem;
+import com.github.javaparser.ast.comments.Comment;
 import org.mvel3.parser.ast.expr.RuleConsequence;
+import com.github.javaparser.ast.stmt.Statement;
 import org.mvel3.parser.ast.expr.RuleDeclaration;
+import com.github.javaparser.ast.body.BodyDeclaration;
+import com.github.javaparser.ast.Modifier;
+import com.github.javaparser.ast.expr.SimpleName;
+import com.github.javaparser.ast.expr.AnnotationExpr;
 import org.mvel3.parser.ast.expr.RuleJoinedPatterns;
 import org.mvel3.parser.ast.expr.RulePattern;
+import org.mvel3.parser.ast.expr.OOPathExpr;
 
 public class DrlModifierVisitor<A> extends MvelModifierVisitor<A> implements DrlGenericVisitor<Visitable, A> {
 

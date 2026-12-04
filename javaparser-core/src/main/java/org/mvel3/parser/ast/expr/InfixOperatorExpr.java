@@ -11,14 +11,16 @@ import com.github.javaparser.ast.visitor.VoidVisitor;
 public class InfixOperatorExpr extends Expression {
 
     private Expression left;
+
     private Expression right;
+
     private SimpleName operator;
+
     private NodeList<Expression> arguments;
+
     private boolean imperfect;
 
-    public InfixOperatorExpr(TokenRange tokenRange, Expression left, Expression right,
-                             SimpleName operator, NodeList<Expression> arguments,
-                             boolean imperfect) {
+    public InfixOperatorExpr(TokenRange tokenRange, Expression left, Expression right, SimpleName operator, NodeList<Expression> arguments, boolean imperfect) {
         super(tokenRange);
         this.left = left;
         this.right = right;
@@ -41,35 +43,53 @@ public class InfixOperatorExpr extends Expression {
         v.visit(this, arg);
     }
 
-    public Expression getLeft() { return left; }
-    public Expression getRight() { return right; }
-    public SimpleName getOperator() { return operator; }
-    public NodeList<Expression> getArguments() { return arguments; }
-    public boolean isImperfect() { return imperfect; }
+    public Expression getLeft() {
+        return left;
+    }
+
+    public Expression getRight() {
+        return right;
+    }
+
+    public SimpleName getOperator() {
+        return operator;
+    }
+
+    public NodeList<Expression> getArguments() {
+        return arguments;
+    }
+
+    public boolean isImperfect() {
+        return imperfect;
+    }
 
     public InfixOperatorExpr setLeft(Expression left) {
-        if (this.left != null) this.left.setParentNode(null);
+        if (this.left != null)
+            this.left.setParentNode(null);
         this.left = left;
         setAsParentNodeOf(left);
         return this;
     }
 
     public InfixOperatorExpr setRight(Expression right) {
-        if (this.right != null) this.right.setParentNode(null);
+        if (this.right != null)
+            this.right.setParentNode(null);
         this.right = right;
         setAsParentNodeOf(right);
         return this;
     }
 
     public InfixOperatorExpr setOperator(SimpleName operator) {
-        if (this.operator != null) this.operator.setParentNode(null);
+        if (this.operator != null)
+            this.operator.setParentNode(null);
         this.operator = operator;
         setAsParentNodeOf(operator);
         return this;
     }
 
     public InfixOperatorExpr setArguments(NodeList<Expression> arguments) {
-        if (this.arguments != null) this.arguments.setParentNode(null);
+        if (this.arguments != null)
+            this.arguments.setParentNode(null);
         this.arguments = arguments;
         setAsParentNodeOf(arguments);
         return this;
@@ -82,7 +102,8 @@ public class InfixOperatorExpr extends Expression {
 
     @Override
     public boolean remove(Node node) {
-        if (node == null) return false;
+        if (node == null)
+            return false;
         for (int i = 0; i < arguments.size(); i++) {
             if (arguments.get(i) == node) {
                 arguments.remove(i);
@@ -94,10 +115,20 @@ public class InfixOperatorExpr extends Expression {
 
     @Override
     public boolean replace(Node node, Node replacementNode) {
-        if (node == null) return false;
-        if (node == left) { setLeft((Expression) replacementNode); return true; }
-        if (node == right) { setRight((Expression) replacementNode); return true; }
-        if (node == operator) { setOperator((SimpleName) replacementNode); return true; }
+        if (node == null)
+            return false;
+        if (node == left) {
+            setLeft((Expression) replacementNode);
+            return true;
+        }
+        if (node == right) {
+            setRight((Expression) replacementNode);
+            return true;
+        }
+        if (node == operator) {
+            setOperator((SimpleName) replacementNode);
+            return true;
+        }
         for (int i = 0; i < arguments.size(); i++) {
             if (arguments.get(i) == node) {
                 arguments.set(i, (Expression) replacementNode);

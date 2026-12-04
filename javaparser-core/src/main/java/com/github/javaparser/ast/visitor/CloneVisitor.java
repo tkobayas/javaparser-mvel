@@ -1359,7 +1359,6 @@ public class CloneVisitor implements GenericVisitor<Visitable, Object> {
         return r;
     }
 
-
     @Override
     public Visitable visit(final BigDecimalLiteralExpr n, final Object arg) {
         Comment comment = cloneNode(n.getComment(), arg);
@@ -1670,6 +1669,18 @@ public class CloneVisitor implements GenericVisitor<Visitable, Object> {
         SimpleName type = cloneNode(n.getType(), arg);
         Comment comment = cloneNode(n.getComment(), arg);
         RulePattern r = new RulePattern(n.getTokenRange().orElse(null), type, bind, expr);
+        r.setComment(comment);
+        n.getOrphanComments().stream().map(Comment::clone).forEach(r::addOrphanComment);
+        copyData(n, r);
+        return r;
+    }
+
+    @Override
+    public Visitable visit(final InlineCastExpr n, final Object arg) {
+        Expression expression = cloneNode(n.getExpression(), arg);
+        Type type = cloneNode(n.getType(), arg);
+        Comment comment = cloneNode(n.getComment(), arg);
+        InlineCastExpr r = new InlineCastExpr(n.getTokenRange().orElse(null), type, expression);
         r.setComment(comment);
         n.getOrphanComments().stream().map(Comment::clone).forEach(r::addOrphanComment);
         copyData(n, r);

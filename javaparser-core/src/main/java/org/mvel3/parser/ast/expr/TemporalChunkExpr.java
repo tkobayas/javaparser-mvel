@@ -44,30 +44,37 @@ public abstract class TemporalChunkExpr extends LiteralExpr {
     }
 
     @Override
+    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public boolean isTemporalChunkExpr() {
         return true;
     }
 
     @Override
+    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public TemporalChunkExpr asTemporalChunkExpr() {
         return this;
     }
 
     @Override
+    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public Optional<TemporalChunkExpr> toTemporalChunkExpr() {
         return Optional.of(this);
     }
 
+    @Override
+    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
     public void ifTemporalChunkExpr(Consumer<TemporalChunkExpr> action) {
         action.accept(this);
     }
 
     @Override
+    @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public TemporalChunkExpr clone() {
         return (TemporalChunkExpr) accept(new CloneVisitor(), null);
     }
 
     @Override
+    @Generated("com.github.javaparser.generator.core.node.GetMetaModelGenerator")
     public TemporalChunkExprMetaModel getMetaModel() {
         return JavaParserMetaModel.temporalChunkExprMetaModel;
     }

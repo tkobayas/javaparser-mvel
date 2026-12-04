@@ -146,11 +146,13 @@ public class RulePattern extends RuleItem {
     }
 
     @Override
+    @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
     public RulePattern clone() {
         return (RulePattern) accept(new CloneVisitor(), null);
     }
 
     @Override
+    @Generated("com.github.javaparser.generator.core.node.GetMetaModelGenerator")
     public RulePatternMetaModel getMetaModel() {
         return JavaParserMetaModel.rulePatternMetaModel;
     }
