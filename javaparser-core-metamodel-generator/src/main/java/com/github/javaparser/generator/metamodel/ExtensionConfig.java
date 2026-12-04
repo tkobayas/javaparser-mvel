@@ -6,6 +6,5 @@ import java.util.List;
 public record ExtensionConfig(
     String prefix,
     List<Class<? extends Node>> nodeClasses,
-    String parentMetaModelClass,
     String outputPackage
 ) {}

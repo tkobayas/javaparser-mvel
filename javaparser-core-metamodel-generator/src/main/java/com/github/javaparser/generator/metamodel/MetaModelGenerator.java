@@ -21,8 +21,6 @@
 
 package com.github.javaparser.generator.metamodel;
 
-import static com.github.javaparser.utils.Utils.decapitalize;
-
 import com.github.javaparser.ParserConfiguration;
 import com.github.javaparser.StaticJavaParser;
 import com.github.javaparser.ast.CompilationUnit;
@@ -40,12 +38,15 @@ import com.github.javaparser.printer.configuration.DefaultPrinterConfiguration;
 import com.github.javaparser.printer.configuration.DefaultPrinterConfiguration.ConfigOption;
 import com.github.javaparser.printer.configuration.PrinterConfiguration;
 import com.github.javaparser.utils.SourceRoot;
+
 import java.lang.reflect.Field;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
+
+import static com.github.javaparser.utils.Utils.decapitalize;
 
 public class MetaModelGenerator extends AbstractGenerator {
 
@@ -269,6 +270,9 @@ public class MetaModelGenerator extends AbstractGenerator {
         javaParserMetaModelCu.setBlockComment(COPYRIGHT_NOTICE_JP_CORE);
 
         generateNodeMetaModels(javaParserMetaModelCu, sourceRoot);
+
+        generateExtensionMetaModel(new ExtensionConfig("Mvel", MVEL_NODE_CLASSES, METAMODEL_PACKAGE));
+        generateExtensionMetaModel(new ExtensionConfig("Drl", DRL_NODE_CLASSES, METAMODEL_PACKAGE));
     }
 
     private void generateNodeMetaModels(CompilationUnit javaParserMetaModelCu, SourceRoot sourceRoot)
@@ -321,6 +325,83 @@ public class MetaModelGenerator extends AbstractGenerator {
         // TODO: Document why sorting occurs.
         initializeNodeMetaModelsStatements.sort(Comparator.comparing(Node::toString));
     }
+
+    private void generateExtensionMetaModel(ExtensionConfig config) throws NoSuchMethodException {
+        String className = config.prefix() + "MetaModel";
+
+        CompilationUnit cu = new CompilationUnit(config.outputPackage());
+        cu.setBlockComment(COPYRIGHT_NOTICE_JP_CORE);
+        cu.addImport("java.util.ArrayList");
+        cu.addImport("java.util.List");
+        cu.addImport("java.util.Optional");
+        cu.addImport("javax.annotation.processing.Generated");
+
+        ClassOrInterfaceDeclaration metaModelCoid = cu.addClass(className).setPublic(true).setFinal(true);
+
+        metaModelCoid.addConstructor().setPrivate(true);
+
+        metaModelCoid.addFieldWithInitializer(
+                "List<BaseNodeMetaModel>",
+                "nodeMetaModels",
+                StaticJavaParser.parseExpression("new ArrayList<>()"),
+                com.github.javaparser.ast.Modifier.Keyword.PRIVATE,
+                com.github.javaparser.ast.Modifier.Keyword.STATIC,
+                com.github.javaparser.ast.Modifier.Keyword.FINAL);
+
+        MethodDeclaration initNodeMM = metaModelCoid.addMethod("initializeNodeMetaModels",
+                                                               com.github.javaparser.ast.Modifier.Keyword.PRIVATE,
+                                                               com.github.javaparser.ast.Modifier.Keyword.STATIC);
+        initNodeMM.setType("void");
+        initNodeMM.setBody(new com.github.javaparser.ast.stmt.BlockStmt());
+        annotateGenerated(initNodeMM);
+
+        MethodDeclaration initPropMM = metaModelCoid.addMethod("initializePropertyMetaModels",
+                                                               com.github.javaparser.ast.Modifier.Keyword.PRIVATE,
+                                                               com.github.javaparser.ast.Modifier.Keyword.STATIC);
+        initPropMM.setType("void");
+        initPropMM.setBody(new com.github.javaparser.ast.stmt.BlockStmt());
+        annotateGenerated(initPropMM);
+
+        MethodDeclaration initCtorParams = metaModelCoid.addMethod("initializeConstructorParameters",
+                                                                   com.github.javaparser.ast.Modifier.Keyword.PRIVATE,
+                                                                   com.github.javaparser.ast.Modifier.Keyword.STATIC);
+        initCtorParams.setType("void");
+        initCtorParams.setBody(new com.github.javaparser.ast.stmt.BlockStmt());
+        annotateGenerated(initCtorParams);
+
+        MethodDeclaration getNodeMMs = metaModelCoid.addMethod("getNodeMetaModels",
+                                                               com.github.javaparser.ast.Modifier.Keyword.PUBLIC,
+                                                               com.github.javaparser.ast.Modifier.Keyword.STATIC);
+        getNodeMMs.setType("List<BaseNodeMetaModel>");
+        getNodeMMs.setBody(new com.github.javaparser.ast.stmt.BlockStmt()
+                                   .addStatement("return nodeMetaModels;"));
+
+        NodeList<Statement> initNodeStatements = initNodeMM.getBody().get().getStatements();
+        NodeList<Statement> initPropStatements = initPropMM.getBody().get().getStatements();
+        NodeList<Statement> initCtorStatements = initCtorParams.getBody().get().getStatements();
+
+        final NodeMetaModelGenerator nodeMetaModelGenerator = new NodeMetaModelGenerator(sourceRoot);
+        for (Class<? extends Node> nodeClass : config.nodeClasses()) {
+            nodeMetaModelGenerator.generate(
+                    nodeClass,
+                    metaModelCoid,
+                    initNodeStatements,
+                    initPropStatements,
+                    initCtorStatements,
+                    sourceRoot);
+        }
+
+        initNodeStatements.sort(Comparator.comparing(Node::toString));
+
+        com.github.javaparser.ast.stmt.BlockStmt staticInit = new com.github.javaparser.ast.stmt.BlockStmt();
+        staticInit.addStatement("initializeNodeMetaModels();");
+        staticInit.addStatement("initializePropertyMetaModels();");
+        staticInit.addStatement("initializeConstructorParameters();");
+        metaModelCoid.addMember(new com.github.javaparser.ast.body.InitializerDeclaration(true, staticInit));
+
+        sourceRoot.add(config.outputPackage(), className + ".java", cu);
+    }
+
 
     static boolean isNode(Class<?> c) {
         return Node.class.isAssignableFrom(c);
