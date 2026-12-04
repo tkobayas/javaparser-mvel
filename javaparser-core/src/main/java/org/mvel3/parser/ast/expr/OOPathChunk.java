@@ -25,8 +25,6 @@ import com.github.javaparser.ast.expr.SimpleName;
 import com.github.javaparser.ast.visitor.GenericVisitor;
 import com.github.javaparser.ast.visitor.VoidVisitor;
 import java.util.Optional;
-import java.util.function.Consumer;
-import com.github.javaparser.ast.observer.ObservableProperty;
 import static com.github.javaparser.utils.Utils.assertNotNull;
 import com.github.javaparser.ast.Node;
 import com.github.javaparser.ast.visitor.CloneVisitor;
@@ -120,7 +118,6 @@ public class OOPathChunk extends Expression {
         if (condition == this.condition) {
             return this;
         }
-        notifyPropertyChange(ObservableProperty.CONDITION, this.condition, condition);
         if (this.condition != null)
             this.condition.setParentNode(null);
         this.condition = condition;
@@ -134,7 +131,6 @@ public class OOPathChunk extends Expression {
         if (field == this.field) {
             return this;
         }
-        notifyPropertyChange(ObservableProperty.FIELD, this.field, field);
         if (this.field != null)
             this.field.setParentNode(null);
         this.field = field;
@@ -147,7 +143,6 @@ public class OOPathChunk extends Expression {
         if (inlineCast == this.inlineCast) {
             return this;
         }
-        notifyPropertyChange(ObservableProperty.INLINE_CAST, this.inlineCast, inlineCast);
         if (this.inlineCast != null)
             this.inlineCast.setParentNode(null);
         this.inlineCast = inlineCast;
@@ -160,7 +155,6 @@ public class OOPathChunk extends Expression {
         if (passive == this.passive) {
             return this;
         }
-        notifyPropertyChange(ObservableProperty.PASSIVE, this.passive, passive);
         this.passive = passive;
         return this;
     }
@@ -170,7 +164,6 @@ public class OOPathChunk extends Expression {
         if (singleValue == this.singleValue) {
             return this;
         }
-        notifyPropertyChange(ObservableProperty.SINGLE_VALUE, this.singleValue, singleValue);
         this.singleValue = singleValue;
         return this;
     }
@@ -225,16 +218,7 @@ public class OOPathChunk extends Expression {
     public OOPathChunk removeInlineCast() {
         return setInlineCast((SimpleName) null);
     }
-    @Override
-    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
-    public OOPathChunk asOOPathChunk() {
-        return this;
-    }
-    @Override
-    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
-    public void ifOOPathChunk(Consumer<OOPathChunk> action) {
-        action.accept(this);
-    }
+
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")

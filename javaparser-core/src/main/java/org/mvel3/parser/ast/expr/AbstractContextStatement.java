@@ -4,11 +4,9 @@ import com.github.javaparser.TokenRange;
 import com.github.javaparser.ast.AllFieldsConstructor;
 import com.github.javaparser.ast.NodeList;
 import com.github.javaparser.ast.expr.Expression;
-import com.github.javaparser.ast.observer.ObservableProperty;
 import com.github.javaparser.ast.stmt.Statement;
 import static com.github.javaparser.utils.Utils.assertNotNull;
 import java.util.Optional;
-import java.util.function.Consumer;
 import com.github.javaparser.ast.Node;
 import com.github.javaparser.ast.visitor.CloneVisitor;
 import com.github.javaparser.ast.Generated;
@@ -51,7 +49,6 @@ public abstract class AbstractContextStatement<T extends AbstractContextStatemen
         if (target == this.target) {
             return (T) this;
         }
-        notifyPropertyChange(ObservableProperty.TARGET, this.target, target);
         if (this.target != null)
             this.target.setParentNode(null);
         this.target = target;
@@ -71,7 +68,6 @@ public abstract class AbstractContextStatement<T extends AbstractContextStatemen
         if (expressions == this.expressions) {
             return (T) this;
         }
-        notifyPropertyChange(ObservableProperty.EXPRESSIONS, this.expressions, expressions);
         if (this.expressions != null)
             this.expressions.setParentNode(null);
         this.expressions = expressions;
@@ -112,16 +108,7 @@ public abstract class AbstractContextStatement<T extends AbstractContextStatemen
         }
         return super.replace(node, replacementNode);
     }
-    @Override
-    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
-    public AbstractContextStatement asAbstractContextStatement() {
-        return this;
-    }
-    @Override
-    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
-    public void ifAbstractContextStatement(Consumer<AbstractContextStatement> action) {
-        action.accept(this);
-    }
+
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")

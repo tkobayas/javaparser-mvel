@@ -22,12 +22,10 @@ import com.github.javaparser.ast.AllFieldsConstructor;
 import com.github.javaparser.ast.Node;
 import com.github.javaparser.ast.NodeList;
 import com.github.javaparser.ast.expr.LiteralExpr;
-import com.github.javaparser.ast.observer.ObservableProperty;
 import com.github.javaparser.ast.visitor.CloneVisitor;
 import com.github.javaparser.ast.visitor.GenericVisitor;
 import com.github.javaparser.ast.visitor.VoidVisitor;
 import java.util.Optional;
-import java.util.function.Consumer;
 import static com.github.javaparser.utils.Utils.assertNotNull;
 import com.github.javaparser.ast.Generated;
 
@@ -73,7 +71,6 @@ public class TemporalLiteralExpr extends LiteralExpr {
         if (chunks == this.chunks) {
             return this;
         }
-        notifyPropertyChange(ObservableProperty.CHUNKS, this.chunks, chunks);
         if (this.chunks != null)
             this.chunks.setParentNode(null);
         this.chunks = chunks;
@@ -110,16 +107,7 @@ public class TemporalLiteralExpr extends LiteralExpr {
         }
         return super.replace(node, replacementNode);
     }
-    @Override
-    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
-    public TemporalLiteralExpr asTemporalLiteralExpr() {
-        return this;
-    }
-    @Override
-    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
-    public void ifTemporalLiteralExpr(Consumer<TemporalLiteralExpr> action) {
-        action.accept(this);
-    }
+
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")

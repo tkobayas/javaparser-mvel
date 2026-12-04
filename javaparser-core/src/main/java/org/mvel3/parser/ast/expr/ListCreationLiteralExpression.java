@@ -24,8 +24,6 @@ import com.github.javaparser.ast.expr.Expression;
 import com.github.javaparser.ast.visitor.GenericVisitor;
 import com.github.javaparser.ast.visitor.VoidVisitor;
 import java.util.Optional;
-import java.util.function.Consumer;
-import com.github.javaparser.ast.observer.ObservableProperty;
 import static com.github.javaparser.utils.Utils.assertNotNull;
 import com.github.javaparser.ast.Node;
 import com.github.javaparser.ast.visitor.CloneVisitor;
@@ -73,7 +71,6 @@ public class ListCreationLiteralExpression extends Expression {
         if (expressions == this.expressions) {
             return this;
         }
-        notifyPropertyChange(ObservableProperty.EXPRESSIONS, this.expressions, expressions);
         if (this.expressions != null)
             this.expressions.setParentNode(null);
         this.expressions = expressions;
@@ -110,16 +107,7 @@ public class ListCreationLiteralExpression extends Expression {
         }
         return super.replace(node, replacementNode);
     }
-    @Override
-    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
-    public ListCreationLiteralExpression asListCreationLiteralExpression() {
-        return this;
-    }
-    @Override
-    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
-    public void ifListCreationLiteralExpression(Consumer<ListCreationLiteralExpression> action) {
-        action.accept(this);
-    }
+
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")

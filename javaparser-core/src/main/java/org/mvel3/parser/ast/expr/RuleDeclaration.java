@@ -31,8 +31,6 @@ import com.github.javaparser.resolution.declarations.ResolvedReferenceTypeDeclar
 import org.mvel3.parser.ast.visitor.DrlVoidVisitor;
 import org.mvel3.parser.ast.visitor.DrlVoidVisitorAdapter;
 import java.util.Optional;
-import java.util.function.Consumer;
-import com.github.javaparser.ast.observer.ObservableProperty;
 import static com.github.javaparser.utils.Utils.assertNotNull;
 import com.github.javaparser.ast.Node;
 import com.github.javaparser.ast.visitor.CloneVisitor;
@@ -102,7 +100,6 @@ public class RuleDeclaration extends TypeDeclaration<RuleDeclaration> {
         if (ruleBody == this.ruleBody) {
             return this;
         }
-        notifyPropertyChange(ObservableProperty.RULE_BODY, this.ruleBody, ruleBody);
         if (this.ruleBody != null)
             this.ruleBody.setParentNode(null);
         this.ruleBody = ruleBody;
@@ -122,16 +119,7 @@ public class RuleDeclaration extends TypeDeclaration<RuleDeclaration> {
         }
         return super.replace(node, replacementNode);
     }
-    @Override
-    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
-    public RuleDeclaration asRuleDeclaration() {
-        return this;
-    }
-    @Override
-    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
-    public void ifRuleDeclaration(Consumer<RuleDeclaration> action) {
-        action.accept(this);
-    }
+
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")

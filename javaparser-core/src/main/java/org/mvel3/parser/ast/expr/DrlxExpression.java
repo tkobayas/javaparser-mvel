@@ -24,8 +24,6 @@ import com.github.javaparser.ast.expr.SimpleName;
 import com.github.javaparser.ast.visitor.GenericVisitor;
 import com.github.javaparser.ast.visitor.VoidVisitor;
 import java.util.Optional;
-import java.util.function.Consumer;
-import com.github.javaparser.ast.observer.ObservableProperty;
 import static com.github.javaparser.utils.Utils.assertNotNull;
 import com.github.javaparser.ast.Node;
 import com.github.javaparser.ast.visitor.CloneVisitor;
@@ -72,7 +70,6 @@ public class DrlxExpression extends Expression {
         if (bind == this.bind) {
             return this;
         }
-        notifyPropertyChange(ObservableProperty.BIND, this.bind, bind);
         if (this.bind != null)
             this.bind.setParentNode(null);
         this.bind = bind;
@@ -86,7 +83,6 @@ public class DrlxExpression extends Expression {
         if (expr == this.expr) {
             return this;
         }
-        notifyPropertyChange(ObservableProperty.EXPR, this.expr, expr);
         if (this.expr != null)
             this.expr.setParentNode(null);
         this.expr = expr;
@@ -121,16 +117,7 @@ public class DrlxExpression extends Expression {
         setExpr(expr);
         customInitialization();
     }
-    @Override
-    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
-    public DrlxExpression asDrlxExpression() {
-        return this;
-    }
-    @Override
-    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
-    public void ifDrlxExpression(Consumer<DrlxExpression> action) {
-        action.accept(this);
-    }
+
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")

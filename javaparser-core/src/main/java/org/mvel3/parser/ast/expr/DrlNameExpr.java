@@ -34,8 +34,6 @@ import com.github.javaparser.ast.visitor.VoidVisitor;
 import com.github.javaparser.resolution.Resolvable;
 import com.github.javaparser.resolution.declarations.ResolvedValueDeclaration;
 import java.util.Optional;
-import java.util.function.Consumer;
-import com.github.javaparser.ast.observer.ObservableProperty;
 import com.github.javaparser.ast.visitor.CloneVisitor;
 import com.github.javaparser.ast.Node;
 
@@ -98,20 +96,10 @@ public class DrlNameExpr extends NameExpr implements NodeWithSimpleName<NameExpr
         if (backReferencesCount == this.backReferencesCount) {
             return this;
         }
-        notifyPropertyChange(ObservableProperty.BACK_REFERENCES_COUNT, this.backReferencesCount, backReferencesCount);
         this.backReferencesCount = backReferencesCount;
         return this;
     }
-    @Override
-    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
-    public DrlNameExpr asDrlNameExpr() {
-        return this;
-    }
-    @Override
-    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
-    public void ifDrlNameExpr(Consumer<DrlNameExpr> action) {
-        action.accept(this);
-    }
+
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")

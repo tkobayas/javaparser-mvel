@@ -20,7 +20,6 @@ import com.github.javaparser.ast.AllFieldsConstructor;
 import com.github.javaparser.ast.NodeList;
 import com.github.javaparser.ast.visitor.GenericVisitor;
 import com.github.javaparser.ast.visitor.VoidVisitor;
-import com.github.javaparser.ast.observer.ObservableProperty;
 import static com.github.javaparser.utils.Utils.assertNotNull;
 import com.github.javaparser.ast.Node;
 import com.github.javaparser.ast.visitor.CloneVisitor;
@@ -81,7 +80,6 @@ public class RuleJoinedPatterns extends RuleItem {
         if (items == this.items) {
             return this;
         }
-        notifyPropertyChange(ObservableProperty.ITEMS, this.items, items);
         if (this.items != null)
             this.items.setParentNode(null);
         this.items = items;
@@ -95,7 +93,6 @@ public class RuleJoinedPatterns extends RuleItem {
         if (type == this.type) {
             return this;
         }
-        notifyPropertyChange(ObservableProperty.TYPE, this.type, type);
         this.type = type;
         return this;
     }

@@ -6,6 +6,7 @@ import static com.github.javaparser.utils.CodeGenerationUtils.f;
 import org.mvel3.parser.ast.expr.RuleDeclaration;
 import com.github.javaparser.ast.expr.Expression;
 import com.github.javaparser.ast.stmt.Statement;
+import com.github.javaparser.ast.body.BodyDeclaration;
 
 public final class DrlExpressions {
 

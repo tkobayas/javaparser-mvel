@@ -23,8 +23,6 @@ import com.github.javaparser.ast.AllFieldsConstructor;
 import com.github.javaparser.ast.visitor.GenericVisitor;
 import com.github.javaparser.ast.visitor.VoidVisitor;
 import java.util.Optional;
-import java.util.function.Consumer;
-import com.github.javaparser.ast.observer.ObservableProperty;
 import static com.github.javaparser.utils.Utils.assertNotNull;
 import com.github.javaparser.ast.visitor.CloneVisitor;
 import com.github.javaparser.ast.Generated;
@@ -84,7 +82,6 @@ public class TemporalLiteralInfiniteChunkExpr extends TemporalChunkExpr {
         if (timeUnit == this.timeUnit) {
             return this;
         }
-        notifyPropertyChange(ObservableProperty.TIME_UNIT, this.timeUnit, timeUnit);
         this.timeUnit = timeUnit;
         return this;
     }
@@ -95,20 +92,10 @@ public class TemporalLiteralInfiniteChunkExpr extends TemporalChunkExpr {
         if (value.equals(this.value)) {
             return this;
         }
-        notifyPropertyChange(ObservableProperty.VALUE, this.value, value);
         this.value = value;
         return this;
     }
-    @Override
-    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
-    public TemporalLiteralInfiniteChunkExpr asTemporalLiteralInfiniteChunkExpr() {
-        return this;
-    }
-    @Override
-    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
-    public void ifTemporalLiteralInfiniteChunkExpr(Consumer<TemporalLiteralInfiniteChunkExpr> action) {
-        action.accept(this);
-    }
+
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")

@@ -29,14 +29,12 @@ import com.github.javaparser.ast.Node;
 import com.github.javaparser.ast.expr.BinaryExpr;
 import com.github.javaparser.ast.expr.BooleanLiteralExpr;
 import com.github.javaparser.ast.expr.Expression;
-import com.github.javaparser.ast.observer.ObservableProperty;
 import com.github.javaparser.ast.visitor.CloneVisitor;
 import com.github.javaparser.ast.visitor.GenericVisitor;
 import com.github.javaparser.ast.visitor.VoidVisitor;
 import com.github.javaparser.printer.Stringable;
 import static com.github.javaparser.utils.Utils.assertNotNull;
 import java.util.Optional;
-import java.util.function.Consumer;
 import com.github.javaparser.ast.Generated;
 
 public class HalfBinaryExpr extends Expression {
@@ -131,7 +129,6 @@ public class HalfBinaryExpr extends Expression {
         if (operator == this.operator) {
             return this;
         }
-        notifyPropertyChange(ObservableProperty.OPERATOR, this.operator, operator);
         this.operator = operator;
         return this;
     }
@@ -142,7 +139,6 @@ public class HalfBinaryExpr extends Expression {
         if (right == this.right) {
             return this;
         }
-        notifyPropertyChange(ObservableProperty.RIGHT, this.right, right);
         if (this.right != null)
             this.right.setParentNode(null);
         this.right = right;
@@ -162,16 +158,7 @@ public class HalfBinaryExpr extends Expression {
         }
         return super.replace(node, replacementNode);
     }
-    @Override
-    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
-    public HalfBinaryExpr asHalfBinaryExpr() {
-        return this;
-    }
-    @Override
-    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
-    public void ifHalfBinaryExpr(Consumer<HalfBinaryExpr> action) {
-        action.accept(this);
-    }
+
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")

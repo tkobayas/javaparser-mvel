@@ -24,7 +24,6 @@
 package org.mvel3.parser.ast.expr;
 
 import java.util.Optional;
-import java.util.function.Consumer;
 import com.github.javaparser.TokenRange;
 import com.github.javaparser.ast.AllFieldsConstructor;
 import com.github.javaparser.ast.Generated;
@@ -32,7 +31,6 @@ import com.github.javaparser.ast.Node;
 import com.github.javaparser.ast.expr.Expression;
 import com.github.javaparser.ast.nodeTypes.NodeWithExpression;
 import com.github.javaparser.ast.nodeTypes.NodeWithType;
-import com.github.javaparser.ast.observer.ObservableProperty;
 import com.github.javaparser.ast.type.ClassOrInterfaceType;
 import com.github.javaparser.ast.type.Type;
 import com.github.javaparser.ast.visitor.CloneVisitor;
@@ -83,7 +81,6 @@ public class InlineCastExpr extends Expression implements NodeWithType<InlineCas
         if (expression == this.expression) {
             return this;
         }
-        notifyPropertyChange(ObservableProperty.EXPRESSION, this.expression, expression);
         if (this.expression != null)
             this.expression.setParentNode(null);
         this.expression = expression;
@@ -97,7 +94,6 @@ public class InlineCastExpr extends Expression implements NodeWithType<InlineCas
         if (type == this.type) {
             return this;
         }
-        notifyPropertyChange(ObservableProperty.TYPE, this.type, type);
         if (this.type != null)
             this.type.setParentNode(null);
         this.type = type;
@@ -133,16 +129,7 @@ public class InlineCastExpr extends Expression implements NodeWithType<InlineCas
     public <A> void accept(final VoidVisitor<A> v, final A arg) {
         v.visit(this, arg);
     }
-    @Override
-    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
-    public InlineCastExpr asInlineCastExpr() {
-        return this;
-    }
-    @Override
-    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
-    public void ifInlineCastExpr(Consumer<InlineCastExpr> action) {
-        action.accept(this);
-    }
+
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")

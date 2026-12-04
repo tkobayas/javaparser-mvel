@@ -35,7 +35,6 @@ import com.github.javaparser.ast.nodeTypes.NodeWithArguments;
 import com.github.javaparser.ast.nodeTypes.NodeWithOptionalScope;
 import com.github.javaparser.ast.nodeTypes.NodeWithSimpleName;
 import com.github.javaparser.ast.nodeTypes.NodeWithTypeArguments;
-import com.github.javaparser.ast.observer.ObservableProperty;
 import com.github.javaparser.ast.type.Type;
 import com.github.javaparser.ast.visitor.CloneVisitor;
 import com.github.javaparser.ast.visitor.GenericVisitor;
@@ -44,7 +43,6 @@ import com.github.javaparser.metamodel.OptionalProperty;
 import com.github.javaparser.resolution.Resolvable;
 import com.github.javaparser.resolution.declarations.ResolvedMethodDeclaration;
 import static com.github.javaparser.utils.Utils.assertNotNull;
-import java.util.function.Consumer;
 import com.github.javaparser.metamodel.NullSafeMethodCallExprMetaModel;
 
 public class NullSafeMethodCallExpr extends Expression implements NodeWithTypeArguments<NullSafeMethodCallExpr>, NodeWithArguments<NullSafeMethodCallExpr>, NodeWithSimpleName<NullSafeMethodCallExpr>, NodeWithOptionalScope<NullSafeMethodCallExpr>, Resolvable<ResolvedMethodDeclaration> {
@@ -138,7 +136,6 @@ public class NullSafeMethodCallExpr extends Expression implements NodeWithTypeAr
         if (arguments == this.arguments) {
             return this;
         }
-        notifyPropertyChange(ObservableProperty.ARGUMENTS, this.arguments, arguments);
         if (this.arguments != null)
             this.arguments.setParentNode(null);
         this.arguments = arguments;
@@ -152,7 +149,6 @@ public class NullSafeMethodCallExpr extends Expression implements NodeWithTypeAr
         if (name == this.name) {
             return this;
         }
-        notifyPropertyChange(ObservableProperty.NAME, this.name, name);
         if (this.name != null)
             this.name.setParentNode(null);
         this.name = name;
@@ -165,7 +161,6 @@ public class NullSafeMethodCallExpr extends Expression implements NodeWithTypeAr
         if (scope == this.scope) {
             return this;
         }
-        notifyPropertyChange(ObservableProperty.SCOPE, this.scope, scope);
         if (this.scope != null)
             this.scope.setParentNode(null);
         this.scope = scope;
@@ -189,7 +184,6 @@ public class NullSafeMethodCallExpr extends Expression implements NodeWithTypeAr
         if (typeArguments == this.typeArguments) {
             return this;
         }
-        notifyPropertyChange(ObservableProperty.TYPE_ARGUMENTS, this.typeArguments, typeArguments);
         if (this.typeArguments != null)
             this.typeArguments.setParentNode(null);
         this.typeArguments = typeArguments;
@@ -289,16 +283,7 @@ public class NullSafeMethodCallExpr extends Expression implements NodeWithTypeAr
     public ResolvedMethodDeclaration resolveInvokedMethod() {
         return resolve();
     }
-    @Override
-    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
-    public NullSafeMethodCallExpr asNullSafeMethodCallExpr() {
-        return this;
-    }
-    @Override
-    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
-    public void ifNullSafeMethodCallExpr(Consumer<NullSafeMethodCallExpr> action) {
-        action.accept(this);
-    }
+
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")

@@ -8,12 +8,10 @@ import com.github.javaparser.ast.NodeList;
 import com.github.javaparser.ast.expr.AssignExpr;
 import com.github.javaparser.ast.expr.Expression;
 import com.github.javaparser.ast.expr.NameExpr;
-import com.github.javaparser.ast.observer.ObservableProperty;
 import com.github.javaparser.ast.visitor.CloneVisitor;
 import com.github.javaparser.ast.visitor.GenericVisitor;
 import com.github.javaparser.ast.visitor.VoidVisitor;
 import java.util.Optional;
-import java.util.function.Consumer;
 import static com.github.javaparser.utils.Utils.assertNotNull;
 
 public class CompactWithExpression extends Expression {
@@ -58,7 +56,6 @@ public class CompactWithExpression extends Expression {
         if (target == this.target) {
             return this;
         }
-        notifyPropertyChange(ObservableProperty.TARGET, this.target, target);
         if (this.target != null)
             this.target.setParentNode(null);
         this.target = target;
@@ -77,7 +74,6 @@ public class CompactWithExpression extends Expression {
         if (assignments == this.assignments) {
             return this;
         }
-        notifyPropertyChange(ObservableProperty.EXPRESSIONS, this.assignments, assignments);
         if (this.assignments != null)
             this.assignments.setParentNode(null);
         this.assignments = assignments;

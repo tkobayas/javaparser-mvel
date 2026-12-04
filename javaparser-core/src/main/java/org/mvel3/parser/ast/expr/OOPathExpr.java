@@ -24,8 +24,6 @@ import com.github.javaparser.ast.expr.Expression;
 import com.github.javaparser.ast.visitor.GenericVisitor;
 import com.github.javaparser.ast.visitor.VoidVisitor;
 import java.util.Optional;
-import java.util.function.Consumer;
-import com.github.javaparser.ast.observer.ObservableProperty;
 import static com.github.javaparser.utils.Utils.assertNotNull;
 import com.github.javaparser.ast.Node;
 import com.github.javaparser.ast.visitor.CloneVisitor;
@@ -73,7 +71,6 @@ public class OOPathExpr extends Expression {
         if (chunks == this.chunks) {
             return this;
         }
-        notifyPropertyChange(ObservableProperty.CHUNKS, this.chunks, chunks);
         if (this.chunks != null)
             this.chunks.setParentNode(null);
         this.chunks = chunks;
@@ -110,16 +107,7 @@ public class OOPathExpr extends Expression {
         }
         return super.replace(node, replacementNode);
     }
-    @Override
-    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
-    public OOPathExpr asOOPathExpr() {
-        return this;
-    }
-    @Override
-    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
-    public void ifOOPathExpr(Consumer<OOPathExpr> action) {
-        action.accept(this);
-    }
+
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")

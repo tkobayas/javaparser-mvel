@@ -35,7 +35,6 @@ import com.github.javaparser.ast.expr.ThisExpr;
 import com.github.javaparser.ast.nodeTypes.NodeWithScope;
 import com.github.javaparser.ast.nodeTypes.NodeWithSimpleName;
 import com.github.javaparser.ast.nodeTypes.NodeWithTypeArguments;
-import com.github.javaparser.ast.observer.ObservableProperty;
 import com.github.javaparser.ast.type.Type;
 import com.github.javaparser.ast.visitor.CloneVisitor;
 import com.github.javaparser.ast.visitor.GenericVisitor;
@@ -45,7 +44,6 @@ import com.github.javaparser.resolution.Resolvable;
 import com.github.javaparser.resolution.UnsolvedSymbolException;
 import com.github.javaparser.resolution.declarations.ResolvedValueDeclaration;
 import static com.github.javaparser.utils.Utils.assertNotNull;
-import java.util.function.Consumer;
 import com.github.javaparser.metamodel.NullSafeFieldAccessExprMetaModel;
 
 public class NullSafeFieldAccessExpr extends Expression implements NodeWithSimpleName<NullSafeFieldAccessExpr>, NodeWithTypeArguments<NullSafeFieldAccessExpr>, NodeWithScope<NullSafeFieldAccessExpr>, Resolvable<ResolvedValueDeclaration> {
@@ -105,7 +103,6 @@ public class NullSafeFieldAccessExpr extends Expression implements NodeWithSimpl
         if (name == this.name) {
             return this;
         }
-        notifyPropertyChange(ObservableProperty.NAME, this.name, name);
         if (this.name != null)
             this.name.setParentNode(null);
         this.name = name;
@@ -155,7 +152,6 @@ public class NullSafeFieldAccessExpr extends Expression implements NodeWithSimpl
         if (scope == this.scope) {
             return this;
         }
-        notifyPropertyChange(ObservableProperty.SCOPE, this.scope, scope);
         if (this.scope != null)
             this.scope.setParentNode(null);
         this.scope = scope;
@@ -179,7 +175,6 @@ public class NullSafeFieldAccessExpr extends Expression implements NodeWithSimpl
         if (typeArguments == this.typeArguments) {
             return this;
         }
-        notifyPropertyChange(ObservableProperty.TYPE_ARGUMENTS, this.typeArguments, typeArguments);
         if (this.typeArguments != null)
             this.typeArguments.setParentNode(null);
         this.typeArguments = typeArguments;
@@ -261,16 +256,7 @@ public class NullSafeFieldAccessExpr extends Expression implements NodeWithSimpl
     public boolean isTopLevel() {
         return !isInternal();
     }
-    @Override
-    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
-    public NullSafeFieldAccessExpr asNullSafeFieldAccessExpr() {
-        return this;
-    }
-    @Override
-    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
-    public void ifNullSafeFieldAccessExpr(Consumer<NullSafeFieldAccessExpr> action) {
-        action.accept(this);
-    }
+
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")

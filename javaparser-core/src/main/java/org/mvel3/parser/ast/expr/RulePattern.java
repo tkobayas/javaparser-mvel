@@ -22,7 +22,6 @@ import com.github.javaparser.ast.AllFieldsConstructor;
 import com.github.javaparser.ast.expr.SimpleName;
 import com.github.javaparser.ast.visitor.GenericVisitor;
 import com.github.javaparser.ast.visitor.VoidVisitor;
-import com.github.javaparser.ast.observer.ObservableProperty;
 import static com.github.javaparser.utils.Utils.assertNotNull;
 import com.github.javaparser.ast.Node;
 import com.github.javaparser.ast.visitor.CloneVisitor;
@@ -86,7 +85,6 @@ public class RulePattern extends RuleItem {
         if (bind == this.bind) {
             return this;
         }
-        notifyPropertyChange(ObservableProperty.BIND, this.bind, bind);
         if (this.bind != null)
             this.bind.setParentNode(null);
         this.bind = bind;
@@ -100,7 +98,6 @@ public class RulePattern extends RuleItem {
         if (expr == this.expr) {
             return this;
         }
-        notifyPropertyChange(ObservableProperty.EXPR, this.expr, expr);
         if (this.expr != null)
             this.expr.setParentNode(null);
         this.expr = expr;
@@ -114,7 +111,6 @@ public class RulePattern extends RuleItem {
         if (type == this.type) {
             return this;
         }
-        notifyPropertyChange(ObservableProperty.TYPE, this.type, type);
         if (this.type != null)
             this.type.setParentNode(null);
         this.type = type;

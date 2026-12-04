@@ -25,8 +25,6 @@ import com.github.javaparser.ast.expr.SimpleName;
 import com.github.javaparser.ast.visitor.GenericVisitor;
 import com.github.javaparser.ast.visitor.VoidVisitor;
 import java.util.Optional;
-import java.util.function.Consumer;
-import com.github.javaparser.ast.observer.ObservableProperty;
 import static com.github.javaparser.utils.Utils.assertNotNull;
 import com.github.javaparser.ast.Node;
 import com.github.javaparser.ast.visitor.CloneVisitor;
@@ -125,7 +123,6 @@ public class PointFreeExpr extends Expression {
         if (arg1 == this.arg1) {
             return this;
         }
-        notifyPropertyChange(ObservableProperty.ARG1, this.arg1, arg1);
         if (this.arg1 != null)
             this.arg1.setParentNode(null);
         this.arg1 = arg1;
@@ -139,7 +136,6 @@ public class PointFreeExpr extends Expression {
         if (arg2 == this.arg2) {
             return this;
         }
-        notifyPropertyChange(ObservableProperty.ARG2, this.arg2, arg2);
         if (this.arg2 != null)
             this.arg2.setParentNode(null);
         this.arg2 = arg2;
@@ -153,7 +149,6 @@ public class PointFreeExpr extends Expression {
         if (arg3 == this.arg3) {
             return this;
         }
-        notifyPropertyChange(ObservableProperty.ARG3, this.arg3, arg3);
         if (this.arg3 != null)
             this.arg3.setParentNode(null);
         this.arg3 = arg3;
@@ -167,7 +162,6 @@ public class PointFreeExpr extends Expression {
         if (arg4 == this.arg4) {
             return this;
         }
-        notifyPropertyChange(ObservableProperty.ARG4, this.arg4, arg4);
         if (this.arg4 != null)
             this.arg4.setParentNode(null);
         this.arg4 = arg4;
@@ -181,7 +175,6 @@ public class PointFreeExpr extends Expression {
         if (left == this.left) {
             return this;
         }
-        notifyPropertyChange(ObservableProperty.LEFT, this.left, left);
         if (this.left != null)
             this.left.setParentNode(null);
         this.left = left;
@@ -194,7 +187,6 @@ public class PointFreeExpr extends Expression {
         if (negated == this.negated) {
             return this;
         }
-        notifyPropertyChange(ObservableProperty.NEGATED, this.negated, negated);
         this.negated = negated;
         return this;
     }
@@ -205,7 +197,6 @@ public class PointFreeExpr extends Expression {
         if (operator == this.operator) {
             return this;
         }
-        notifyPropertyChange(ObservableProperty.OPERATOR, this.operator, operator);
         if (this.operator != null)
             this.operator.setParentNode(null);
         this.operator = operator;
@@ -219,7 +210,6 @@ public class PointFreeExpr extends Expression {
         if (right == this.right) {
             return this;
         }
-        notifyPropertyChange(ObservableProperty.RIGHT, this.right, right);
         if (this.right != null)
             this.right.setParentNode(null);
         this.right = right;
@@ -297,16 +287,7 @@ public class PointFreeExpr extends Expression {
         setArg4(arg4);
         customInitialization();
     }
-    @Override
-    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
-    public PointFreeExpr asPointFreeExpr() {
-        return this;
-    }
-    @Override
-    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
-    public void ifPointFreeExpr(Consumer<PointFreeExpr> action) {
-        action.accept(this);
-    }
+
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")

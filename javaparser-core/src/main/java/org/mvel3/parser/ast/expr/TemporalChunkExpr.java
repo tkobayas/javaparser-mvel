@@ -21,7 +21,6 @@ import com.github.javaparser.TokenRange;
 import com.github.javaparser.ast.AllFieldsConstructor;
 import com.github.javaparser.ast.expr.LiteralExpr;
 import java.util.Optional;
-import java.util.function.Consumer;
 import com.github.javaparser.ast.Generated;
 import com.github.javaparser.ast.visitor.CloneVisitor;
 import com.github.javaparser.ast.Node;
@@ -40,16 +39,7 @@ public abstract class TemporalChunkExpr extends LiteralExpr {
         super(tokenRange);
         customInitialization();
     }
-    @Override
-    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
-    public TemporalChunkExpr asTemporalChunkExpr() {
-        return this;
-    }
-    @Override
-    @Generated("com.github.javaparser.generator.core.node.TypeCastingGenerator")
-    public void ifTemporalChunkExpr(Consumer<TemporalChunkExpr> action) {
-        action.accept(this);
-    }
+
 
     @Override
     @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
