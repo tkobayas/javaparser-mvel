@@ -273,62 +273,34 @@ public interface VoidVisitor<A> {
 
     void visit(MarkdownComment n, A arg);
 
-    void visit(InlineCastExpr n, A arg);
+    default void visit(InlineCastExpr n, A arg) { throw new UnsupportedOperationException("InlineCastExpr requires MvelVoidVisitor"); }
 
-    void visit(BigDecimalLiteralExpr n, A arg);
-
-    void visit(BigIntegerLiteralExpr n, A arg);
-
-    void visit(DrlNameExpr n, A arg);
-
-    void visit(DrlxExpression n, A arg);
-
-    void visit(FullyQualifiedInlineCastExpr n, A arg);
-
-    void visit(HalfBinaryExpr n, A arg);
-
-    void visit(HalfPointFreeExpr n, A arg);
-
-    void visit(PointFreeExpr n, A arg);
-
-    void visit(ListCreationLiteralExpressionElement n, A arg);
-
-    void visit(ListCreationLiteralExpression n, A arg);
-
-    void visit(MapCreationLiteralExpressionKeyValuePair n, A arg);
-
-    void visit(MapCreationLiteralExpression n, A arg);
-
-    void visit(NullSafeFieldAccessExpr n, A arg);
-
-    void visit(NullSafeMethodCallExpr n, A arg);
-
-    void visit(TemporalLiteralChunkExpr n, A arg);
-
-    void visit(TemporalLiteralExpr n, A arg);
-
-    void visit(TemporalLiteralInfiniteChunkExpr n, A arg);
-
-    void visit(ModifyStatement n, A arg);
-
-    void visit(WithStatement n, A arg);
-
-    void visit(CompactWithExpression n, A arg);
-
-    void visit(OOPathChunk n, A arg);
-
-    void visit(OOPathExpr n, A arg);
-
-    void visit(RuleBody n, A arg);
-
-    void visit(RuleConsequence n, A arg);
-
-    void visit(RuleDeclaration n, A arg);
-
-    void visit(RuleJoinedPatterns n, A arg);
-
-    void visit(RulePattern n, A arg);
-
-    default void visit(InfixOperatorExpr n, A arg) {
-    }
+    default void visit(BigDecimalLiteralExpr n, A arg) { throw new UnsupportedOperationException(); }
+    default void visit(BigIntegerLiteralExpr n, A arg) { throw new UnsupportedOperationException(); }
+    default void visit(DrlNameExpr n, A arg) { throw new UnsupportedOperationException(); }
+    default void visit(DrlxExpression n, A arg) { throw new UnsupportedOperationException(); }
+    default void visit(FullyQualifiedInlineCastExpr n, A arg) { throw new UnsupportedOperationException(); }
+    default void visit(HalfBinaryExpr n, A arg) { throw new UnsupportedOperationException(); }
+    default void visit(HalfPointFreeExpr n, A arg) { throw new UnsupportedOperationException(); }
+    default void visit(PointFreeExpr n, A arg) { throw new UnsupportedOperationException(); }
+    default void visit(ListCreationLiteralExpressionElement n, A arg) { throw new UnsupportedOperationException(); }
+    default void visit(ListCreationLiteralExpression n, A arg) { throw new UnsupportedOperationException(); }
+    default void visit(MapCreationLiteralExpressionKeyValuePair n, A arg) { throw new UnsupportedOperationException(); }
+    default void visit(MapCreationLiteralExpression n, A arg) { throw new UnsupportedOperationException(); }
+    default void visit(NullSafeFieldAccessExpr n, A arg) { throw new UnsupportedOperationException(); }
+    default void visit(NullSafeMethodCallExpr n, A arg) { throw new UnsupportedOperationException(); }
+    default void visit(TemporalLiteralChunkExpr n, A arg) { throw new UnsupportedOperationException(); }
+    default void visit(TemporalLiteralExpr n, A arg) { throw new UnsupportedOperationException(); }
+    default void visit(TemporalLiteralInfiniteChunkExpr n, A arg) { throw new UnsupportedOperationException(); }
+    default void visit(ModifyStatement n, A arg) { throw new UnsupportedOperationException(); }
+    default void visit(WithStatement n, A arg) { throw new UnsupportedOperationException(); }
+    default void visit(CompactWithExpression n, A arg) { throw new UnsupportedOperationException(); }
+    default void visit(OOPathChunk n, A arg) { throw new UnsupportedOperationException(); }
+    default void visit(OOPathExpr n, A arg) { throw new UnsupportedOperationException(); }
+    default void visit(RuleBody n, A arg) { throw new UnsupportedOperationException(); }
+    default void visit(RuleConsequence n, A arg) { throw new UnsupportedOperationException(); }
+    default void visit(RuleDeclaration n, A arg) { throw new UnsupportedOperationException(); }
+    default void visit(RuleJoinedPatterns n, A arg) { throw new UnsupportedOperationException(); }
+    default void visit(RulePattern n, A arg) { throw new UnsupportedOperationException(); }
+    default void visit(InfixOperatorExpr n, A arg) { throw new UnsupportedOperationException(); }
 }
