@@ -1,9 +1,5 @@
 package com.github.javaparser.generator.core.visitor;
 
-import static com.github.javaparser.StaticJavaParser.parseBodyDeclaration;
-import static com.github.javaparser.ast.Modifier.Keyword.PUBLIC;
-import static com.github.javaparser.utils.CodeGenerationUtils.f;
-
 import com.github.javaparser.ast.CompilationUnit;
 import com.github.javaparser.ast.body.ClassOrInterfaceDeclaration;
 import com.github.javaparser.ast.body.MethodDeclaration;
@@ -14,7 +10,12 @@ import com.github.javaparser.metamodel.PropertyMetaModel;
 import com.github.javaparser.utils.Log;
 import com.github.javaparser.utils.SeparatedItemStringBuilder;
 import com.github.javaparser.utils.SourceRoot;
+
 import java.util.List;
+
+import static com.github.javaparser.StaticJavaParser.parseBodyDeclaration;
+import static com.github.javaparser.ast.Modifier.Keyword.PUBLIC;
+import static com.github.javaparser.utils.CodeGenerationUtils.f;
 
 /**
  * Generates extension visitor classes that extend base visitors and add visit methods
@@ -73,6 +74,14 @@ public class ExtensionVisitorClassGenerator extends Generator {
         return outputPackage + "." + baseClass;
     }
 
+    private void addPropertyTypeImports(CompilationUnit cu, BaseNodeMetaModel node) {
+        for (PropertyMetaModel field : node.getAllPropertyMetaModels()) {
+            field.getNodeReference().ifPresent(ref ->
+                                                       cu.addImport(ref.getPackageName() + "." + ref.getTypeName()));
+        }
+    }
+
+
     private void generateInterface(String className, String baseInterface,
                                    String returnType, String argType,
                                    List<BaseNodeMetaModel> nodes) {
@@ -121,6 +130,7 @@ public class ExtensionVisitorClassGenerator extends Generator {
 
         for (BaseNodeMetaModel node : nodes) {
             cu.addImport(node.getType().getName());
+            addPropertyTypeImports(cu, node);
             MethodDeclaration method = clazz.addMethod("visit", PUBLIC)
                     .addAnnotation("Override")
                     .setType("Visitable")
@@ -312,17 +322,21 @@ public class ExtensionVisitorClassGenerator extends Generator {
         for (BaseNodeMetaModel node : nodes) {
             cu.addImport(node.getType().getName());
             MethodDeclaration method = clazz.addMethod("visit", PUBLIC)
-                    .addAnnotation("Override")
-                    .setType("Boolean")
-                    .addParameter(node.getTypeName(), "n")
-                    .addParameter("Visitable", "arg");
+                                            .addAnnotation("Override")
+                                            .setType("Boolean")
+                                            .addParameter(node.getTypeName(), "n")
+                                            .addParameter("Visitable", "arg");
 
             BlockStmt body = new BlockStmt();
             body.addStatement(f("final %s n2 = (%s) arg;", node.getTypeName(), node.getTypeName()));
             for (PropertyMetaModel field : node.getAllPropertyMetaModels()) {
                 String getter = field.getGetterMethodName() + "()";
                 if (field.getNodeReference().isPresent()) {
-                    body.addStatement(f("if (!nodeEquals(n.%s, n2.%s)) return false;", getter, getter));
+                    if (field.isNodeList()) {
+                        body.addStatement(f("if (!nodesEquals(n.%s, n2.%s)) return false;", getter, getter));
+                    } else {
+                        body.addStatement(f("if (!nodeEquals(n.%s, n2.%s)) return false;", getter, getter));
+                    }
                 } else {
                     body.addStatement(f("if (!objEquals(n.%s, n2.%s)) return false;", getter, getter));
                 }
@@ -383,11 +397,12 @@ public class ExtensionVisitorClassGenerator extends Generator {
 
         for (BaseNodeMetaModel node : nodes) {
             cu.addImport(node.getType().getName());
+            addPropertyTypeImports(cu, node);
             MethodDeclaration method = clazz.addMethod("visit", PUBLIC)
-                    .addAnnotation("Override")
-                    .setType("Visitable")
-                    .addParameter(node.getTypeName(), "n")
-                    .addParameter("A", "arg");
+                                            .addAnnotation("Override")
+                                            .setType("Visitable")
+                                            .addParameter(node.getTypeName(), "n")
+                                            .addParameter("A", "arg");
 
             BlockStmt body = new BlockStmt();
             for (PropertyMetaModel field : node.getAllPropertyMetaModels()) {
@@ -396,14 +411,14 @@ public class ExtensionVisitorClassGenerator extends Generator {
                 if (field.getNodeReference().isPresent()) {
                     if (field.isNodeList()) {
                         body.addStatement(f("NodeList<%s> %s = modifyList(n.%s, arg);",
-                                field.getTypeNameGenerified(), field.getName(), getter));
+                                            field.getTypeNameGenerified(), field.getName(), getter));
                         body.addStatement(f("n.%s(%s);", setter, field.getName()));
                     } else if (field.isOptional()) {
                         body.addStatement(f("if (n.%s.isPresent()) { n.%s((%s) n.%s.get().accept(this, arg)); }",
-                                getter, setter, field.getTypeNameGenerified(), getter));
+                                            getter, setter, field.getTypeNameGenerified(), getter));
                     } else {
                         body.addStatement(f("n.%s((%s) n.%s.accept(this, arg));",
-                                setter, field.getTypeNameGenerified(), getter));
+                                            setter, field.getTypeNameGenerified(), getter));
                     }
                 }
             }
