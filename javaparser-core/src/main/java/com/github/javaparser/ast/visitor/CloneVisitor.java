@@ -32,11 +32,22 @@ import com.github.javaparser.ast.modules.*;
 import com.github.javaparser.ast.stmt.*;
 import com.github.javaparser.ast.type.*;
 import java.util.Optional;
+import java.util.function.Supplier;
 
 /**
  * A visitor that clones (copies) a node and all its children.
  */
 public class CloneVisitor implements GenericVisitor<Visitable, Object> {
+
+    private static Supplier<CloneVisitor> factory = CloneVisitor::new;
+
+    public static CloneVisitor create() {
+        return factory.get();
+    }
+
+    public static void setFactory(Supplier<CloneVisitor> factory) {
+        CloneVisitor.factory = factory;
+    }
 
     @Override
     @Generated("com.github.javaparser.generator.core.visitor.CloneVisitorGenerator")

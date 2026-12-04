@@ -131,7 +131,14 @@ import com.github.javaparser.ast.type.WildcardType;
  */
 public class HashCodeVisitor implements GenericVisitor<Integer, Void> {
 
-    private static final HashCodeVisitor SINGLETON = new HashCodeVisitor();
+    private static java.util.function.Supplier<HashCodeVisitor> factory = HashCodeVisitor::new;
+
+    private static volatile HashCodeVisitor SINGLETON = new HashCodeVisitor();
+
+    public static void setFactory(java.util.function.Supplier<HashCodeVisitor> factory) {
+        HashCodeVisitor.factory = factory;
+        SINGLETON = factory.get();
+    }
 
     protected HashCodeVisitor() {
         // hide constructor
