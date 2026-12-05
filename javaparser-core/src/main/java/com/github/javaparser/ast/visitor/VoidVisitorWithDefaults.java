@@ -685,8 +685,7 @@ public abstract class VoidVisitorWithDefaults<A> implements VoidVisitor<A> {
         defaultAction(n, arg);
     }
 
-// --- MVEL/DRL extension node overrides ---
-
+    // --- MVEL/DRL extension node overrides ---
     @Override
     public void visit(final InlineCastExpr n, final A arg) {
         defaultAction(n, arg);

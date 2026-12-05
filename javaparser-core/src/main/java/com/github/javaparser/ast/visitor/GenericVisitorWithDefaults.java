@@ -689,8 +689,7 @@ public abstract class GenericVisitorWithDefaults<R, A> implements GenericVisitor
         return defaultAction(n, arg);
     }
 
-// --- MVEL/DRL extension node overrides ---
-
+    // --- MVEL/DRL extension node overrides ---
     @Override
     public R visit(final InlineCastExpr n, final A arg) {
         return defaultAction(n, arg);
