@@ -20,11 +20,20 @@
  */
 package com.github.javaparser.metamodel;
 
+import com.github.javaparser.ast.Generated;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
-import static com.github.javaparser.metamodel.JavaParserMetaModel.*;
-import com.github.javaparser.ast.Generated;
+
+import static com.github.javaparser.metamodel.JavaParserMetaModel.assignExprMetaModel;
+import static com.github.javaparser.metamodel.JavaParserMetaModel.expressionMetaModel;
+import static com.github.javaparser.metamodel.JavaParserMetaModel.literalExprMetaModel;
+import static com.github.javaparser.metamodel.JavaParserMetaModel.literalStringValueExprMetaModel;
+import static com.github.javaparser.metamodel.JavaParserMetaModel.nameExprMetaModel;
+import static com.github.javaparser.metamodel.JavaParserMetaModel.simpleNameMetaModel;
+import static com.github.javaparser.metamodel.JavaParserMetaModel.statementMetaModel;
+import static com.github.javaparser.metamodel.JavaParserMetaModel.typeMetaModel;
 
 /**
  * Warning: The content of this class is partially or completely generated - manual edits risk being overwritten.
@@ -337,5 +346,6 @@ public final class MvelMetaModel {
         initializeNodeMetaModels();
         initializePropertyMetaModels();
         initializeConstructorParameters();
+        MetaModelRegistry.getInstance().register("mvel", nodeMetaModels);
     }
 }

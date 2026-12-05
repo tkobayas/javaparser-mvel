@@ -20,12 +20,18 @@
  */
 package com.github.javaparser.metamodel;
 
+import com.github.javaparser.ast.Generated;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
-import static com.github.javaparser.metamodel.JavaParserMetaModel.*;
-import static com.github.javaparser.metamodel.MvelMetaModel.*;
-import com.github.javaparser.ast.Generated;
+
+import static com.github.javaparser.metamodel.JavaParserMetaModel.bodyDeclarationMetaModel;
+import static com.github.javaparser.metamodel.JavaParserMetaModel.nodeMetaModel;
+import static com.github.javaparser.metamodel.JavaParserMetaModel.simpleNameMetaModel;
+import static com.github.javaparser.metamodel.JavaParserMetaModel.statementMetaModel;
+import static com.github.javaparser.metamodel.JavaParserMetaModel.typeDeclarationMetaModel;
+import static com.github.javaparser.metamodel.MvelMetaModel.oOPathExprMetaModel;
 
 /**
  * Warning: The content of this class is partially or completely generated - manual edits risk being overwritten.
@@ -109,5 +115,6 @@ public final class DrlMetaModel {
         initializeNodeMetaModels();
         initializePropertyMetaModels();
         initializeConstructorParameters();
+        MetaModelRegistry.getInstance().register("drl", nodeMetaModels);
     }
 }
