@@ -11,6 +11,8 @@ import static com.github.javaparser.utils.Utils.assertNotNull;
 import com.github.javaparser.ast.Node;
 import com.github.javaparser.ast.visitor.CloneVisitor;
 import com.github.javaparser.ast.Generated;
+import com.github.javaparser.metamodel.MapCreationLiteralExpressionMetaModel;
+import com.github.javaparser.metamodel.MvelMetaModel;
 
 public class MapCreationLiteralExpression extends Expression {
 
@@ -92,8 +94,13 @@ public class MapCreationLiteralExpression extends Expression {
     }
 
     @Override
-    @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
+    @Generated("com.github.javaparser.generator.core.node.ExtensionNodeMethodsGenerator")
     public MapCreationLiteralExpression clone() {
         return (MapCreationLiteralExpression) accept(CloneVisitor.create(), null);
+    }
+
+    @Override
+    public MapCreationLiteralExpressionMetaModel getMetaModel() {
+        return MvelMetaModel.mapCreationLiteralExpressionMetaModel;
     }
 }

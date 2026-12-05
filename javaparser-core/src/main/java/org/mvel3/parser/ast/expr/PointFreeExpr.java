@@ -29,6 +29,8 @@ import static com.github.javaparser.utils.Utils.assertNotNull;
 import com.github.javaparser.ast.Node;
 import com.github.javaparser.ast.visitor.CloneVisitor;
 import com.github.javaparser.ast.Generated;
+import com.github.javaparser.metamodel.PointFreeExprMetaModel;
+import com.github.javaparser.metamodel.MvelMetaModel;
 
 public class PointFreeExpr extends Expression {
 
@@ -289,8 +291,13 @@ public class PointFreeExpr extends Expression {
     }
 
     @Override
-    @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
+    @Generated("com.github.javaparser.generator.core.node.ExtensionNodeMethodsGenerator")
     public PointFreeExpr clone() {
         return (PointFreeExpr) accept(CloneVisitor.create(), null);
+    }
+
+    @Override
+    public PointFreeExprMetaModel getMetaModel() {
+        return MvelMetaModel.pointFreeExprMetaModel;
     }
 }

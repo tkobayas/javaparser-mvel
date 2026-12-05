@@ -36,6 +36,8 @@ import com.github.javaparser.resolution.declarations.ResolvedValueDeclaration;
 import java.util.Optional;
 import com.github.javaparser.ast.visitor.CloneVisitor;
 import com.github.javaparser.ast.Node;
+import com.github.javaparser.metamodel.DrlNameExprMetaModel;
+import com.github.javaparser.metamodel.MvelMetaModel;
 
 /**
  * Whenever a SimpleName is used in an expression, it is wrapped in DrlNameExpr.
@@ -101,8 +103,13 @@ public class DrlNameExpr extends NameExpr implements NodeWithSimpleName<NameExpr
     }
 
     @Override
-    @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
+    @Generated("com.github.javaparser.generator.core.node.ExtensionNodeMethodsGenerator")
     public DrlNameExpr clone() {
         return (DrlNameExpr) accept(CloneVisitor.create(), null);
+    }
+
+    @Override
+    public DrlNameExprMetaModel getMetaModel() {
+        return MvelMetaModel.drlNameExprMetaModel;
     }
 }

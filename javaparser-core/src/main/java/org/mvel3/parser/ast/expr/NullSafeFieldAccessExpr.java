@@ -45,6 +45,7 @@ import com.github.javaparser.resolution.UnsolvedSymbolException;
 import com.github.javaparser.resolution.declarations.ResolvedValueDeclaration;
 import static com.github.javaparser.utils.Utils.assertNotNull;
 import com.github.javaparser.metamodel.NullSafeFieldAccessExprMetaModel;
+import com.github.javaparser.metamodel.MvelMetaModel;
 
 public class NullSafeFieldAccessExpr extends Expression implements NodeWithSimpleName<NullSafeFieldAccessExpr>, NodeWithTypeArguments<NullSafeFieldAccessExpr>, NodeWithScope<NullSafeFieldAccessExpr>, Resolvable<ResolvedValueDeclaration> {
 
@@ -258,8 +259,13 @@ public class NullSafeFieldAccessExpr extends Expression implements NodeWithSimpl
     }
 
     @Override
-    @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
+    @Generated("com.github.javaparser.generator.core.node.ExtensionNodeMethodsGenerator")
     public NullSafeFieldAccessExpr clone() {
         return (NullSafeFieldAccessExpr) accept(CloneVisitor.create(), null);
+    }
+
+    @Override
+    public NullSafeFieldAccessExprMetaModel getMetaModel() {
+        return MvelMetaModel.nullSafeFieldAccessExprMetaModel;
     }
 }

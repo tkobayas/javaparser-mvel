@@ -28,6 +28,8 @@ import static com.github.javaparser.utils.Utils.assertNotNull;
 import com.github.javaparser.ast.Node;
 import com.github.javaparser.ast.visitor.CloneVisitor;
 import com.github.javaparser.ast.Generated;
+import com.github.javaparser.metamodel.DrlxExpressionMetaModel;
+import com.github.javaparser.metamodel.MvelMetaModel;
 
 public class DrlxExpression extends Expression {
 
@@ -119,8 +121,13 @@ public class DrlxExpression extends Expression {
     }
 
     @Override
-    @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
+    @Generated("com.github.javaparser.generator.core.node.ExtensionNodeMethodsGenerator")
     public DrlxExpression clone() {
         return (DrlxExpression) accept(CloneVisitor.create(), null);
+    }
+
+    @Override
+    public DrlxExpressionMetaModel getMetaModel() {
+        return MvelMetaModel.drlxExpressionMetaModel;
     }
 }

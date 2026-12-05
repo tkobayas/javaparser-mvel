@@ -13,6 +13,8 @@ import com.github.javaparser.ast.visitor.GenericVisitor;
 import com.github.javaparser.ast.visitor.VoidVisitor;
 import java.util.Optional;
 import static com.github.javaparser.utils.Utils.assertNotNull;
+import com.github.javaparser.metamodel.CompactWithExpressionMetaModel;
+import com.github.javaparser.metamodel.MvelMetaModel;
 
 public class CompactWithExpression extends Expression {
 
@@ -113,5 +115,15 @@ public class CompactWithExpression extends Expression {
             return true;
         }
         return super.replace(node, replacementNode);
+    }
+
+    @Override
+    public CompactWithExpressionMetaModel getMetaModel() {
+        return MvelMetaModel.compactWithExpressionMetaModel;
+    }
+
+    @Override
+    public CompactWithExpression clone() {
+        return (CompactWithExpression) accept(CloneVisitor.create(), null);
     }
 }

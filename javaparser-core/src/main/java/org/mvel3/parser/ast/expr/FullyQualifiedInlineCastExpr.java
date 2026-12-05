@@ -25,6 +25,8 @@ import static com.github.javaparser.utils.Utils.assertNotNull;
 import com.github.javaparser.ast.Node;
 import com.github.javaparser.ast.visitor.CloneVisitor;
 import com.github.javaparser.ast.Generated;
+import com.github.javaparser.metamodel.FullyQualifiedInlineCastExprMetaModel;
+import com.github.javaparser.metamodel.MvelMetaModel;
 
 public class FullyQualifiedInlineCastExpr extends Expression {
 
@@ -115,8 +117,13 @@ public class FullyQualifiedInlineCastExpr extends Expression {
     }
 
     @Override
-    @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
+    @Generated("com.github.javaparser.generator.core.node.ExtensionNodeMethodsGenerator")
     public FullyQualifiedInlineCastExpr clone() {
         return (FullyQualifiedInlineCastExpr) accept(CloneVisitor.create(), null);
+    }
+
+    @Override
+    public FullyQualifiedInlineCastExprMetaModel getMetaModel() {
+        return MvelMetaModel.fullyQualifiedInlineCastExprMetaModel;
     }
 }

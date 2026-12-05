@@ -36,6 +36,8 @@ import com.github.javaparser.printer.Stringable;
 import static com.github.javaparser.utils.Utils.assertNotNull;
 import java.util.Optional;
 import com.github.javaparser.ast.Generated;
+import com.github.javaparser.metamodel.HalfBinaryExprMetaModel;
+import com.github.javaparser.metamodel.MvelMetaModel;
 
 public class HalfBinaryExpr extends Expression {
 
@@ -160,8 +162,13 @@ public class HalfBinaryExpr extends Expression {
     }
 
     @Override
-    @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
+    @Generated("com.github.javaparser.generator.core.node.ExtensionNodeMethodsGenerator")
     public HalfBinaryExpr clone() {
         return (HalfBinaryExpr) accept(CloneVisitor.create(), null);
+    }
+
+    @Override
+    public HalfBinaryExprMetaModel getMetaModel() {
+        return MvelMetaModel.halfBinaryExprMetaModel;
     }
 }

@@ -97,6 +97,9 @@ public class CoreGenerator {
         new ExtensionTypeCastingGenerator(sourceRoot, sourceRoot, extensionPkg, "MvelExpressions", mvelNodes).generate();
         new ExtensionTypeCastingGenerator(sourceRoot, sourceRoot, extensionPkg, "DrlExpressions", drlNodes).generate();
 
+        new ExtensionNodeMethodsGenerator(sourceRoot, mvelNodes, "MvelMetaModel").generate();
+        new ExtensionNodeMethodsGenerator(sourceRoot, drlNodes, "DrlMetaModel").generate();
+
         sourceRoot.saveAll();
     }
 

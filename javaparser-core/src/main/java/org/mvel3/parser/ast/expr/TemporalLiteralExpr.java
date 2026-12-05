@@ -28,6 +28,8 @@ import com.github.javaparser.ast.visitor.VoidVisitor;
 import java.util.Optional;
 import static com.github.javaparser.utils.Utils.assertNotNull;
 import com.github.javaparser.ast.Generated;
+import com.github.javaparser.metamodel.TemporalLiteralExprMetaModel;
+import com.github.javaparser.metamodel.MvelMetaModel;
 
 public class TemporalLiteralExpr extends LiteralExpr {
 
@@ -109,8 +111,13 @@ public class TemporalLiteralExpr extends LiteralExpr {
     }
 
     @Override
-    @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
+    @Generated("com.github.javaparser.generator.core.node.ExtensionNodeMethodsGenerator")
     public TemporalLiteralExpr clone() {
         return (TemporalLiteralExpr) accept(CloneVisitor.create(), null);
+    }
+
+    @Override
+    public TemporalLiteralExprMetaModel getMetaModel() {
+        return MvelMetaModel.temporalLiteralExprMetaModel;
     }
 }

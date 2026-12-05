@@ -10,6 +10,8 @@ import static com.github.javaparser.utils.Utils.assertNotNull;
 import com.github.javaparser.ast.Node;
 import com.github.javaparser.ast.visitor.CloneVisitor;
 import com.github.javaparser.ast.Generated;
+import com.github.javaparser.metamodel.MapCreationLiteralExpressionKeyValuePairMetaModel;
+import com.github.javaparser.metamodel.MvelMetaModel;
 
 public class MapCreationLiteralExpressionKeyValuePair extends Expression {
 
@@ -99,8 +101,13 @@ public class MapCreationLiteralExpressionKeyValuePair extends Expression {
     }
 
     @Override
-    @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
+    @Generated("com.github.javaparser.generator.core.node.ExtensionNodeMethodsGenerator")
     public MapCreationLiteralExpressionKeyValuePair clone() {
         return (MapCreationLiteralExpressionKeyValuePair) accept(CloneVisitor.create(), null);
+    }
+
+    @Override
+    public MapCreationLiteralExpressionKeyValuePairMetaModel getMetaModel() {
+        return MvelMetaModel.mapCreationLiteralExpressionKeyValuePairMetaModel;
     }
 }

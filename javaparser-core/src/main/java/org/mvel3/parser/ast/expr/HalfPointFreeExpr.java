@@ -35,6 +35,8 @@ import static com.github.javaparser.utils.Utils.assertNotNull;
 import com.github.javaparser.ast.Node;
 import com.github.javaparser.ast.visitor.CloneVisitor;
 import com.github.javaparser.ast.Generated;
+import com.github.javaparser.metamodel.HalfPointFreeExprMetaModel;
+import com.github.javaparser.metamodel.MvelMetaModel;
 
 public class HalfPointFreeExpr extends Expression {
 
@@ -269,8 +271,13 @@ public class HalfPointFreeExpr extends Expression {
     }
 
     @Override
-    @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
+    @Generated("com.github.javaparser.generator.core.node.ExtensionNodeMethodsGenerator")
     public HalfPointFreeExpr clone() {
         return (HalfPointFreeExpr) accept(CloneVisitor.create(), null);
+    }
+
+    @Override
+    public HalfPointFreeExprMetaModel getMetaModel() {
+        return MvelMetaModel.halfPointFreeExprMetaModel;
     }
 }

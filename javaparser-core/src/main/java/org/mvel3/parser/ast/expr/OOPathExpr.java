@@ -28,6 +28,8 @@ import static com.github.javaparser.utils.Utils.assertNotNull;
 import com.github.javaparser.ast.Node;
 import com.github.javaparser.ast.visitor.CloneVisitor;
 import com.github.javaparser.ast.Generated;
+import com.github.javaparser.metamodel.OOPathExprMetaModel;
+import com.github.javaparser.metamodel.MvelMetaModel;
 
 public class OOPathExpr extends Expression {
 
@@ -109,8 +111,13 @@ public class OOPathExpr extends Expression {
     }
 
     @Override
-    @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
+    @Generated("com.github.javaparser.generator.core.node.ExtensionNodeMethodsGenerator")
     public OOPathExpr clone() {
         return (OOPathExpr) accept(CloneVisitor.create(), null);
+    }
+
+    @Override
+    public OOPathExprMetaModel getMetaModel() {
+        return MvelMetaModel.oOPathExprMetaModel;
     }
 }

@@ -24,6 +24,8 @@ import static com.github.javaparser.utils.Utils.assertNotNull;
 import com.github.javaparser.ast.Node;
 import com.github.javaparser.ast.visitor.CloneVisitor;
 import com.github.javaparser.ast.Generated;
+import com.github.javaparser.metamodel.RuleJoinedPatternsMetaModel;
+import com.github.javaparser.metamodel.DrlMetaModel;
 
 public class RuleJoinedPatterns extends RuleItem {
 
@@ -128,8 +130,13 @@ public class RuleJoinedPatterns extends RuleItem {
     }
 
     @Override
-    @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
+    @Generated("com.github.javaparser.generator.core.node.ExtensionNodeMethodsGenerator")
     public RuleJoinedPatterns clone() {
         return (RuleJoinedPatterns) accept(CloneVisitor.create(), null);
+    }
+
+    @Override
+    public RuleJoinedPatternsMetaModel getMetaModel() {
+        return DrlMetaModel.ruleJoinedPatternsMetaModel;
     }
 }

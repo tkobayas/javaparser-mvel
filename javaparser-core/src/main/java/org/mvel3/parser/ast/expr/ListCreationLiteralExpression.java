@@ -28,6 +28,8 @@ import static com.github.javaparser.utils.Utils.assertNotNull;
 import com.github.javaparser.ast.Node;
 import com.github.javaparser.ast.visitor.CloneVisitor;
 import com.github.javaparser.ast.Generated;
+import com.github.javaparser.metamodel.ListCreationLiteralExpressionMetaModel;
+import com.github.javaparser.metamodel.MvelMetaModel;
 
 public class ListCreationLiteralExpression extends Expression {
 
@@ -109,8 +111,13 @@ public class ListCreationLiteralExpression extends Expression {
     }
 
     @Override
-    @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
+    @Generated("com.github.javaparser.generator.core.node.ExtensionNodeMethodsGenerator")
     public ListCreationLiteralExpression clone() {
         return (ListCreationLiteralExpression) accept(CloneVisitor.create(), null);
+    }
+
+    @Override
+    public ListCreationLiteralExpressionMetaModel getMetaModel() {
+        return MvelMetaModel.listCreationLiteralExpressionMetaModel;
     }
 }

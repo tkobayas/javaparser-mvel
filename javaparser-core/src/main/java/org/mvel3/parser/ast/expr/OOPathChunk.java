@@ -30,6 +30,8 @@ import com.github.javaparser.ast.Node;
 import com.github.javaparser.ast.visitor.CloneVisitor;
 import com.github.javaparser.ast.Generated;
 import com.github.javaparser.metamodel.OptionalProperty;
+import com.github.javaparser.metamodel.OOPathChunkMetaModel;
+import com.github.javaparser.metamodel.MvelMetaModel;
 
 public class OOPathChunk extends Expression {
 
@@ -220,8 +222,13 @@ public class OOPathChunk extends Expression {
     }
 
     @Override
-    @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
+    @Generated("com.github.javaparser.generator.core.node.ExtensionNodeMethodsGenerator")
     public OOPathChunk clone() {
         return (OOPathChunk) accept(CloneVisitor.create(), null);
+    }
+
+    @Override
+    public OOPathChunkMetaModel getMetaModel() {
+        return MvelMetaModel.oOPathChunkMetaModel;
     }
 }

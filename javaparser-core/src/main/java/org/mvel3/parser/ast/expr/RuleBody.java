@@ -26,6 +26,8 @@ import com.github.javaparser.ast.visitor.VoidVisitor;
 import static com.github.javaparser.utils.Utils.assertNotNull;
 import com.github.javaparser.ast.visitor.CloneVisitor;
 import com.github.javaparser.ast.Generated;
+import com.github.javaparser.metamodel.RuleBodyMetaModel;
+import com.github.javaparser.metamodel.DrlMetaModel;
 
 public class RuleBody extends Node {
 
@@ -107,8 +109,13 @@ public class RuleBody extends Node {
     }
 
     @Override
-    @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
+    @Generated("com.github.javaparser.generator.core.node.ExtensionNodeMethodsGenerator")
     public RuleBody clone() {
         return (RuleBody) accept(CloneVisitor.create(), null);
+    }
+
+    @Override
+    public RuleBodyMetaModel getMetaModel() {
+        return DrlMetaModel.ruleBodyMetaModel;
     }
 }

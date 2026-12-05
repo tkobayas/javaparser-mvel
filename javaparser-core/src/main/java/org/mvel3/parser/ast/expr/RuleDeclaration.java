@@ -35,6 +35,8 @@ import static com.github.javaparser.utils.Utils.assertNotNull;
 import com.github.javaparser.ast.Node;
 import com.github.javaparser.ast.visitor.CloneVisitor;
 import com.github.javaparser.ast.Generated;
+import com.github.javaparser.metamodel.RuleDeclarationMetaModel;
+import com.github.javaparser.metamodel.DrlMetaModel;
 
 /**
  * Represents a rule declaration in a DRL (Drools Rule Language) file.
@@ -121,8 +123,13 @@ public class RuleDeclaration extends TypeDeclaration<RuleDeclaration> {
     }
 
     @Override
-    @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
+    @Generated("com.github.javaparser.generator.core.node.ExtensionNodeMethodsGenerator")
     public RuleDeclaration clone() {
         return (RuleDeclaration) accept(CloneVisitor.create(), null);
+    }
+
+    @Override
+    public RuleDeclarationMetaModel getMetaModel() {
+        return DrlMetaModel.ruleDeclarationMetaModel;
     }
 }

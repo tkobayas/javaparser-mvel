@@ -11,6 +11,8 @@ import java.util.Optional;
 import com.github.javaparser.ast.visitor.CloneVisitor;
 import com.github.javaparser.ast.Generated;
 import com.github.javaparser.ast.Node;
+import com.github.javaparser.metamodel.WithStatementMetaModel;
+import com.github.javaparser.metamodel.MvelMetaModel;
 
 public class WithStatement extends AbstractContextStatement<WithStatement, Expression> {
 
@@ -41,8 +43,13 @@ public class WithStatement extends AbstractContextStatement<WithStatement, Expre
     }
 
     @Override
-    @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
+    @Generated("com.github.javaparser.generator.core.node.ExtensionNodeMethodsGenerator")
     public WithStatement clone() {
         return (WithStatement) accept(CloneVisitor.create(), null);
+    }
+
+    @Override
+    public WithStatementMetaModel getMetaModel() {
+        return MvelMetaModel.withStatementMetaModel;
     }
 }

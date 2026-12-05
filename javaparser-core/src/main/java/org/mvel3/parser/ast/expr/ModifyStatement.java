@@ -11,6 +11,8 @@ import java.util.Optional;
 import com.github.javaparser.ast.visitor.CloneVisitor;
 import com.github.javaparser.ast.Generated;
 import com.github.javaparser.ast.Node;
+import com.github.javaparser.metamodel.ModifyStatementMetaModel;
+import com.github.javaparser.metamodel.MvelMetaModel;
 
 public class ModifyStatement extends AbstractContextStatement<ModifyStatement, Expression> {
 
@@ -41,8 +43,13 @@ public class ModifyStatement extends AbstractContextStatement<ModifyStatement, E
     }
 
     @Override
-    @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
+    @Generated("com.github.javaparser.generator.core.node.ExtensionNodeMethodsGenerator")
     public ModifyStatement clone() {
         return (ModifyStatement) accept(CloneVisitor.create(), null);
+    }
+
+    @Override
+    public ModifyStatementMetaModel getMetaModel() {
+        return MvelMetaModel.modifyStatementMetaModel;
     }
 }

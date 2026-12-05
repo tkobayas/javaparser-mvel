@@ -37,6 +37,8 @@ import com.github.javaparser.ast.visitor.VoidVisitor;
 import java.util.Optional;
 import com.github.javaparser.ast.Generated;
 import com.github.javaparser.ast.Node;
+import com.github.javaparser.metamodel.BigIntegerLiteralExprMetaModel;
+import com.github.javaparser.metamodel.MvelMetaModel;
 
 public class BigIntegerLiteralExpr extends LiteralStringValueExpr {
 
@@ -101,8 +103,13 @@ public class BigIntegerLiteralExpr extends LiteralStringValueExpr {
     }
 
     @Override
-    @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
+    @Generated("com.github.javaparser.generator.core.node.ExtensionNodeMethodsGenerator")
     public BigIntegerLiteralExpr clone() {
         return (BigIntegerLiteralExpr) accept(CloneVisitor.create(), null);
+    }
+
+    @Override
+    public BigIntegerLiteralExprMetaModel getMetaModel() {
+        return MvelMetaModel.bigIntegerLiteralExprMetaModel;
     }
 }

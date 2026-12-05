@@ -2,6 +2,7 @@ package org.mvel3.parser.ast.expr;
 
 import com.github.javaparser.TokenRange;
 import com.github.javaparser.ast.AllFieldsConstructor;
+import com.github.javaparser.ast.Generated;
 import com.github.javaparser.ast.Node;
 import com.github.javaparser.ast.NodeList;
 import com.github.javaparser.ast.expr.Expression;
@@ -77,7 +78,9 @@ public class InfixOperatorExpr extends Expression {
             return this;
         }
         notifyPropertyChange(ObservableProperty.LEFT, this.left, left);
-        if (this.left != null) {this.left.setParentNode(null);}
+        if (this.left != null) {
+            this.left.setParentNode(null);
+        }
         this.left = left;
         setAsParentNodeOf(left);
         return this;
@@ -89,7 +92,9 @@ public class InfixOperatorExpr extends Expression {
             return this;
         }
         notifyPropertyChange(ObservableProperty.RIGHT, this.right, right);
-        if (this.right != null) {this.right.setParentNode(null);}
+        if (this.right != null) {
+            this.right.setParentNode(null);
+        }
         this.right = right;
         setAsParentNodeOf(right);
         return this;
@@ -101,7 +106,9 @@ public class InfixOperatorExpr extends Expression {
             return this;
         }
         notifyPropertyChange(ObservableProperty.OPERATOR, this.operator, operator);
-        if (this.operator != null) {this.operator.setParentNode(null);}
+        if (this.operator != null) {
+            this.operator.setParentNode(null);
+        }
         this.operator = operator;
         setAsParentNodeOf(operator);
         return this;
@@ -113,7 +120,9 @@ public class InfixOperatorExpr extends Expression {
             return this;
         }
         notifyPropertyChange(ObservableProperty.ARGUMENTS, this.arguments, arguments);
-        if (this.arguments != null) {this.arguments.setParentNode(null);}
+        if (this.arguments != null) {
+            this.arguments.setParentNode(null);
+        }
         this.arguments = arguments;
         setAsParentNodeOf(arguments);
         return this;
@@ -123,14 +132,15 @@ public class InfixOperatorExpr extends Expression {
         if (imperfect == this.imperfect) {
             return this;
         }
-        notifyPropertyChange(ObservableProperty.IMPERFECT, this.imperfect, imperfect);
         this.imperfect = imperfect;
         return this;
     }
 
     @Override
     public boolean remove(Node node) {
-        if (node == null) {return false;}
+        if (node == null) {
+            return false;
+        }
         for (int i = 0; i < arguments.size(); i++) {
             if (arguments.get(i) == node) {
                 arguments.remove(i);
@@ -142,7 +152,9 @@ public class InfixOperatorExpr extends Expression {
 
     @Override
     public boolean replace(Node node, Node replacementNode) {
-        if (node == null) {return false;}
+        if (node == null) {
+            return false;
+        }
         if (node == left) {
             setLeft((Expression) replacementNode);
             return true;
@@ -165,11 +177,13 @@ public class InfixOperatorExpr extends Expression {
     }
 
     @Override
+    @Generated("com.github.javaparser.generator.core.node.ExtensionNodeMethodsGenerator")
     public InfixOperatorExpr clone() {
         return (InfixOperatorExpr) accept(CloneVisitor.create(), null);
     }
 
     @Override
+    @Generated("com.github.javaparser.generator.core.node.ExtensionNodeMethodsGenerator")
     public InfixOperatorExprMetaModel getMetaModel() {
         return MvelMetaModel.infixOperatorExprMetaModel;
     }

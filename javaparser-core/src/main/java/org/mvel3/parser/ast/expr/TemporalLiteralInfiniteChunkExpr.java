@@ -27,6 +27,8 @@ import static com.github.javaparser.utils.Utils.assertNotNull;
 import com.github.javaparser.ast.visitor.CloneVisitor;
 import com.github.javaparser.ast.Generated;
 import com.github.javaparser.ast.Node;
+import com.github.javaparser.metamodel.TemporalLiteralInfiniteChunkExprMetaModel;
+import com.github.javaparser.metamodel.MvelMetaModel;
 
 public class TemporalLiteralInfiniteChunkExpr extends TemporalChunkExpr {
 
@@ -97,8 +99,13 @@ public class TemporalLiteralInfiniteChunkExpr extends TemporalChunkExpr {
     }
 
     @Override
-    @Generated("com.github.javaparser.generator.core.node.CloneGenerator")
+    @Generated("com.github.javaparser.generator.core.node.ExtensionNodeMethodsGenerator")
     public TemporalLiteralInfiniteChunkExpr clone() {
         return (TemporalLiteralInfiniteChunkExpr) accept(CloneVisitor.create(), null);
+    }
+
+    @Override
+    public TemporalLiteralInfiniteChunkExprMetaModel getMetaModel() {
+        return MvelMetaModel.temporalLiteralInfiniteChunkExprMetaModel;
     }
 }
