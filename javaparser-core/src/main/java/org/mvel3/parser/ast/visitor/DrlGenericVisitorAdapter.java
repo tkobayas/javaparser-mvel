@@ -1,6 +1,6 @@
 package org.mvel3.parser.ast.visitor;
 
-import org.mvel3.parser.ast.visitor.MvelGenericVisitorAdapter;
+import com.github.javaparser.ast.Node;
 import org.mvel3.parser.ast.expr.RuleBody;
 import org.mvel3.parser.ast.expr.RuleConsequence;
 import org.mvel3.parser.ast.expr.RuleDeclaration;
@@ -8,6 +8,16 @@ import org.mvel3.parser.ast.expr.RuleJoinedPatterns;
 import org.mvel3.parser.ast.expr.RulePattern;
 
 public class DrlGenericVisitorAdapter<R, A> extends MvelGenericVisitorAdapter<R, A> implements DrlGenericVisitor<R, A> {
+    @Override
+    public <N extends Node> R visitExtensionNode(N n, A arg) {
+        if (n instanceof RuleBody) {return visit((RuleBody) n, arg);}
+        if (n instanceof RuleConsequence) {return visit((RuleConsequence) n, arg);}
+        if (n instanceof RuleDeclaration) {return visit((RuleDeclaration) n, arg);}
+        if (n instanceof RuleJoinedPatterns) {return visit((RuleJoinedPatterns) n, arg);}
+        if (n instanceof RulePattern) {return visit((RulePattern) n, arg);}
+        return super.visitExtensionNode(n, arg);
+    }
+
 
     @Override()
     public R visit(RuleBody n, A arg) {
