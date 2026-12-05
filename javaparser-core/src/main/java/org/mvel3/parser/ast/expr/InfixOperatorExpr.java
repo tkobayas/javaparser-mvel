@@ -6,8 +6,13 @@ import com.github.javaparser.ast.Node;
 import com.github.javaparser.ast.NodeList;
 import com.github.javaparser.ast.expr.Expression;
 import com.github.javaparser.ast.expr.SimpleName;
+import com.github.javaparser.ast.observer.ObservableProperty;
+import com.github.javaparser.ast.visitor.CloneVisitor;
 import com.github.javaparser.ast.visitor.GenericVisitor;
 import com.github.javaparser.ast.visitor.VoidVisitor;
+import com.github.javaparser.metamodel.InfixOperatorExprMetaModel;
+import com.github.javaparser.metamodel.MvelMetaModel;
+import static com.github.javaparser.utils.Utils.assertNotNull;
 
 public class InfixOperatorExpr extends Expression {
 
@@ -67,46 +72,65 @@ public class InfixOperatorExpr extends Expression {
     }
 
     public InfixOperatorExpr setLeft(final Expression left) {
-        if (this.left != null)
-            this.left.setParentNode(null);
+        assertNotNull(left);
+        if (left == this.left) {
+            return this;
+        }
+        notifyPropertyChange(ObservableProperty.LEFT, this.left, left);
+        if (this.left != null) {this.left.setParentNode(null);}
         this.left = left;
         setAsParentNodeOf(left);
         return this;
     }
 
     public InfixOperatorExpr setRight(final Expression right) {
-        if (this.right != null)
-            this.right.setParentNode(null);
+        assertNotNull(right);
+        if (right == this.right) {
+            return this;
+        }
+        notifyPropertyChange(ObservableProperty.RIGHT, this.right, right);
+        if (this.right != null) {this.right.setParentNode(null);}
         this.right = right;
         setAsParentNodeOf(right);
         return this;
     }
 
     public InfixOperatorExpr setOperator(final SimpleName operator) {
-        if (this.operator != null)
-            this.operator.setParentNode(null);
+        assertNotNull(operator);
+        if (operator == this.operator) {
+            return this;
+        }
+        notifyPropertyChange(ObservableProperty.OPERATOR, this.operator, operator);
+        if (this.operator != null) {this.operator.setParentNode(null);}
         this.operator = operator;
         setAsParentNodeOf(operator);
         return this;
     }
 
     public InfixOperatorExpr setArguments(final NodeList<Expression> arguments) {
-        if (this.arguments != null)
-            this.arguments.setParentNode(null);
+        assertNotNull(arguments);
+        if (arguments == this.arguments) {
+            return this;
+        }
+        notifyPropertyChange(ObservableProperty.ARGUMENTS, this.arguments, arguments);
+        if (this.arguments != null) {this.arguments.setParentNode(null);}
         this.arguments = arguments;
         setAsParentNodeOf(arguments);
         return this;
     }
 
     public InfixOperatorExpr setImperfect(final boolean imperfect) {
+        if (imperfect == this.imperfect) {
+            return this;
+        }
+        notifyPropertyChange(ObservableProperty.IMPERFECT, this.imperfect, imperfect);
         this.imperfect = imperfect;
         return this;
     }
 
     @Override
     public boolean remove(Node node) {
-        if (node == null)
-            return false;
+        if (node == null) {return false;}
         for (int i = 0; i < arguments.size(); i++) {
             if (arguments.get(i) == node) {
                 arguments.remove(i);
@@ -118,8 +142,7 @@ public class InfixOperatorExpr extends Expression {
 
     @Override
     public boolean replace(Node node, Node replacementNode) {
-        if (node == null)
-            return false;
+        if (node == null) {return false;}
         if (node == left) {
             setLeft((Expression) replacementNode);
             return true;
@@ -139,5 +162,15 @@ public class InfixOperatorExpr extends Expression {
             }
         }
         return super.replace(node, replacementNode);
+    }
+
+    @Override
+    public InfixOperatorExpr clone() {
+        return (InfixOperatorExpr) accept(CloneVisitor.create(), null);
+    }
+
+    @Override
+    public InfixOperatorExprMetaModel getMetaModel() {
+        return MvelMetaModel.infixOperatorExprMetaModel;
     }
 }
