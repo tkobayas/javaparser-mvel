@@ -1,6 +1,5 @@
 package com.github.javaparser.symbolsolver.javaparsermodel;
 
-import com.github.javaparser.resolution.Solver;
 import com.github.javaparser.resolution.TypeSolver;
 import com.github.javaparser.resolution.UnsolvedSymbolException;
 import com.github.javaparser.resolution.model.Value;
