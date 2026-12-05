@@ -19,24 +19,22 @@ package org.mvel3.parser.ast.expr;
 
 import com.github.javaparser.TokenRange;
 import com.github.javaparser.ast.AllFieldsConstructor;
+import com.github.javaparser.ast.Generated;
 import com.github.javaparser.ast.Modifier;
+import com.github.javaparser.ast.Node;
 import com.github.javaparser.ast.NodeList;
 import com.github.javaparser.ast.body.BodyDeclaration;
 import com.github.javaparser.ast.body.TypeDeclaration;
 import com.github.javaparser.ast.expr.AnnotationExpr;
 import com.github.javaparser.ast.expr.SimpleName;
+import com.github.javaparser.ast.visitor.CloneVisitor;
 import com.github.javaparser.ast.visitor.GenericVisitor;
 import com.github.javaparser.ast.visitor.VoidVisitor;
-import com.github.javaparser.resolution.declarations.ResolvedReferenceTypeDeclaration;
-import org.mvel3.parser.ast.visitor.DrlVoidVisitor;
-import org.mvel3.parser.ast.visitor.DrlVoidVisitorAdapter;
-import java.util.Optional;
-import static com.github.javaparser.utils.Utils.assertNotNull;
-import com.github.javaparser.ast.Node;
-import com.github.javaparser.ast.visitor.CloneVisitor;
-import com.github.javaparser.ast.Generated;
-import com.github.javaparser.metamodel.RuleDeclarationMetaModel;
 import com.github.javaparser.metamodel.DrlMetaModel;
+import com.github.javaparser.metamodel.RuleDeclarationMetaModel;
+import com.github.javaparser.resolution.declarations.ResolvedReferenceTypeDeclaration;
+
+import static com.github.javaparser.utils.Utils.assertNotNull;
 
 /**
  * Represents a rule declaration in a DRL (Drools Rule Language) file.
@@ -71,13 +69,6 @@ public class RuleDeclaration extends TypeDeclaration<RuleDeclaration> {
     @Generated("com.github.javaparser.generator.core.node.AcceptGenerator")
     public <R, A> R accept(final GenericVisitor<R, A> v, final A arg) {
         return v.visitExtensionNode(this, arg);
-    }
-
-    public static <A> VoidVisitor<A> getDrlVoidVisitor(VoidVisitor<A> v) {
-        if (!(v instanceof DrlVoidVisitor)) {
-            v = new DrlVoidVisitorAdapter<>(v);
-        }
-        return v;
     }
 
     @Override
