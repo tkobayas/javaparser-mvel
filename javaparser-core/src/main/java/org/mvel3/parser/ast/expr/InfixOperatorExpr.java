@@ -44,12 +44,12 @@ public class InfixOperatorExpr extends Expression {
 
     @Override
     public <R, A> R accept(final GenericVisitor<R, A> v, final A arg) {
-        return v.visit(this, arg);
+        return v.visitExtensionNode(this, arg);
     }
 
     @Override
     public <A> void accept(final VoidVisitor<A> v, final A arg) {
-        v.visit(this, arg);
+        v.visitExtensionNode(this, arg);
     }
 
     public Expression getLeft() {

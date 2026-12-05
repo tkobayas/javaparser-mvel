@@ -70,7 +70,7 @@ public class RuleDeclaration extends TypeDeclaration<RuleDeclaration> {
     @Override
     @Generated("com.github.javaparser.generator.core.node.AcceptGenerator")
     public <R, A> R accept(final GenericVisitor<R, A> v, final A arg) {
-        return v.visit(this, arg);
+        return v.visitExtensionNode(this, arg);
     }
 
     public static <A> VoidVisitor<A> getDrlVoidVisitor(VoidVisitor<A> v) {
@@ -83,7 +83,7 @@ public class RuleDeclaration extends TypeDeclaration<RuleDeclaration> {
     @Override
     @Generated("com.github.javaparser.generator.core.node.AcceptGenerator")
     public <A> void accept(final VoidVisitor<A> v, final A arg) {
-        v.visit(this, arg);
+        v.visitExtensionNode(this, arg);
     }
 
     @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")

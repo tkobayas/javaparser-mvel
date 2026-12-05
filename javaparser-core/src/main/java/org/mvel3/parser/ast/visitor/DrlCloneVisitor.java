@@ -1,24 +1,33 @@
 package org.mvel3.parser.ast.visitor;
 
-import org.mvel3.parser.ast.visitor.MvelCloneVisitor;
-import com.github.javaparser.ast.visitor.Visitable;
+import com.github.javaparser.ast.Modifier;
 import com.github.javaparser.ast.Node;
 import com.github.javaparser.ast.NodeList;
-import com.github.javaparser.ast.comments.Comment;
-import org.mvel3.parser.ast.expr.RuleBody;
-import org.mvel3.parser.ast.expr.RuleItem;
-import org.mvel3.parser.ast.expr.RuleConsequence;
-import com.github.javaparser.ast.stmt.Statement;
-import org.mvel3.parser.ast.expr.RuleDeclaration;
 import com.github.javaparser.ast.body.BodyDeclaration;
-import com.github.javaparser.ast.Modifier;
-import com.github.javaparser.ast.expr.SimpleName;
+import com.github.javaparser.ast.comments.Comment;
 import com.github.javaparser.ast.expr.AnnotationExpr;
+import com.github.javaparser.ast.expr.SimpleName;
+import com.github.javaparser.ast.stmt.Statement;
+import com.github.javaparser.ast.visitor.Visitable;
+import org.mvel3.parser.ast.expr.OOPathExpr;
+import org.mvel3.parser.ast.expr.RuleBody;
+import org.mvel3.parser.ast.expr.RuleConsequence;
+import org.mvel3.parser.ast.expr.RuleDeclaration;
+import org.mvel3.parser.ast.expr.RuleItem;
 import org.mvel3.parser.ast.expr.RuleJoinedPatterns;
 import org.mvel3.parser.ast.expr.RulePattern;
-import org.mvel3.parser.ast.expr.OOPathExpr;
 
 public class DrlCloneVisitor extends MvelCloneVisitor implements DrlGenericVisitor<Visitable, Object> {
+    @Override
+    public <N extends Node> Visitable visitExtensionNode(N n, Object arg) {
+        if (n instanceof RuleBody) {return visit((RuleBody) n, arg);}
+        if (n instanceof RuleConsequence) {return visit((RuleConsequence) n, arg);}
+        if (n instanceof RuleDeclaration) {return visit((RuleDeclaration) n, arg);}
+        if (n instanceof RuleJoinedPatterns) {return visit((RuleJoinedPatterns) n, arg);}
+        if (n instanceof RulePattern) {return visit((RulePattern) n, arg);}
+        return super.visitExtensionNode(n, arg);
+    }
+
 
     @Override()
     public Visitable visit(RuleBody n, Object arg) {

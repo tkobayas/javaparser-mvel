@@ -1,6 +1,6 @@
 package org.mvel3.parser.ast.visitor;
 
-import org.mvel3.parser.ast.visitor.MvelEqualsVisitor;
+import com.github.javaparser.ast.Node;
 import com.github.javaparser.ast.visitor.Visitable;
 import org.mvel3.parser.ast.expr.RuleBody;
 import org.mvel3.parser.ast.expr.RuleConsequence;
@@ -9,6 +9,16 @@ import org.mvel3.parser.ast.expr.RuleJoinedPatterns;
 import org.mvel3.parser.ast.expr.RulePattern;
 
 public class DrlEqualsVisitor extends MvelEqualsVisitor implements DrlGenericVisitor<Boolean, Visitable> {
+    @Override
+    public <N extends Node> Boolean visitExtensionNode(N n, Visitable arg) {
+        if (n instanceof RuleBody) {return visit((RuleBody) n, arg);}
+        if (n instanceof RuleConsequence) {return visit((RuleConsequence) n, arg);}
+        if (n instanceof RuleDeclaration) {return visit((RuleDeclaration) n, arg);}
+        if (n instanceof RuleJoinedPatterns) {return visit((RuleJoinedPatterns) n, arg);}
+        if (n instanceof RulePattern) {return visit((RulePattern) n, arg);}
+        return super.visitExtensionNode(n, arg);
+    }
+
 
     @Override()
     public Boolean visit(RuleBody n, Visitable arg) {

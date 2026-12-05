@@ -1,43 +1,76 @@
 package org.mvel3.parser.ast.visitor;
 
-import com.github.javaparser.ast.visitor.ModifierVisitor;
-import com.github.javaparser.ast.visitor.Visitable;
 import com.github.javaparser.ast.Node;
 import com.github.javaparser.ast.NodeList;
-import org.mvel3.parser.ast.expr.BigDecimalLiteralExpr;
 import com.github.javaparser.ast.comments.Comment;
+import com.github.javaparser.ast.expr.AssignExpr;
+import com.github.javaparser.ast.expr.Expression;
+import com.github.javaparser.ast.expr.NameExpr;
+import com.github.javaparser.ast.expr.SimpleName;
+import com.github.javaparser.ast.stmt.Statement;
+import com.github.javaparser.ast.type.Type;
+import com.github.javaparser.ast.visitor.ModifierVisitor;
+import com.github.javaparser.ast.visitor.Visitable;
+import org.mvel3.parser.ast.expr.BigDecimalLiteralExpr;
 import org.mvel3.parser.ast.expr.BigIntegerLiteralExpr;
 import org.mvel3.parser.ast.expr.CompactWithExpression;
-import com.github.javaparser.ast.expr.AssignExpr;
-import com.github.javaparser.ast.expr.NameExpr;
 import org.mvel3.parser.ast.expr.DrlNameExpr;
-import com.github.javaparser.ast.expr.SimpleName;
 import org.mvel3.parser.ast.expr.DrlxExpression;
-import com.github.javaparser.ast.expr.Expression;
 import org.mvel3.parser.ast.expr.FullyQualifiedInlineCastExpr;
-import com.github.javaparser.ast.type.Type;
 import org.mvel3.parser.ast.expr.HalfBinaryExpr;
 import org.mvel3.parser.ast.expr.HalfPointFreeExpr;
 import org.mvel3.parser.ast.expr.InfixOperatorExpr;
 import org.mvel3.parser.ast.expr.InlineCastExpr;
-import org.mvel3.parser.ast.expr.ListCreationLiteralExpressionElement;
 import org.mvel3.parser.ast.expr.ListCreationLiteralExpression;
-import org.mvel3.parser.ast.expr.MapCreationLiteralExpressionKeyValuePair;
+import org.mvel3.parser.ast.expr.ListCreationLiteralExpressionElement;
 import org.mvel3.parser.ast.expr.MapCreationLiteralExpression;
+import org.mvel3.parser.ast.expr.MapCreationLiteralExpressionKeyValuePair;
 import org.mvel3.parser.ast.expr.ModifyStatement;
-import com.github.javaparser.ast.stmt.Statement;
 import org.mvel3.parser.ast.expr.NullSafeFieldAccessExpr;
 import org.mvel3.parser.ast.expr.NullSafeMethodCallExpr;
 import org.mvel3.parser.ast.expr.OOPathChunk;
 import org.mvel3.parser.ast.expr.OOPathExpr;
 import org.mvel3.parser.ast.expr.PointFreeExpr;
+import org.mvel3.parser.ast.expr.TemporalChunkExpr;
 import org.mvel3.parser.ast.expr.TemporalLiteralChunkExpr;
 import org.mvel3.parser.ast.expr.TemporalLiteralExpr;
-import org.mvel3.parser.ast.expr.TemporalChunkExpr;
 import org.mvel3.parser.ast.expr.TemporalLiteralInfiniteChunkExpr;
 import org.mvel3.parser.ast.expr.WithStatement;
 
 public class MvelModifierVisitor<A> extends ModifierVisitor<A> implements MvelGenericVisitor<Visitable, A> {
+    @Override
+    public <N extends Node> Visitable visitExtensionNode(N n, A arg) {
+        if (n instanceof BigDecimalLiteralExpr) {return visit((BigDecimalLiteralExpr) n, arg);}
+        if (n instanceof BigIntegerLiteralExpr) {return visit((BigIntegerLiteralExpr) n, arg);}
+        if (n instanceof CompactWithExpression) {return visit((CompactWithExpression) n, arg);}
+        if (n instanceof DrlNameExpr) {return visit((DrlNameExpr) n, arg);}
+        if (n instanceof DrlxExpression) {return visit((DrlxExpression) n, arg);}
+        if (n instanceof FullyQualifiedInlineCastExpr) {return visit((FullyQualifiedInlineCastExpr) n, arg);}
+        if (n instanceof HalfBinaryExpr) {return visit((HalfBinaryExpr) n, arg);}
+        if (n instanceof HalfPointFreeExpr) {return visit((HalfPointFreeExpr) n, arg);}
+        if (n instanceof InfixOperatorExpr) {return visit((InfixOperatorExpr) n, arg);}
+        if (n instanceof InlineCastExpr) {return visit((InlineCastExpr) n, arg);}
+        if (n instanceof ListCreationLiteralExpressionElement) {
+            return visit((ListCreationLiteralExpressionElement) n, arg);
+        }
+        if (n instanceof ListCreationLiteralExpression) {return visit((ListCreationLiteralExpression) n, arg);}
+        if (n instanceof MapCreationLiteralExpressionKeyValuePair) {
+            return visit((MapCreationLiteralExpressionKeyValuePair) n, arg);
+        }
+        if (n instanceof MapCreationLiteralExpression) {return visit((MapCreationLiteralExpression) n, arg);}
+        if (n instanceof ModifyStatement) {return visit((ModifyStatement) n, arg);}
+        if (n instanceof NullSafeFieldAccessExpr) {return visit((NullSafeFieldAccessExpr) n, arg);}
+        if (n instanceof NullSafeMethodCallExpr) {return visit((NullSafeMethodCallExpr) n, arg);}
+        if (n instanceof OOPathChunk) {return visit((OOPathChunk) n, arg);}
+        if (n instanceof OOPathExpr) {return visit((OOPathExpr) n, arg);}
+        if (n instanceof PointFreeExpr) {return visit((PointFreeExpr) n, arg);}
+        if (n instanceof TemporalLiteralChunkExpr) {return visit((TemporalLiteralChunkExpr) n, arg);}
+        if (n instanceof TemporalLiteralExpr) {return visit((TemporalLiteralExpr) n, arg);}
+        if (n instanceof TemporalLiteralInfiniteChunkExpr) {return visit((TemporalLiteralInfiniteChunkExpr) n, arg);}
+        if (n instanceof WithStatement) {return visit((WithStatement) n, arg);}
+        return super.visitExtensionNode(n, arg);
+    }
+
 
     @Override()
     public Visitable visit(BigDecimalLiteralExpr n, A arg) {
