@@ -26,6 +26,7 @@ import com.github.javaparser.ast.visitor.CloneVisitor;
 import com.github.javaparser.ast.Generated;
 import com.github.javaparser.metamodel.RuleJoinedPatternsMetaModel;
 import com.github.javaparser.metamodel.DrlMetaModel;
+import com.github.javaparser.ast.observer.ObservableProperty;
 
 public class RuleJoinedPatterns extends RuleItem {
 
@@ -54,29 +55,29 @@ public class RuleJoinedPatterns extends RuleItem {
         customInitialization();
     }
 
-    @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
+    @Generated("org.mvel3.generator.ExtensionPropertyGenerator")
     public Type getType() {
         return type;
     }
 
-    @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
+    @Generated("org.mvel3.generator.ExtensionPropertyGenerator")
     public NodeList<RuleItem> getItems() {
         return items;
     }
 
     @Override
-    @Generated("com.github.javaparser.generator.core.node.AcceptGenerator")
+    @Generated("org.mvel3.generator.ExtensionAcceptGenerator")
     public <R, A> R accept(final GenericVisitor<R, A> v, final A arg) {
         return v.visitExtensionNode(this, arg);
     }
 
     @Override
-    @Generated("com.github.javaparser.generator.core.node.AcceptGenerator")
+    @Generated("org.mvel3.generator.ExtensionAcceptGenerator")
     public <A> void accept(final VoidVisitor<A> v, final A arg) {
         v.visitExtensionNode(this, arg);
     }
 
-    @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
+    @Generated("org.mvel3.generator.ExtensionPropertyGenerator")
     public RuleJoinedPatterns setItems(final NodeList<RuleItem> items) {
         assertNotNull(items);
         if (items == this.items) {
@@ -89,18 +90,19 @@ public class RuleJoinedPatterns extends RuleItem {
         return this;
     }
 
-    @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
+    @Generated("org.mvel3.generator.ExtensionPropertyGenerator")
     public RuleJoinedPatterns setType(final Type type) {
         assertNotNull(type);
         if (type == this.type) {
             return this;
         }
+        notifyPropertyChange(ObservableProperty.TYPE, this.type, type);
         this.type = type;
         return this;
     }
 
     @Override
-    @Generated("com.github.javaparser.generator.core.node.RemoveMethodGenerator")
+    @Generated("org.mvel3.generator.ExtensionRemoveMethodGenerator")
     public boolean remove(Node node) {
         if (node == null) {
             return false;
@@ -115,7 +117,7 @@ public class RuleJoinedPatterns extends RuleItem {
     }
 
     @Override
-    @Generated("com.github.javaparser.generator.core.node.ReplaceMethodGenerator")
+    @Generated("org.mvel3.generator.ExtensionReplaceMethodGenerator")
     public boolean replace(Node node, Node replacementNode) {
         if (node == null) {
             return false;
@@ -130,12 +132,13 @@ public class RuleJoinedPatterns extends RuleItem {
     }
 
     @Override
-    @Generated("com.github.javaparser.generator.core.node.ExtensionNodeMethodsGenerator")
+    @Generated("org.mvel3.generator.ExtensionNodeMethodsGenerator")
     public RuleJoinedPatterns clone() {
         return (RuleJoinedPatterns) accept(CloneVisitor.create(), null);
     }
 
     @Override
+    @Generated("org.mvel3.generator.ExtensionNodeMethodsGenerator")
     public RuleJoinedPatternsMetaModel getMetaModel() {
         return DrlMetaModel.ruleJoinedPatternsMetaModel;
     }

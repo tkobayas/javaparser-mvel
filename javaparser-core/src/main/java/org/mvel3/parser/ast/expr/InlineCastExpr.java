@@ -39,6 +39,7 @@ import com.github.javaparser.ast.visitor.VoidVisitor;
 import static com.github.javaparser.utils.Utils.assertNotNull;
 import com.github.javaparser.metamodel.InlineCastExprMetaModel;
 import com.github.javaparser.metamodel.MvelMetaModel;
+import com.github.javaparser.ast.observer.ObservableProperty;
 
 public class InlineCastExpr extends Expression implements NodeWithType<InlineCastExpr, Type>, NodeWithExpression<InlineCastExpr> {
 
@@ -66,22 +67,23 @@ public class InlineCastExpr extends Expression implements NodeWithType<InlineCas
         customInitialization();
     }
 
-    @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
+    @Generated("org.mvel3.generator.ExtensionPropertyGenerator")
     public Expression getExpression() {
         return expression;
     }
 
-    @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
+    @Generated("org.mvel3.generator.ExtensionPropertyGenerator")
     public Type getType() {
         return type;
     }
 
-    @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
+    @Generated("org.mvel3.generator.ExtensionPropertyGenerator")
     public InlineCastExpr setExpression(final Expression expression) {
         assertNotNull(expression);
         if (expression == this.expression) {
             return this;
         }
+        notifyPropertyChange(ObservableProperty.EXPRESSION, this.expression, expression);
         if (this.expression != null)
             this.expression.setParentNode(null);
         this.expression = expression;
@@ -89,12 +91,13 @@ public class InlineCastExpr extends Expression implements NodeWithType<InlineCas
         return this;
     }
 
-    @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
+    @Generated("org.mvel3.generator.ExtensionPropertyGenerator")
     public InlineCastExpr setType(final Type type) {
         assertNotNull(type);
         if (type == this.type) {
             return this;
         }
+        notifyPropertyChange(ObservableProperty.TYPE, this.type, type);
         if (this.type != null)
             this.type.setParentNode(null);
         this.type = type;
@@ -103,7 +106,7 @@ public class InlineCastExpr extends Expression implements NodeWithType<InlineCas
     }
 
     @Override
-    @Generated("com.github.javaparser.generator.core.node.ReplaceMethodGenerator")
+    @Generated("org.mvel3.generator.ExtensionReplaceMethodGenerator")
     public boolean replace(Node node, Node replacementNode) {
         if (node == null) {
             return false;
@@ -120,24 +123,25 @@ public class InlineCastExpr extends Expression implements NodeWithType<InlineCas
     }
 
     @Override
-    @Generated("com.github.javaparser.generator.core.node.AcceptGenerator")
+    @Generated("org.mvel3.generator.ExtensionAcceptGenerator")
     public <R, A> R accept(final GenericVisitor<R, A> v, final A arg) {
         return v.visitExtensionNode(this, arg);
     }
 
     @Override
-    @Generated("com.github.javaparser.generator.core.node.AcceptGenerator")
+    @Generated("org.mvel3.generator.ExtensionAcceptGenerator")
     public <A> void accept(final VoidVisitor<A> v, final A arg) {
         v.visitExtensionNode(this, arg);
     }
 
     @Override
-    @Generated("com.github.javaparser.generator.core.node.ExtensionNodeMethodsGenerator")
+    @Generated("org.mvel3.generator.ExtensionNodeMethodsGenerator")
     public InlineCastExpr clone() {
         return (InlineCastExpr) accept(CloneVisitor.create(), null);
     }
 
     @Override
+    @Generated("org.mvel3.generator.ExtensionNodeMethodsGenerator")
     public InlineCastExprMetaModel getMetaModel() {
         return MvelMetaModel.inlineCastExprMetaModel;
     }

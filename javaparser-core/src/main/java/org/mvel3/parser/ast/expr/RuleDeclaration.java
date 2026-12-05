@@ -33,7 +33,6 @@ import com.github.javaparser.ast.visitor.VoidVisitor;
 import com.github.javaparser.metamodel.DrlMetaModel;
 import com.github.javaparser.metamodel.RuleDeclarationMetaModel;
 import com.github.javaparser.resolution.declarations.ResolvedReferenceTypeDeclaration;
-
 import static com.github.javaparser.utils.Utils.assertNotNull;
 
 /**
@@ -66,18 +65,18 @@ public class RuleDeclaration extends TypeDeclaration<RuleDeclaration> {
     }
 
     @Override
-    @Generated("com.github.javaparser.generator.core.node.AcceptGenerator")
+    @Generated("org.mvel3.generator.ExtensionAcceptGenerator")
     public <R, A> R accept(final GenericVisitor<R, A> v, final A arg) {
         return v.visitExtensionNode(this, arg);
     }
 
     @Override
-    @Generated("com.github.javaparser.generator.core.node.AcceptGenerator")
+    @Generated("org.mvel3.generator.ExtensionAcceptGenerator")
     public <A> void accept(final VoidVisitor<A> v, final A arg) {
         v.visitExtensionNode(this, arg);
     }
 
-    @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
+    @Generated("org.mvel3.generator.ExtensionPropertyGenerator")
     public RuleBody getRuleBody() {
         return ruleBody;
     }
@@ -87,7 +86,7 @@ public class RuleDeclaration extends TypeDeclaration<RuleDeclaration> {
         return null;
     }
 
-    @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
+    @Generated("org.mvel3.generator.ExtensionPropertyGenerator")
     public RuleDeclaration setRuleBody(final RuleBody ruleBody) {
         assertNotNull(ruleBody);
         if (ruleBody == this.ruleBody) {
@@ -101,7 +100,7 @@ public class RuleDeclaration extends TypeDeclaration<RuleDeclaration> {
     }
 
     @Override
-    @Generated("com.github.javaparser.generator.core.node.ReplaceMethodGenerator")
+    @Generated("org.mvel3.generator.ExtensionReplaceMethodGenerator")
     public boolean replace(Node node, Node replacementNode) {
         if (node == null) {
             return false;
@@ -114,12 +113,13 @@ public class RuleDeclaration extends TypeDeclaration<RuleDeclaration> {
     }
 
     @Override
-    @Generated("com.github.javaparser.generator.core.node.ExtensionNodeMethodsGenerator")
+    @Generated("org.mvel3.generator.ExtensionNodeMethodsGenerator")
     public RuleDeclaration clone() {
         return (RuleDeclaration) accept(CloneVisitor.create(), null);
     }
 
     @Override
+    @Generated("org.mvel3.generator.ExtensionNodeMethodsGenerator")
     public RuleDeclarationMetaModel getMetaModel() {
         return DrlMetaModel.ruleDeclarationMetaModel;
     }

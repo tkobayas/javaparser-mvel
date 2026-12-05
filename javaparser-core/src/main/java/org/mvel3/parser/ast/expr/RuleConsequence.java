@@ -28,6 +28,7 @@ import com.github.javaparser.ast.visitor.CloneVisitor;
 import com.github.javaparser.ast.Generated;
 import com.github.javaparser.metamodel.RuleConsequenceMetaModel;
 import com.github.javaparser.metamodel.DrlMetaModel;
+import com.github.javaparser.ast.observer.ObservableProperty;
 
 public class RuleConsequence extends RuleItem {
 
@@ -48,29 +49,30 @@ public class RuleConsequence extends RuleItem {
         customInitialization();
     }
 
-    @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
+    @Generated("org.mvel3.generator.ExtensionPropertyGenerator")
     public Statement getStatement() {
         return statement;
     }
 
     @Override
-    @Generated("com.github.javaparser.generator.core.node.AcceptGenerator")
+    @Generated("org.mvel3.generator.ExtensionAcceptGenerator")
     public <R, A> R accept(final GenericVisitor<R, A> v, final A arg) {
         return v.visitExtensionNode(this, arg);
     }
 
     @Override
-    @Generated("com.github.javaparser.generator.core.node.AcceptGenerator")
+    @Generated("org.mvel3.generator.ExtensionAcceptGenerator")
     public <A> void accept(final VoidVisitor<A> v, final A arg) {
         v.visitExtensionNode(this, arg);
     }
 
-    @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
+    @Generated("org.mvel3.generator.ExtensionPropertyGenerator")
     public RuleConsequence setStatement(final Statement statement) {
         assertNotNull(statement);
         if (statement == this.statement) {
             return this;
         }
+        notifyPropertyChange(ObservableProperty.STATEMENT, this.statement, statement);
         if (this.statement != null)
             this.statement.setParentNode(null);
         this.statement = statement;
@@ -79,7 +81,7 @@ public class RuleConsequence extends RuleItem {
     }
 
     @Override
-    @Generated("com.github.javaparser.generator.core.node.ReplaceMethodGenerator")
+    @Generated("org.mvel3.generator.ExtensionReplaceMethodGenerator")
     public boolean replace(Node node, Node replacementNode) {
         if (node == null) {
             return false;
@@ -92,12 +94,13 @@ public class RuleConsequence extends RuleItem {
     }
 
     @Override
-    @Generated("com.github.javaparser.generator.core.node.ExtensionNodeMethodsGenerator")
+    @Generated("org.mvel3.generator.ExtensionNodeMethodsGenerator")
     public RuleConsequence clone() {
         return (RuleConsequence) accept(CloneVisitor.create(), null);
     }
 
     @Override
+    @Generated("org.mvel3.generator.ExtensionNodeMethodsGenerator")
     public RuleConsequenceMetaModel getMetaModel() {
         return DrlMetaModel.ruleConsequenceMetaModel;
     }

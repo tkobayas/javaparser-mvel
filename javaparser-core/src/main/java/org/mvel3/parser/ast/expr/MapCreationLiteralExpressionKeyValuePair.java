@@ -12,6 +12,7 @@ import com.github.javaparser.ast.visitor.CloneVisitor;
 import com.github.javaparser.ast.Generated;
 import com.github.javaparser.metamodel.MapCreationLiteralExpressionKeyValuePairMetaModel;
 import com.github.javaparser.metamodel.MvelMetaModel;
+import com.github.javaparser.ast.observer.ObservableProperty;
 
 public class MapCreationLiteralExpressionKeyValuePair extends Expression {
 
@@ -36,28 +37,28 @@ public class MapCreationLiteralExpressionKeyValuePair extends Expression {
     }
 
     @Override
-    @Generated("com.github.javaparser.generator.core.node.AcceptGenerator")
+    @Generated("org.mvel3.generator.ExtensionAcceptGenerator")
     public <R, A> R accept(final GenericVisitor<R, A> v, final A arg) {
         return v.visitExtensionNode(this, arg);
     }
 
     @Override
-    @Generated("com.github.javaparser.generator.core.node.AcceptGenerator")
+    @Generated("org.mvel3.generator.ExtensionAcceptGenerator")
     public <A> void accept(final VoidVisitor<A> v, final A arg) {
         v.visitExtensionNode(this, arg);
     }
 
-    @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
+    @Generated("org.mvel3.generator.ExtensionPropertyGenerator")
     public Expression getKey() {
         return key;
     }
 
-    @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
+    @Generated("org.mvel3.generator.ExtensionPropertyGenerator")
     public Expression getValue() {
         return value;
     }
 
-    @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
+    @Generated("org.mvel3.generator.ExtensionPropertyGenerator")
     public MapCreationLiteralExpressionKeyValuePair setKey(final Expression key) {
         assertNotNull(key);
         if (key == this.key) {
@@ -70,12 +71,13 @@ public class MapCreationLiteralExpressionKeyValuePair extends Expression {
         return this;
     }
 
-    @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
+    @Generated("org.mvel3.generator.ExtensionPropertyGenerator")
     public MapCreationLiteralExpressionKeyValuePair setValue(final Expression value) {
         assertNotNull(value);
         if (value == this.value) {
             return this;
         }
+        notifyPropertyChange(ObservableProperty.VALUE, this.value, value);
         if (this.value != null)
             this.value.setParentNode(null);
         this.value = value;
@@ -84,7 +86,7 @@ public class MapCreationLiteralExpressionKeyValuePair extends Expression {
     }
 
     @Override
-    @Generated("com.github.javaparser.generator.core.node.ReplaceMethodGenerator")
+    @Generated("org.mvel3.generator.ExtensionReplaceMethodGenerator")
     public boolean replace(Node node, Node replacementNode) {
         if (node == null) {
             return false;
@@ -101,12 +103,13 @@ public class MapCreationLiteralExpressionKeyValuePair extends Expression {
     }
 
     @Override
-    @Generated("com.github.javaparser.generator.core.node.ExtensionNodeMethodsGenerator")
+    @Generated("org.mvel3.generator.ExtensionNodeMethodsGenerator")
     public MapCreationLiteralExpressionKeyValuePair clone() {
         return (MapCreationLiteralExpressionKeyValuePair) accept(CloneVisitor.create(), null);
     }
 
     @Override
+    @Generated("org.mvel3.generator.ExtensionNodeMethodsGenerator")
     public MapCreationLiteralExpressionKeyValuePairMetaModel getMetaModel() {
         return MvelMetaModel.mapCreationLiteralExpressionKeyValuePairMetaModel;
     }

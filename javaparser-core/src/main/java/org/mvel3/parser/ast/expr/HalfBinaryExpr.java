@@ -38,6 +38,7 @@ import java.util.Optional;
 import com.github.javaparser.ast.Generated;
 import com.github.javaparser.metamodel.HalfBinaryExprMetaModel;
 import com.github.javaparser.metamodel.MvelMetaModel;
+import com.github.javaparser.ast.observer.ObservableProperty;
 
 public class HalfBinaryExpr extends Expression {
 
@@ -104,43 +105,45 @@ public class HalfBinaryExpr extends Expression {
     }
 
     @Override
-    @Generated("com.github.javaparser.generator.core.node.AcceptGenerator")
+    @Generated("org.mvel3.generator.ExtensionAcceptGenerator")
     public <R, A> R accept(final GenericVisitor<R, A> v, final A arg) {
         return v.visitExtensionNode(this, arg);
     }
 
     @Override
-    @Generated("com.github.javaparser.generator.core.node.AcceptGenerator")
+    @Generated("org.mvel3.generator.ExtensionAcceptGenerator")
     public <A> void accept(final VoidVisitor<A> v, final A arg) {
         v.visitExtensionNode(this, arg);
     }
 
-    @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
+    @Generated("org.mvel3.generator.ExtensionPropertyGenerator")
     public Operator getOperator() {
         return operator;
     }
 
-    @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
+    @Generated("org.mvel3.generator.ExtensionPropertyGenerator")
     public Expression getRight() {
         return right;
     }
 
-    @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
+    @Generated("org.mvel3.generator.ExtensionPropertyGenerator")
     public HalfBinaryExpr setOperator(final Operator operator) {
         assertNotNull(operator);
         if (operator == this.operator) {
             return this;
         }
+        notifyPropertyChange(ObservableProperty.OPERATOR, this.operator, operator);
         this.operator = operator;
         return this;
     }
 
-    @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
+    @Generated("org.mvel3.generator.ExtensionPropertyGenerator")
     public HalfBinaryExpr setRight(final Expression right) {
         assertNotNull(right);
         if (right == this.right) {
             return this;
         }
+        notifyPropertyChange(ObservableProperty.RIGHT, this.right, right);
         if (this.right != null)
             this.right.setParentNode(null);
         this.right = right;
@@ -149,7 +152,7 @@ public class HalfBinaryExpr extends Expression {
     }
 
     @Override
-    @Generated("com.github.javaparser.generator.core.node.ReplaceMethodGenerator")
+    @Generated("org.mvel3.generator.ExtensionReplaceMethodGenerator")
     public boolean replace(Node node, Node replacementNode) {
         if (node == null) {
             return false;
@@ -162,12 +165,13 @@ public class HalfBinaryExpr extends Expression {
     }
 
     @Override
-    @Generated("com.github.javaparser.generator.core.node.ExtensionNodeMethodsGenerator")
+    @Generated("org.mvel3.generator.ExtensionNodeMethodsGenerator")
     public HalfBinaryExpr clone() {
         return (HalfBinaryExpr) accept(CloneVisitor.create(), null);
     }
 
     @Override
+    @Generated("org.mvel3.generator.ExtensionNodeMethodsGenerator")
     public HalfBinaryExprMetaModel getMetaModel() {
         return MvelMetaModel.halfBinaryExprMetaModel;
     }

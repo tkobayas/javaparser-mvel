@@ -15,6 +15,7 @@ import java.util.Optional;
 import static com.github.javaparser.utils.Utils.assertNotNull;
 import com.github.javaparser.metamodel.CompactWithExpressionMetaModel;
 import com.github.javaparser.metamodel.MvelMetaModel;
+import com.github.javaparser.ast.observer.ObservableProperty;
 
 public class CompactWithExpression extends Expression {
 
@@ -36,28 +37,29 @@ public class CompactWithExpression extends Expression {
     }
 
     @Override
-    @Generated("com.github.javaparser.generator.core.node.AcceptGenerator")
+    @Generated("org.mvel3.generator.ExtensionAcceptGenerator")
     public <R, A> R accept(final GenericVisitor<R, A> v, final A arg) {
         return v.visitExtensionNode(this, arg);
     }
 
     @Override
-    @Generated("com.github.javaparser.generator.core.node.AcceptGenerator")
+    @Generated("org.mvel3.generator.ExtensionAcceptGenerator")
     public <A> void accept(final VoidVisitor<A> v, final A arg) {
         v.visitExtensionNode(this, arg);
     }
 
-    @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
+    @Generated("org.mvel3.generator.ExtensionPropertyGenerator")
     public NameExpr getTarget() {
         return target;
     }
 
-    @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
+    @Generated("org.mvel3.generator.ExtensionPropertyGenerator")
     public CompactWithExpression setTarget(final NameExpr target) {
         assertNotNull(target);
         if (target == this.target) {
             return this;
         }
+        notifyPropertyChange(ObservableProperty.TARGET, this.target, target);
         if (this.target != null)
             this.target.setParentNode(null);
         this.target = target;
@@ -65,12 +67,12 @@ public class CompactWithExpression extends Expression {
         return this;
     }
 
-    @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
+    @Generated("org.mvel3.generator.ExtensionPropertyGenerator")
     public NodeList<AssignExpr> getAssignments() {
         return assignments;
     }
 
-    @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
+    @Generated("org.mvel3.generator.ExtensionPropertyGenerator")
     public CompactWithExpression setAssignments(final NodeList<AssignExpr> assignments) {
         assertNotNull(assignments);
         if (assignments == this.assignments) {
@@ -84,7 +86,7 @@ public class CompactWithExpression extends Expression {
     }
 
     @Override
-    @Generated("com.github.javaparser.generator.core.node.RemoveMethodGenerator")
+    @Generated("org.mvel3.generator.ExtensionRemoveMethodGenerator")
     public boolean remove(Node node) {
         if (node == null) {
             return false;
@@ -99,7 +101,7 @@ public class CompactWithExpression extends Expression {
     }
 
     @Override
-    @Generated("com.github.javaparser.generator.core.node.ReplaceMethodGenerator")
+    @Generated("org.mvel3.generator.ExtensionReplaceMethodGenerator")
     public boolean replace(Node node, Node replacementNode) {
         if (node == null) {
             return false;
@@ -118,11 +120,13 @@ public class CompactWithExpression extends Expression {
     }
 
     @Override
+    @Generated("org.mvel3.generator.ExtensionNodeMethodsGenerator")
     public CompactWithExpressionMetaModel getMetaModel() {
         return MvelMetaModel.compactWithExpressionMetaModel;
     }
 
     @Override
+    @Generated("org.mvel3.generator.ExtensionNodeMethodsGenerator")
     public CompactWithExpression clone() {
         return (CompactWithExpression) accept(CloneVisitor.create(), null);
     }

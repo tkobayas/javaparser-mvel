@@ -28,6 +28,7 @@ import com.github.javaparser.ast.visitor.CloneVisitor;
 import com.github.javaparser.ast.Generated;
 import com.github.javaparser.metamodel.RulePatternMetaModel;
 import com.github.javaparser.metamodel.DrlMetaModel;
+import com.github.javaparser.ast.observer.ObservableProperty;
 
 public class RulePattern extends RuleItem {
 
@@ -54,34 +55,34 @@ public class RulePattern extends RuleItem {
         customInitialization();
     }
 
-    @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
+    @Generated("org.mvel3.generator.ExtensionPropertyGenerator")
     public SimpleName getType() {
         return type;
     }
 
-    @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
+    @Generated("org.mvel3.generator.ExtensionPropertyGenerator")
     public SimpleName getBind() {
         return bind;
     }
 
-    @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
+    @Generated("org.mvel3.generator.ExtensionPropertyGenerator")
     public OOPathExpr getExpr() {
         return expr;
     }
 
     @Override
-    @Generated("com.github.javaparser.generator.core.node.AcceptGenerator")
+    @Generated("org.mvel3.generator.ExtensionAcceptGenerator")
     public <R, A> R accept(final GenericVisitor<R, A> v, final A arg) {
         return v.visitExtensionNode(this, arg);
     }
 
     @Override
-    @Generated("com.github.javaparser.generator.core.node.AcceptGenerator")
+    @Generated("org.mvel3.generator.ExtensionAcceptGenerator")
     public <A> void accept(final VoidVisitor<A> v, final A arg) {
         v.visitExtensionNode(this, arg);
     }
 
-    @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
+    @Generated("org.mvel3.generator.ExtensionPropertyGenerator")
     public RulePattern setBind(final SimpleName bind) {
         assertNotNull(bind);
         if (bind == this.bind) {
@@ -94,7 +95,7 @@ public class RulePattern extends RuleItem {
         return this;
     }
 
-    @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
+    @Generated("org.mvel3.generator.ExtensionPropertyGenerator")
     public RulePattern setExpr(final OOPathExpr expr) {
         assertNotNull(expr);
         if (expr == this.expr) {
@@ -107,12 +108,13 @@ public class RulePattern extends RuleItem {
         return this;
     }
 
-    @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
+    @Generated("org.mvel3.generator.ExtensionPropertyGenerator")
     public RulePattern setType(final SimpleName type) {
         assertNotNull(type);
         if (type == this.type) {
             return this;
         }
+        notifyPropertyChange(ObservableProperty.TYPE, this.type, type);
         if (this.type != null)
             this.type.setParentNode(null);
         this.type = type;
@@ -121,7 +123,7 @@ public class RulePattern extends RuleItem {
     }
 
     @Override
-    @Generated("com.github.javaparser.generator.core.node.ReplaceMethodGenerator")
+    @Generated("org.mvel3.generator.ExtensionReplaceMethodGenerator")
     public boolean replace(Node node, Node replacementNode) {
         if (node == null) {
             return false;
@@ -142,12 +144,13 @@ public class RulePattern extends RuleItem {
     }
 
     @Override
-    @Generated("com.github.javaparser.generator.core.node.ExtensionNodeMethodsGenerator")
+    @Generated("org.mvel3.generator.ExtensionNodeMethodsGenerator")
     public RulePattern clone() {
         return (RulePattern) accept(CloneVisitor.create(), null);
     }
 
     @Override
+    @Generated("org.mvel3.generator.ExtensionNodeMethodsGenerator")
     public RulePatternMetaModel getMetaModel() {
         return DrlMetaModel.rulePatternMetaModel;
     }

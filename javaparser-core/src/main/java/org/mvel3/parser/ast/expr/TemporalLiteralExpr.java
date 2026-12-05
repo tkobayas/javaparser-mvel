@@ -51,23 +51,23 @@ public class TemporalLiteralExpr extends LiteralExpr {
     }
 
     @Override
-    @Generated("com.github.javaparser.generator.core.node.AcceptGenerator")
+    @Generated("org.mvel3.generator.ExtensionAcceptGenerator")
     public <R, A> R accept(final GenericVisitor<R, A> v, final A arg) {
         return v.visitExtensionNode(this, arg);
     }
 
     @Override
-    @Generated("com.github.javaparser.generator.core.node.AcceptGenerator")
+    @Generated("org.mvel3.generator.ExtensionAcceptGenerator")
     public <A> void accept(final VoidVisitor<A> v, final A arg) {
         v.visitExtensionNode(this, arg);
     }
 
-    @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
+    @Generated("org.mvel3.generator.ExtensionPropertyGenerator")
     public NodeList<TemporalChunkExpr> getChunks() {
         return chunks;
     }
 
-    @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
+    @Generated("org.mvel3.generator.ExtensionPropertyGenerator")
     public TemporalLiteralExpr setChunks(final NodeList<TemporalChunkExpr> chunks) {
         assertNotNull(chunks);
         if (chunks == this.chunks) {
@@ -81,7 +81,7 @@ public class TemporalLiteralExpr extends LiteralExpr {
     }
 
     @Override
-    @Generated("com.github.javaparser.generator.core.node.RemoveMethodGenerator")
+    @Generated("org.mvel3.generator.ExtensionRemoveMethodGenerator")
     public boolean remove(Node node) {
         if (node == null) {
             return false;
@@ -96,7 +96,7 @@ public class TemporalLiteralExpr extends LiteralExpr {
     }
 
     @Override
-    @Generated("com.github.javaparser.generator.core.node.ReplaceMethodGenerator")
+    @Generated("org.mvel3.generator.ExtensionReplaceMethodGenerator")
     public boolean replace(Node node, Node replacementNode) {
         if (node == null) {
             return false;
@@ -111,12 +111,13 @@ public class TemporalLiteralExpr extends LiteralExpr {
     }
 
     @Override
-    @Generated("com.github.javaparser.generator.core.node.ExtensionNodeMethodsGenerator")
+    @Generated("org.mvel3.generator.ExtensionNodeMethodsGenerator")
     public TemporalLiteralExpr clone() {
         return (TemporalLiteralExpr) accept(CloneVisitor.create(), null);
     }
 
     @Override
+    @Generated("org.mvel3.generator.ExtensionNodeMethodsGenerator")
     public TemporalLiteralExprMetaModel getMetaModel() {
         return MvelMetaModel.temporalLiteralExprMetaModel;
     }

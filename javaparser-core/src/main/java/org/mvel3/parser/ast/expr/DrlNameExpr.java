@@ -77,23 +77,23 @@ public class DrlNameExpr extends NameExpr implements NodeWithSimpleName<NameExpr
     }
 
     @Override
-    @Generated("com.github.javaparser.generator.core.node.AcceptGenerator")
+    @Generated("org.mvel3.generator.ExtensionAcceptGenerator")
     public <R, A> R accept(final GenericVisitor<R, A> v, final A arg) {
         return v.visitExtensionNode(this, arg);
     }
 
     @Override
-    @Generated("com.github.javaparser.generator.core.node.AcceptGenerator")
+    @Generated("org.mvel3.generator.ExtensionAcceptGenerator")
     public <A> void accept(final VoidVisitor<A> v, final A arg) {
         v.visitExtensionNode(this, arg);
     }
 
-    @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
+    @Generated("org.mvel3.generator.ExtensionPropertyGenerator")
     public int getBackReferencesCount() {
         return backReferencesCount;
     }
 
-    @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
+    @Generated("org.mvel3.generator.ExtensionPropertyGenerator")
     public DrlNameExpr setBackReferencesCount(final int backReferencesCount) {
         if (backReferencesCount == this.backReferencesCount) {
             return this;
@@ -103,12 +103,13 @@ public class DrlNameExpr extends NameExpr implements NodeWithSimpleName<NameExpr
     }
 
     @Override
-    @Generated("com.github.javaparser.generator.core.node.ExtensionNodeMethodsGenerator")
+    @Generated("org.mvel3.generator.ExtensionNodeMethodsGenerator")
     public DrlNameExpr clone() {
         return (DrlNameExpr) accept(CloneVisitor.create(), null);
     }
 
     @Override
+    @Generated("org.mvel3.generator.ExtensionNodeMethodsGenerator")
     public DrlNameExprMetaModel getMetaModel() {
         return MvelMetaModel.drlNameExprMetaModel;
     }

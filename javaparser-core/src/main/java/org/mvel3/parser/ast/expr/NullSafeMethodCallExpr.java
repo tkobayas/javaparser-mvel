@@ -45,6 +45,7 @@ import com.github.javaparser.resolution.declarations.ResolvedMethodDeclaration;
 import static com.github.javaparser.utils.Utils.assertNotNull;
 import com.github.javaparser.metamodel.NullSafeMethodCallExprMetaModel;
 import com.github.javaparser.metamodel.MvelMetaModel;
+import com.github.javaparser.ast.observer.ObservableProperty;
 
 public class NullSafeMethodCallExpr extends Expression implements NodeWithTypeArguments<NullSafeMethodCallExpr>, NodeWithArguments<NullSafeMethodCallExpr>, NodeWithSimpleName<NullSafeMethodCallExpr>, NodeWithOptionalScope<NullSafeMethodCallExpr>, Resolvable<ResolvedMethodDeclaration> {
 
@@ -105,38 +106,39 @@ public class NullSafeMethodCallExpr extends Expression implements NodeWithTypeAr
     }
 
     @Override
-    @Generated("com.github.javaparser.generator.core.node.AcceptGenerator")
+    @Generated("org.mvel3.generator.ExtensionAcceptGenerator")
     public <R, A> R accept(final GenericVisitor<R, A> v, final A arg) {
         return v.visitExtensionNode(this, arg);
     }
 
     @Override
-    @Generated("com.github.javaparser.generator.core.node.AcceptGenerator")
+    @Generated("org.mvel3.generator.ExtensionAcceptGenerator")
     public <A> void accept(final VoidVisitor<A> v, final A arg) {
         v.visitExtensionNode(this, arg);
     }
 
-    @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
+    @Generated("org.mvel3.generator.ExtensionPropertyGenerator")
     public NodeList<Expression> getArguments() {
         return arguments;
     }
 
-    @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
+    @Generated("org.mvel3.generator.ExtensionPropertyGenerator")
     public SimpleName getName() {
         return name;
     }
 
-    @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
+    @Generated("org.mvel3.generator.ExtensionPropertyGenerator")
     public Optional<Expression> getScope() {
         return Optional.ofNullable(scope);
     }
 
-    @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
+    @Generated("org.mvel3.generator.ExtensionPropertyGenerator")
     public NullSafeMethodCallExpr setArguments(final NodeList<Expression> arguments) {
         assertNotNull(arguments);
         if (arguments == this.arguments) {
             return this;
         }
+        notifyPropertyChange(ObservableProperty.ARGUMENTS, this.arguments, arguments);
         if (this.arguments != null)
             this.arguments.setParentNode(null);
         this.arguments = arguments;
@@ -144,12 +146,13 @@ public class NullSafeMethodCallExpr extends Expression implements NodeWithTypeAr
         return this;
     }
 
-    @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
+    @Generated("org.mvel3.generator.ExtensionPropertyGenerator")
     public NullSafeMethodCallExpr setName(final SimpleName name) {
         assertNotNull(name);
         if (name == this.name) {
             return this;
         }
+        notifyPropertyChange(ObservableProperty.NAME, this.name, name);
         if (this.name != null)
             this.name.setParentNode(null);
         this.name = name;
@@ -157,11 +160,12 @@ public class NullSafeMethodCallExpr extends Expression implements NodeWithTypeAr
         return this;
     }
 
-    @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
+    @Generated("org.mvel3.generator.ExtensionPropertyGenerator")
     public NullSafeMethodCallExpr setScope(final Expression scope) {
         if (scope == this.scope) {
             return this;
         }
+        notifyPropertyChange(ObservableProperty.SCOPE, this.scope, scope);
         if (this.scope != null)
             this.scope.setParentNode(null);
         this.scope = scope;
@@ -169,7 +173,7 @@ public class NullSafeMethodCallExpr extends Expression implements NodeWithTypeAr
         return this;
     }
 
-    @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
+    @Generated("org.mvel3.generator.ExtensionPropertyGenerator")
     public Optional<NodeList<Type>> getTypeArguments() {
         return Optional.ofNullable(typeArguments);
     }
@@ -180,11 +184,12 @@ public class NullSafeMethodCallExpr extends Expression implements NodeWithTypeAr
      * @param typeArguments the typeArguments, can be null
      * @return this, the NullSafeMethodCallExpr
      */
-    @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
+    @Generated("org.mvel3.generator.ExtensionPropertyGenerator")
     public NullSafeMethodCallExpr setTypeArguments(final NodeList<Type> typeArguments) {
         if (typeArguments == this.typeArguments) {
             return this;
         }
+        notifyPropertyChange(ObservableProperty.TYPE_ARGUMENTS, this.typeArguments, typeArguments);
         if (this.typeArguments != null)
             this.typeArguments.setParentNode(null);
         this.typeArguments = typeArguments;
@@ -193,7 +198,7 @@ public class NullSafeMethodCallExpr extends Expression implements NodeWithTypeAr
     }
 
     @Override
-    @Generated("com.github.javaparser.generator.core.node.RemoveMethodGenerator")
+    @Generated("org.mvel3.generator.ExtensionRemoveMethodGenerator")
     public boolean remove(Node node) {
         if (node == null) {
             return false;
@@ -206,7 +211,7 @@ public class NullSafeMethodCallExpr extends Expression implements NodeWithTypeAr
         }
         if (scope != null) {
             if (node == scope) {
-                removeScope();
+                setScope(null);
                 return true;
             }
         }
@@ -227,7 +232,7 @@ public class NullSafeMethodCallExpr extends Expression implements NodeWithTypeAr
     }
 
     @Override
-    @Generated("com.github.javaparser.generator.core.node.ReplaceMethodGenerator")
+    @Generated("org.mvel3.generator.ExtensionReplaceMethodGenerator")
     public boolean replace(Node node, Node replacementNode) {
         if (node == null) {
             return false;
@@ -286,12 +291,13 @@ public class NullSafeMethodCallExpr extends Expression implements NodeWithTypeAr
     }
 
     @Override
-    @Generated("com.github.javaparser.generator.core.node.ExtensionNodeMethodsGenerator")
+    @Generated("org.mvel3.generator.ExtensionNodeMethodsGenerator")
     public NullSafeMethodCallExpr clone() {
         return (NullSafeMethodCallExpr) accept(CloneVisitor.create(), null);
     }
 
     @Override
+    @Generated("org.mvel3.generator.ExtensionNodeMethodsGenerator")
     public NullSafeMethodCallExprMetaModel getMetaModel() {
         return MvelMetaModel.nullSafeMethodCallExprMetaModel;
     }

@@ -37,6 +37,7 @@ import com.github.javaparser.ast.visitor.CloneVisitor;
 import com.github.javaparser.ast.Generated;
 import com.github.javaparser.metamodel.HalfPointFreeExprMetaModel;
 import com.github.javaparser.metamodel.MvelMetaModel;
+import com.github.javaparser.ast.observer.ObservableProperty;
 
 public class HalfPointFreeExpr extends Expression {
 
@@ -71,53 +72,53 @@ public class HalfPointFreeExpr extends Expression {
     }
 
     @Override
-    @Generated("com.github.javaparser.generator.core.node.AcceptGenerator")
+    @Generated("org.mvel3.generator.ExtensionAcceptGenerator")
     public <R, A> R accept(final GenericVisitor<R, A> v, final A arg) {
         return v.visitExtensionNode(this, arg);
     }
 
     @Override
-    @Generated("com.github.javaparser.generator.core.node.AcceptGenerator")
+    @Generated("org.mvel3.generator.ExtensionAcceptGenerator")
     public <A> void accept(final VoidVisitor<A> v, final A arg) {
         v.visitExtensionNode(this, arg);
     }
 
-    @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
+    @Generated("org.mvel3.generator.ExtensionPropertyGenerator")
     public NodeList<Expression> getRight() {
         return right;
     }
 
-    @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
+    @Generated("org.mvel3.generator.ExtensionPropertyGenerator")
     public SimpleName getOperator() {
         return operator;
     }
 
-    @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
+    @Generated("org.mvel3.generator.ExtensionPropertyGenerator")
     public boolean isNegated() {
         return negated;
     }
 
-    @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
+    @Generated("org.mvel3.generator.ExtensionPropertyGenerator")
     public Expression getArg1() {
         return arg1;
     }
 
-    @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
+    @Generated("org.mvel3.generator.ExtensionPropertyGenerator")
     public Expression getArg2() {
         return arg2;
     }
 
-    @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
+    @Generated("org.mvel3.generator.ExtensionPropertyGenerator")
     public Expression getArg3() {
         return arg3;
     }
 
-    @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
+    @Generated("org.mvel3.generator.ExtensionPropertyGenerator")
     public Expression getArg4() {
         return arg4;
     }
 
-    @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
+    @Generated("org.mvel3.generator.ExtensionPropertyGenerator")
     public HalfPointFreeExpr setArg1(final Expression arg1) {
         assertNotNull(arg1);
         if (arg1 == this.arg1) {
@@ -130,7 +131,7 @@ public class HalfPointFreeExpr extends Expression {
         return this;
     }
 
-    @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
+    @Generated("org.mvel3.generator.ExtensionPropertyGenerator")
     public HalfPointFreeExpr setArg2(final Expression arg2) {
         assertNotNull(arg2);
         if (arg2 == this.arg2) {
@@ -143,7 +144,7 @@ public class HalfPointFreeExpr extends Expression {
         return this;
     }
 
-    @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
+    @Generated("org.mvel3.generator.ExtensionPropertyGenerator")
     public HalfPointFreeExpr setArg3(final Expression arg3) {
         assertNotNull(arg3);
         if (arg3 == this.arg3) {
@@ -156,7 +157,7 @@ public class HalfPointFreeExpr extends Expression {
         return this;
     }
 
-    @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
+    @Generated("org.mvel3.generator.ExtensionPropertyGenerator")
     public HalfPointFreeExpr setArg4(final Expression arg4) {
         assertNotNull(arg4);
         if (arg4 == this.arg4) {
@@ -169,7 +170,7 @@ public class HalfPointFreeExpr extends Expression {
         return this;
     }
 
-    @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
+    @Generated("org.mvel3.generator.ExtensionPropertyGenerator")
     public HalfPointFreeExpr setNegated(final boolean negated) {
         if (negated == this.negated) {
             return this;
@@ -178,12 +179,13 @@ public class HalfPointFreeExpr extends Expression {
         return this;
     }
 
-    @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
+    @Generated("org.mvel3.generator.ExtensionPropertyGenerator")
     public HalfPointFreeExpr setOperator(final SimpleName operator) {
         assertNotNull(operator);
         if (operator == this.operator) {
             return this;
         }
+        notifyPropertyChange(ObservableProperty.OPERATOR, this.operator, operator);
         if (this.operator != null)
             this.operator.setParentNode(null);
         this.operator = operator;
@@ -191,12 +193,13 @@ public class HalfPointFreeExpr extends Expression {
         return this;
     }
 
-    @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
+    @Generated("org.mvel3.generator.ExtensionPropertyGenerator")
     public HalfPointFreeExpr setRight(final NodeList<Expression> right) {
         assertNotNull(right);
         if (right == this.right) {
             return this;
         }
+        notifyPropertyChange(ObservableProperty.RIGHT, this.right, right);
         if (this.right != null)
             this.right.setParentNode(null);
         this.right = right;
@@ -205,7 +208,7 @@ public class HalfPointFreeExpr extends Expression {
     }
 
     @Override
-    @Generated("com.github.javaparser.generator.core.node.RemoveMethodGenerator")
+    @Generated("org.mvel3.generator.ExtensionRemoveMethodGenerator")
     public boolean remove(Node node) {
         if (node == null) {
             return false;
@@ -220,7 +223,7 @@ public class HalfPointFreeExpr extends Expression {
     }
 
     @Override
-    @Generated("com.github.javaparser.generator.core.node.ReplaceMethodGenerator")
+    @Generated("org.mvel3.generator.ExtensionReplaceMethodGenerator")
     public boolean replace(Node node, Node replacementNode) {
         if (node == null) {
             return false;
@@ -271,12 +274,13 @@ public class HalfPointFreeExpr extends Expression {
     }
 
     @Override
-    @Generated("com.github.javaparser.generator.core.node.ExtensionNodeMethodsGenerator")
+    @Generated("org.mvel3.generator.ExtensionNodeMethodsGenerator")
     public HalfPointFreeExpr clone() {
         return (HalfPointFreeExpr) accept(CloneVisitor.create(), null);
     }
 
     @Override
+    @Generated("org.mvel3.generator.ExtensionNodeMethodsGenerator")
     public HalfPointFreeExprMetaModel getMetaModel() {
         return MvelMetaModel.halfPointFreeExprMetaModel;
     }

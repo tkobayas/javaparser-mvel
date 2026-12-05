@@ -32,6 +32,7 @@ import com.github.javaparser.ast.Generated;
 import com.github.javaparser.metamodel.OptionalProperty;
 import com.github.javaparser.metamodel.OOPathChunkMetaModel;
 import com.github.javaparser.metamodel.MvelMetaModel;
+import com.github.javaparser.ast.observer.ObservableProperty;
 
 public class OOPathChunk extends Expression {
 
@@ -63,12 +64,12 @@ public class OOPathChunk extends Expression {
         customInitialization();
     }
 
-    @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
+    @Generated("org.mvel3.generator.ExtensionPropertyGenerator")
     public SimpleName getField() {
         return field;
     }
 
-    @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
+    @Generated("org.mvel3.generator.ExtensionPropertyGenerator")
     public Optional<SimpleName> getInlineCast() {
         return Optional.ofNullable(inlineCast);
     }
@@ -78,13 +79,13 @@ public class OOPathChunk extends Expression {
     }
 
     @Override
-    @Generated("com.github.javaparser.generator.core.node.AcceptGenerator")
+    @Generated("org.mvel3.generator.ExtensionAcceptGenerator")
     public <R, A> R accept(final GenericVisitor<R, A> v, final A arg) {
         return v.visitExtensionNode(this, arg);
     }
 
     @Override
-    @Generated("com.github.javaparser.generator.core.node.AcceptGenerator")
+    @Generated("org.mvel3.generator.ExtensionAcceptGenerator")
     public <A> void accept(final VoidVisitor<A> v, final A arg) {
         v.visitExtensionNode(this, arg);
     }
@@ -94,7 +95,7 @@ public class OOPathChunk extends Expression {
         return this;
     }
 
-    @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
+    @Generated("org.mvel3.generator.ExtensionPropertyGenerator")
     public boolean isSingleValue() {
         return singleValue;
     }
@@ -104,22 +105,23 @@ public class OOPathChunk extends Expression {
         return this;
     }
 
-    @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
+    @Generated("org.mvel3.generator.ExtensionPropertyGenerator")
     public boolean isPassive() {
         return passive;
     }
 
-    @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
+    @Generated("org.mvel3.generator.ExtensionPropertyGenerator")
     public NodeList<DrlxExpression> getCondition() {
         return condition;
     }
 
-    @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
+    @Generated("org.mvel3.generator.ExtensionPropertyGenerator")
     public OOPathChunk setCondition(final NodeList<DrlxExpression> condition) {
         assertNotNull(condition);
         if (condition == this.condition) {
             return this;
         }
+        notifyPropertyChange(ObservableProperty.CONDITION, this.condition, condition);
         if (this.condition != null)
             this.condition.setParentNode(null);
         this.condition = condition;
@@ -127,7 +129,7 @@ public class OOPathChunk extends Expression {
         return this;
     }
 
-    @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
+    @Generated("org.mvel3.generator.ExtensionPropertyGenerator")
     public OOPathChunk setField(final SimpleName field) {
         assertNotNull(field);
         if (field == this.field) {
@@ -140,7 +142,7 @@ public class OOPathChunk extends Expression {
         return this;
     }
 
-    @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
+    @Generated("org.mvel3.generator.ExtensionPropertyGenerator")
     public OOPathChunk setInlineCast(final SimpleName inlineCast) {
         if (inlineCast == this.inlineCast) {
             return this;
@@ -152,7 +154,7 @@ public class OOPathChunk extends Expression {
         return this;
     }
 
-    @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
+    @Generated("org.mvel3.generator.ExtensionPropertyGenerator")
     public OOPathChunk setPassive(final boolean passive) {
         if (passive == this.passive) {
             return this;
@@ -161,7 +163,7 @@ public class OOPathChunk extends Expression {
         return this;
     }
 
-    @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
+    @Generated("org.mvel3.generator.ExtensionPropertyGenerator")
     public OOPathChunk setSingleValue(final boolean singleValue) {
         if (singleValue == this.singleValue) {
             return this;
@@ -171,7 +173,7 @@ public class OOPathChunk extends Expression {
     }
 
     @Override
-    @Generated("com.github.javaparser.generator.core.node.RemoveMethodGenerator")
+    @Generated("org.mvel3.generator.ExtensionRemoveMethodGenerator")
     public boolean remove(Node node) {
         if (node == null) {
             return false;
@@ -184,7 +186,7 @@ public class OOPathChunk extends Expression {
         }
         if (inlineCast != null) {
             if (node == inlineCast) {
-                removeInlineCast();
+                setInlineCast(null);
                 return true;
             }
         }
@@ -192,7 +194,7 @@ public class OOPathChunk extends Expression {
     }
 
     @Override
-    @Generated("com.github.javaparser.generator.core.node.ReplaceMethodGenerator")
+    @Generated("org.mvel3.generator.ExtensionReplaceMethodGenerator")
     public boolean replace(Node node, Node replacementNode) {
         if (node == null) {
             return false;
@@ -222,12 +224,13 @@ public class OOPathChunk extends Expression {
     }
 
     @Override
-    @Generated("com.github.javaparser.generator.core.node.ExtensionNodeMethodsGenerator")
+    @Generated("org.mvel3.generator.ExtensionNodeMethodsGenerator")
     public OOPathChunk clone() {
         return (OOPathChunk) accept(CloneVisitor.create(), null);
     }
 
     @Override
+    @Generated("org.mvel3.generator.ExtensionNodeMethodsGenerator")
     public OOPathChunkMetaModel getMetaModel() {
         return MvelMetaModel.oOPathChunkMetaModel;
     }

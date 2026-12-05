@@ -29,6 +29,7 @@ import com.github.javaparser.ast.Generated;
 import com.github.javaparser.ast.Node;
 import com.github.javaparser.metamodel.TemporalLiteralInfiniteChunkExprMetaModel;
 import com.github.javaparser.metamodel.MvelMetaModel;
+import com.github.javaparser.ast.observer.ObservableProperty;
 
 public class TemporalLiteralInfiniteChunkExpr extends TemporalChunkExpr {
 
@@ -57,28 +58,28 @@ public class TemporalLiteralInfiniteChunkExpr extends TemporalChunkExpr {
     }
 
     @Override
-    @Generated("com.github.javaparser.generator.core.node.AcceptGenerator")
+    @Generated("org.mvel3.generator.ExtensionAcceptGenerator")
     public <R, A> R accept(final GenericVisitor<R, A> v, final A arg) {
         return v.visitExtensionNode(this, arg);
     }
 
     @Override
-    @Generated("com.github.javaparser.generator.core.node.AcceptGenerator")
+    @Generated("org.mvel3.generator.ExtensionAcceptGenerator")
     public <A> void accept(final VoidVisitor<A> v, final A arg) {
         v.visitExtensionNode(this, arg);
     }
 
-    @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
+    @Generated("org.mvel3.generator.ExtensionPropertyGenerator")
     public String getValue() {
         return value;
     }
 
-    @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
+    @Generated("org.mvel3.generator.ExtensionPropertyGenerator")
     public TimeUnit getTimeUnit() {
         return timeUnit;
     }
 
-    @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
+    @Generated("org.mvel3.generator.ExtensionPropertyGenerator")
     public TemporalLiteralInfiniteChunkExpr setTimeUnit(final TimeUnit timeUnit) {
         assertNotNull(timeUnit);
         if (timeUnit == this.timeUnit) {
@@ -88,23 +89,25 @@ public class TemporalLiteralInfiniteChunkExpr extends TemporalChunkExpr {
         return this;
     }
 
-    @Generated("com.github.javaparser.generator.core.node.PropertyGenerator")
+    @Generated("org.mvel3.generator.ExtensionPropertyGenerator")
     public TemporalLiteralInfiniteChunkExpr setValue(final String value) {
         assertNotNull(value);
         if (value.equals(this.value)) {
             return this;
         }
+        notifyPropertyChange(ObservableProperty.VALUE, this.value, value);
         this.value = value;
         return this;
     }
 
     @Override
-    @Generated("com.github.javaparser.generator.core.node.ExtensionNodeMethodsGenerator")
+    @Generated("org.mvel3.generator.ExtensionNodeMethodsGenerator")
     public TemporalLiteralInfiniteChunkExpr clone() {
         return (TemporalLiteralInfiniteChunkExpr) accept(CloneVisitor.create(), null);
     }
 
     @Override
+    @Generated("org.mvel3.generator.ExtensionNodeMethodsGenerator")
     public TemporalLiteralInfiniteChunkExprMetaModel getMetaModel() {
         return MvelMetaModel.temporalLiteralInfiniteChunkExprMetaModel;
     }
