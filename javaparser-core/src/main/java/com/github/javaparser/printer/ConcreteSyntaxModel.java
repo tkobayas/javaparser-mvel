@@ -37,6 +37,7 @@ import com.github.javaparser.ast.observer.ObservableProperty;
 import com.github.javaparser.ast.stmt.*;
 import com.github.javaparser.ast.type.*;
 import com.github.javaparser.metamodel.JavaParserMetaModel;
+import com.github.javaparser.metamodel.MetaModelRegistry;
 import com.github.javaparser.printer.concretesyntaxmodel.CsmConditional;
 import com.github.javaparser.printer.concretesyntaxmodel.CsmElement;
 import com.github.javaparser.printer.concretesyntaxmodel.CsmMix;
@@ -203,36 +204,6 @@ public class ConcreteSyntaxModel {
         concreteSyntaxModelByClass.put(ModuleProvidesDirective.class, sequence(token(GeneratedJavaParserConstants.PROVIDES), space(), child(ObservableProperty.NAME), list(ObservableProperty.WITH, sequence(comma(), space()), sequence(space(), token(GeneratedJavaParserConstants.WITH), space()), none()), semicolon(), newline()));
         concreteSyntaxModelByClass.put(ModuleRequiresDirective.class, sequence(token(GeneratedJavaParserConstants.REQUIRES), space(), modifiers(), child(ObservableProperty.NAME), semicolon(), newline()));
         concreteSyntaxModelByClass.put(ModuleUsesDirective.class, sequence(token(GeneratedJavaParserConstants.USES), space(), child(ObservableProperty.NAME), semicolon(), newline()));
-        // MVEL types — stub entries (MVEL uses its own MVELPrintVisitor)
-        concreteSyntaxModelByClass.put(org.mvel3.parser.ast.expr.BigDecimalLiteralExpr.class, none());
-        concreteSyntaxModelByClass.put(org.mvel3.parser.ast.expr.BigIntegerLiteralExpr.class, none());
-        concreteSyntaxModelByClass.put(org.mvel3.parser.ast.expr.CompactWithExpression.class, none());
-        concreteSyntaxModelByClass.put(org.mvel3.parser.ast.expr.DrlNameExpr.class, none());
-        concreteSyntaxModelByClass.put(org.mvel3.parser.ast.expr.DrlxExpression.class, none());
-        concreteSyntaxModelByClass.put(org.mvel3.parser.ast.expr.FullyQualifiedInlineCastExpr.class, none());
-        concreteSyntaxModelByClass.put(org.mvel3.parser.ast.expr.HalfBinaryExpr.class, none());
-        concreteSyntaxModelByClass.put(org.mvel3.parser.ast.expr.HalfPointFreeExpr.class, none());
-        concreteSyntaxModelByClass.put(org.mvel3.parser.ast.expr.InlineCastExpr.class, none());
-        concreteSyntaxModelByClass.put(org.mvel3.parser.ast.expr.ListCreationLiteralExpression.class, none());
-        concreteSyntaxModelByClass.put(org.mvel3.parser.ast.expr.ListCreationLiteralExpressionElement.class, none());
-        concreteSyntaxModelByClass.put(org.mvel3.parser.ast.expr.MapCreationLiteralExpression.class, none());
-        concreteSyntaxModelByClass.put(org.mvel3.parser.ast.expr.MapCreationLiteralExpressionKeyValuePair.class, none());
-        concreteSyntaxModelByClass.put(org.mvel3.parser.ast.expr.ModifyStatement.class, none());
-        concreteSyntaxModelByClass.put(org.mvel3.parser.ast.expr.NullSafeFieldAccessExpr.class, none());
-        concreteSyntaxModelByClass.put(org.mvel3.parser.ast.expr.NullSafeMethodCallExpr.class, none());
-        concreteSyntaxModelByClass.put(org.mvel3.parser.ast.expr.OOPathChunk.class, none());
-        concreteSyntaxModelByClass.put(org.mvel3.parser.ast.expr.OOPathExpr.class, none());
-        concreteSyntaxModelByClass.put(org.mvel3.parser.ast.expr.PointFreeExpr.class, none());
-        concreteSyntaxModelByClass.put(org.mvel3.parser.ast.expr.RuleBody.class, none());
-        concreteSyntaxModelByClass.put(org.mvel3.parser.ast.expr.RuleConsequence.class, none());
-        concreteSyntaxModelByClass.put(org.mvel3.parser.ast.expr.RuleDeclaration.class, none());
-        concreteSyntaxModelByClass.put(org.mvel3.parser.ast.expr.RuleJoinedPatterns.class, none());
-        concreteSyntaxModelByClass.put(org.mvel3.parser.ast.expr.RulePattern.class, none());
-        concreteSyntaxModelByClass.put(org.mvel3.parser.ast.expr.TemporalChunkExpr.class, none());
-        concreteSyntaxModelByClass.put(org.mvel3.parser.ast.expr.TemporalLiteralChunkExpr.class, none());
-        concreteSyntaxModelByClass.put(org.mvel3.parser.ast.expr.TemporalLiteralExpr.class, none());
-        concreteSyntaxModelByClass.put(org.mvel3.parser.ast.expr.TemporalLiteralInfiniteChunkExpr.class, none());
-        concreteSyntaxModelByClass.put(org.mvel3.parser.ast.expr.WithStatement.class, none());
         List<String> unsupportedNodeClassNames = JavaParserMetaModel.getNodeMetaModels().stream().filter(c -> !c.isAbstract() && !Comment.class.isAssignableFrom(c.getType()) && !concreteSyntaxModelByClass.containsKey(c.getType())).map(nm -> nm.getType().getSimpleName()).collect(Collectors.toList());
         if (unsupportedNodeClassNames.isEmpty()) {
             initializationError = Optional.empty();
@@ -258,9 +229,15 @@ public class ConcreteSyntaxModel {
         initializationError.ifPresent(s -> {
             throw new IllegalStateException(s);
         });
-        if (!concreteSyntaxModelByClass.containsKey(nodeClazz)) {
-            throw new UnsupportedOperationException("Class " + nodeClazz.getSimpleName() + " not found!");
+        CsmElement element = concreteSyntaxModelByClass.get(nodeClazz);
+        if (element != null) {
+            return element;
         }
-        return concreteSyntaxModelByClass.get(nodeClazz);
+        boolean isExtensionNode = MetaModelRegistry.getInstance().getAllNodeMetaModels().stream()
+                .anyMatch(m -> m.getType().equals(nodeClazz));
+        if (isExtensionNode) {
+            return none();
+        }
+        throw new UnsupportedOperationException("Class " + nodeClazz.getSimpleName() + " not found!");
     }
 }
