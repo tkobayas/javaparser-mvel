@@ -2176,4 +2176,9 @@ public class DefaultPrettyPrinterVisitor implements VoidVisitor<Void> {
         return configuration.get(new DefaultConfigurationOption(cOption));
     }
 
+    @Override
+    public <N extends Node> void visitExtensionNode(N n, Void arg) {
+    }
+
+
 }
