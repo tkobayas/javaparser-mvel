@@ -839,11 +839,21 @@ public class PrettyPrintVisitor implements VoidVisitor<Void> {
     public void visit(final ConditionalExpr n, final Void arg) {
         printOrphanCommentsBeforeThisChildNode(n);
         printComment(n.getComment(), arg);
+        boolean needsParens = n.getParentNode().map(p -> p instanceof BinaryExpr
+                                                         || p instanceof UnaryExpr
+                                                         || p instanceof CastExpr
+                                                         || p instanceof InstanceOfExpr).orElse(false);
+        if (needsParens) {
+            printer.print("(");
+        }
         n.getCondition().accept(this, arg);
         printer.print(" ? ");
         n.getThenExpr().accept(this, arg);
         printer.print(" : ");
         n.getElseExpr().accept(this, arg);
+        if (needsParens) {
+            printer.print(")");
+        }
     }
 
     @Override

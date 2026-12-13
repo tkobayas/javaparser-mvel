@@ -21,19 +21,23 @@
 
 package com.github.javaparser.printer;
 
-import static com.github.javaparser.ParseStart.COMPILATION_UNIT;
-import static com.github.javaparser.ParserConfiguration.LanguageLevel.JAVA_9;
-import static com.github.javaparser.Providers.provider;
-import static com.github.javaparser.StaticJavaParser.*;
-import static com.github.javaparser.utils.TestUtils.assertEqualsStringIgnoringEol;
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertTrue;
-
-import com.github.javaparser.*;
+import com.github.javaparser.JavaParser;
+import com.github.javaparser.JavaParserAdapter;
+import com.github.javaparser.ParseProblemException;
+import com.github.javaparser.ParseResult;
+import com.github.javaparser.ParserConfiguration;
+import com.github.javaparser.StaticJavaParser;
 import com.github.javaparser.ast.CompilationUnit;
 import com.github.javaparser.ast.body.ClassOrInterfaceDeclaration;
 import com.github.javaparser.ast.body.FieldDeclaration;
 import com.github.javaparser.ast.body.TypeDeclaration;
+import com.github.javaparser.ast.expr.BinaryExpr;
+import com.github.javaparser.ast.expr.BinaryExpr.Operator;
+import com.github.javaparser.ast.expr.BooleanLiteralExpr;
+import com.github.javaparser.ast.expr.ConditionalExpr;
+import com.github.javaparser.ast.expr.MethodCallExpr;
+import com.github.javaparser.ast.expr.NameExpr;
+import com.github.javaparser.ast.expr.NullLiteralExpr;
 import com.github.javaparser.ast.expr.VariableDeclarationExpr;
 import com.github.javaparser.ast.stmt.Statement;
 import com.github.javaparser.ast.type.PrimitiveType;
@@ -47,6 +51,16 @@ import com.github.javaparser.printer.configuration.imports.EclipseImportOrdering
 import com.github.javaparser.printer.configuration.imports.IntelliJImportOrderingStrategy;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
+
+import static com.github.javaparser.ParseStart.COMPILATION_UNIT;
+import static com.github.javaparser.ParserConfiguration.LanguageLevel.JAVA_9;
+import static com.github.javaparser.Providers.provider;
+import static com.github.javaparser.StaticJavaParser.parse;
+import static com.github.javaparser.StaticJavaParser.parseBodyDeclaration;
+import static com.github.javaparser.StaticJavaParser.parseStatement;
+import static com.github.javaparser.utils.TestUtils.assertEqualsStringIgnoringEol;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class DefaultPrettyPrinterTest {
 
@@ -726,5 +740,48 @@ class DefaultPrettyPrinterTest {
         String actualCode = printer.print(cu);
 
         assertEqualsStringIgnoringEol(expectedCode, actualCode);
+    }
+
+    @Test
+    void conditionalExprInsideBinaryExprGetsPrinted_withParentheses() {
+        ConditionalExpr ternary = new ConditionalExpr(
+                new BinaryExpr(new NameExpr("a"), new NullLiteralExpr(), Operator.NOT_EQUALS),
+                new MethodCallExpr(new NameExpr("a"), "getName"),
+                new NullLiteralExpr());
+
+        BinaryExpr outer = new BinaryExpr(ternary, new NullLiteralExpr(), Operator.NOT_EQUALS);
+
+        Printer printer = getDefaultPrinter();
+        String  result  = printer.print(outer);
+        assertEquals("(a != null ? a.getName() : null) != null", result);
+    }
+
+    @Test
+    void conditionalExprAsRightOperandOfBinaryExprGetsPrinted_withParentheses() {
+        ConditionalExpr ternary = new ConditionalExpr(
+                new BinaryExpr(new NameExpr("y"), new NullLiteralExpr(), Operator.NOT_EQUALS),
+                new BooleanLiteralExpr(true),
+                new BooleanLiteralExpr(false));
+
+        BinaryExpr outer = new BinaryExpr(
+                new BinaryExpr(new NameExpr("x"), new NullLiteralExpr(), Operator.NOT_EQUALS),
+                ternary,
+                Operator.AND);
+
+        Printer printer = getDefaultPrinter();
+        String  result  = printer.print(outer);
+        assertEquals("x != null && (y != null ? true : false)", result);
+    }
+
+    @Test
+    void conditionalExprNotInsideBinaryExprGetsPrinted_withoutParentheses() {
+        ConditionalExpr ternary = new ConditionalExpr(
+                new BinaryExpr(new NameExpr("a"), new NullLiteralExpr(), Operator.NOT_EQUALS),
+                new NameExpr("a"),
+                new NullLiteralExpr());
+
+        Printer printer = getDefaultPrinter();
+        String  result  = printer.print(ternary);
+        assertEquals("a != null ? a : null", result);
     }
 }
