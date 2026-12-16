@@ -648,7 +648,9 @@ class ReferenceTypeTest extends AbstractSymbolResolutionTest {
 
         Map<String, ResolvedReferenceType> ancestors = new HashMap<>();
         rawArrayList.getAllAncestors().forEach(a -> ancestors.put(a.getQualifiedName(), a));
-        assertEquals(9, ancestors.size());
+        // JDK 21+ adds SequencedCollection to the collections hierarchy
+        int expectedRawArrayListAncestors = Runtime.version().feature() >= 21 ? 10 : 9;
+        assertEquals(expectedRawArrayListAncestors, ancestors.size());
 
         ResolvedTypeVariable tv =
                 new ResolvedTypeVariable(arraylist.getTypeParameters().get(0));
@@ -695,7 +697,9 @@ class ReferenceTypeTest extends AbstractSymbolResolutionTest {
 
         Map<String, ResolvedReferenceType> ancestors = new HashMap<>();
         listOfString.getAllAncestors().forEach(a -> ancestors.put(a.getQualifiedName(), a));
-        assertEquals(2, ancestors.size());
+        // JDK 21+ adds SequencedCollection to the collections hierarchy
+        int expectedListAncestors = Runtime.version().feature() >= 21 ? 3 : 2;
+        assertEquals(expectedListAncestors, ancestors.size());
 
         assertEquals(
                 new ReferenceTypeImpl(
@@ -742,7 +746,9 @@ class ReferenceTypeTest extends AbstractSymbolResolutionTest {
 
         Map<String, ResolvedReferenceType> ancestors = new HashMap<>();
         abstractListOfString.getAllAncestors().forEach(a -> ancestors.put(a.getQualifiedName(), a));
-        assertEquals(5, ancestors.size());
+        // JDK 21+ adds SequencedCollection to the collections hierarchy
+        int expectedAbstractListAncestors = Runtime.version().feature() >= 21 ? 6 : 5;
+        assertEquals(expectedAbstractListAncestors, ancestors.size());
 
         assertEquals(
                 new ReferenceTypeImpl(
@@ -775,7 +781,9 @@ class ReferenceTypeTest extends AbstractSymbolResolutionTest {
 
         Map<String, ResolvedReferenceType> ancestors = new HashMap<>();
         arrayListOfString.getAllAncestors().forEach(a -> ancestors.put(a.getQualifiedName(), a));
-        assertEquals(9, ancestors.size());
+        // JDK 21+ adds SequencedCollection to the collections hierarchy
+        int expectedArrayListAncestors = Runtime.version().feature() >= 21 ? 10 : 9;
+        assertEquals(expectedArrayListAncestors, ancestors.size());
 
         assertEquals(
                 new ReferenceTypeImpl(new ReflectionInterfaceDeclaration(RandomAccess.class, typeResolver)),
